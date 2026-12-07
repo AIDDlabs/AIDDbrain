@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se alinearon foundation.md, SDLC-SDD.md y DESIGN.md con Framework → Foundation → Project. Se incorporaron Notepad/Log/Memory, la relación Skills/Scripts con Automation y las tres vías de Change. DESIGN recoge la presentación visual breve y el enlace destacado a Change. Revisados los cinco documentos alfa; verificados 18 enlaces y anclas locales, procedimientos y formatos del SDLC intactos, claves de frontmatter de DESIGN conservadas y git diff --check correcto. El usuario solicitó commit y push de estos cambios a main.
+- Se simplificó el inicio de Foundation y se añadió AIDD-Verification.html, enlazado desde Change y los Markdown alfa. Incluye trazabilidad Spec → Requirement → Scenario, sintaxis Markdown/EARS/Gherkin y resaltado verde; IDs y etiquetas en negrita con color normal. SDLC y DESIGN alineados. Verificados 22 enlaces locales, navegación, controles y temas en Edge/Playwright a 1366, 1024 y 390 píxeles, además del contraste y la conservación del texto. git diff --check correcto. El usuario solicitó commit y push de los cambios a main.
 
 NEXT
 ----
-- Log y Memory mantienen abiertos sus formatos y almacenamiento. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
+- Unificar el idioma del SDLC. Log y Memory mantienen abiertos sus formatos y almacenamiento. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
 
 BLOCK
 -----

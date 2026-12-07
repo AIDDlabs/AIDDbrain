@@ -8,6 +8,7 @@ The project Playbook selects and adapts these practices.
 
 - [Visual overview: Framework → Foundation → Project](AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](AIDD-Change.html).
+- [Requirements and verification: Spec → Requirement → Scenario](AIDD-Verification.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
 ## 1. General model
@@ -206,6 +207,9 @@ The selected SDLC determines whether behavior scenarios use `.feature` files,
 their granularity, location, and relation to executable tests.
 In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated tests;
 it is not executed directly.
+
+See the [traceability and syntax explainer](AIDD-Verification.html) for a linked
+example of spec sections, EARS requirements, and Gherkin scenarios.
 
 ## 8. Working memory
 

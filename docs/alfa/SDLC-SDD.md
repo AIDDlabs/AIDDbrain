@@ -13,7 +13,7 @@
 |---|---|---|
 | **Intent** | El porqué: un problema del usuario o una necesidad técnica. | Temporal: se cierra cuando el problema está resuelto. |
 | **Spec** | El cómo: una parte del sistema, con sus límites, sus datos y sus reglas. | Permanente: vive con el código. Cada intent que la crea o la reabre abre un ciclo de estados. No tiene número de versión: el ciclo se identifica por su intent. |
-| **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. Es un criterio de la sección Verificación de la spec. | Permanente, dentro de su spec. |
+| **Requisito EARS** | La regla: un comportamiento concreto de una spec, con la sintaxis EARS. Es un criterio de la sección `Verification` de la spec. | Permanente, dentro de su spec. |
 | **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
 | **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
 
@@ -182,9 +182,12 @@ Después del frontmatter, la spec tiene **tres secciones**, en este orden.
 
 | Sección | Contenido |
 |---|---|
-| `## Problema` | Concreta el problema del intent en esta parte del sistema. Describe la necesidad técnica. |
-| `## Solución` | Títulos de nivel 3 numerados y listas cortas de acciones. Nombra los componentes principales y sus responsabilidades. Incluye rutas si aclaran el alcance. Usa scripts de apoyo para las tareas deterministas. |
-| `## Verificación` | Hasta 9 criterios en formato EARS. Cada criterio tiene un ID local único, de `R1` a `R9`. |
+| `## Problem` | State the problem from the Intent for this part of the system. |
+| `## Solution` | Use numbered level-three headings and short action lists. Identify components and responsibilities. Include paths when useful. Use scripts for deterministic tasks. |
+| `## Verification` | Define up to nine EARS criteria. Give each criterion a unique local ID from `R1` to `R9`. |
+
+Use the English headings in this order. See the
+[traceability and syntax explainer](AIDD-Verification.html) for a linked example.
 
 Dentro de la spec, usa el ID local (`R1`). Fuera de la spec, usa el ID completo: el ID de la spec y el ID local juntos. Ejemplo: `R1` de `S0001` es `S0001R1`.
 
@@ -228,11 +231,13 @@ Formato: un solo archivo por spec. Una sección por ciclo, con el ID de su inten
 - <hallazgo sin arreglar, desviación o límite conocido>.
 ```
 
-Las secciones de ciclos anteriores se conservan: son el histórico de la spec. Si existe el informe, la sección Verificación de la spec lo enlaza.
+Las secciones de ciclos anteriores se conservan: son el histórico de la spec. Si existe el informe, la sección `Verification` de la spec lo enlaza.
 
 ### Requisito EARS
 
-Cada criterio es un checkbox en la sección Verificación. Lleva su ID local, su slug y su frase EARS.
+Each criterion is a checkbox in `Verification`: local ID, slug, and an EARS sentence.
+Use the [EARS patterns](https://alistairmavin.com/ears/) to state the condition or
+event, system, and required response.
 
 - Marca el checkbox cuando la verificación confirma el comportamiento.
 - Desmárcalo si el criterio cambia.
@@ -245,7 +250,12 @@ Cada criterio es un checkbox en la sección Verificación. Lleva su ID local, su
 
 ### Archivo `.feature`
 
-Gherkin no tiene frontmatter. En su lugar, las **etiquetas** enlazan el archivo con su spec y su requisito:
+Gherkin has no YAML frontmatter. Feature tags link the file and its scenarios
+to the spec and full requirement ID. One file can contain several scenarios
+for that requirement. Each scenario describes a concrete case: initial context
+(`Given`), action or event (`When`), and observable result (`Then`).
+Use a colon after `Feature` and `Scenario`, and no colon after step keywords.
+See the [Gherkin reference](https://cucumber.io/docs/gherkin/reference/).
 
 ```gherkin
 @S0001 @S0001R1
@@ -287,7 +297,7 @@ Mantén un archivo por requisito. Reutiliza la preparación y las ejecuciones cu
 
 1. **Revisa el diff** del par spec–intent. Comprueba que el código, la spec, los IDs de los requisitos y los `.feature` coinciden. Comprueba que el intent del ciclo es el último de `intent_ids`. Arregla los hallazgos. Si uno queda sin arreglar, o hay una desviación o un límite conocido, anótalo en el apartado Revisión del informe de la spec (sección 6). Las decisiones técnicas generales van al blueprint o a un ADR.
 2. **Verifica el estado final de la spec.** Ejecuta las pruebas, las comprobaciones de tipos y la compilación que correspondan. Para una skill, haz la evaluación de principio a fin en el harness de destino. Si el propio repositorio es un destino adecuado, prueba también la skill en él. Comprueba que la ejecución conserva los datos originales. No metas datos de prueba locales en la integración.
-3. **Anota lo que no salió bien.** Si todo pasa, basta con los checkboxes. Si un criterio falla o no se puede verificar, anótalo por ID completo en el informe de la spec, con el harness y la revisión o versión probada si importan. Enlaza el informe desde la sección Verificación de la spec. No borres las secciones de ciclos anteriores. Si una comprobación obligatoria falla o no se puede ejecutar, dilo y deja el cambio pendiente.
+3. **Anota lo que no salió bien.** Si todo pasa, basta con los checkboxes. Si un criterio falla o no se puede verificar, anótalo por ID completo en el informe de la spec, con el harness y la revisión o versión probada si importan. Enlaza el informe desde la sección `Verification` de la spec. No borres las secciones de ciclos anteriores. Si una comprobación obligatoria falla o no se puede ejecutar, dilo y deja el cambio pendiente.
 4. **Cierra el ciclo.** En la rama de implementación, pon la spec en `closed` con `completed`. Para una spec descartada o reemplazada, usa la `resolution` de la sección 5. Si se reemplaza, enlaza la spec o el diseño nuevo. Cierra el intent con `completed` cuando todo su alcance está implementado y verificado. Si el intent afecta a varias specs, revísalas todas antes de cerrarlo.
 5. **Actualiza el CHANGELOG** si el cambio afecta a los usuarios: una entrada corta en `Unreleased`. Usa el `CHANGELOG.md` de la raíz del repositorio, o créalo con la primera entrada. Describe el efecto para el usuario. La evidencia se queda en la spec, en las pruebas y, si existe, en el informe de la spec.
 6. **Integra.** Revisa el diff de integración e informa de la evidencia y del trabajo pendiente. El código, el informe (si existe), el estado final de la spec y la entrada del CHANGELOG van en el mismo cambio. Sigue las reglas del repositorio para autorizar, hacer commit, push y merge. Después del merge, comprueba que los cambios están en la rama de integración.

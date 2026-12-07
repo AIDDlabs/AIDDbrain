@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIDD · Requirements and verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+<style>
+:root{--canvas:#040711;--surface:#111A31;--outline:#334166;--ink:#E8ECF8;--muted:#9AA5C4;--primary:#60A5FA;--accent:#4ADE80;--on:#040711;color-scheme:dark}
+[data-theme=light]{--canvas:#F8FAFC;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif}
+main,header,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--outline)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif}.brand img{width:40px;height:40px}.brand span{color:var(--accent)}
+a{color:var(--primary)}button{font:inherit;border:1px solid var(--primary);border-radius:8px;padding:8px 14px;background:var(--surface);color:var(--primary);cursor:pointer}button:hover{box-shadow:0 0 0 1px var(--primary)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--primary);outline-offset:4px}button[aria-pressed=true]{background:var(--primary);color:var(--on)}
+h1{font:400 clamp(1.8rem,4vw,2.8rem)/1.2 Audiowide,system-ui,sans-serif;margin:12px 0}h2{font-size:1.45rem;font-weight:500;margin:0 0 12px}h3{font-size:1.12rem;margin:0 0 8px}p{margin:0 0 12px}.hero{padding:18px 0 8px}.eyebrow,.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.muted,small{color:var(--muted)}section{margin:24px 0 36px}
+.trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.column{min-width:0}.column>.label{display:block;margin-bottom:10px}.card{padding:18px;border:1px solid var(--outline);border-radius:10px;background:var(--surface);min-width:0}.spec-card{border-left:3px solid var(--accent)}.choice{display:block;width:100%;text-align:left;margin-bottom:10px;color:var(--ink);border-color:var(--outline)}.choice strong,.choice small{display:block}.choice strong{color:var(--primary)}.choice[aria-pressed=true]{background:var(--surface);color:var(--ink);border:2px solid var(--primary);padding:7px 13px}.choice[aria-pressed=true] strong{color:var(--primary)}
+.identity{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:14px;margin-top:12px;border-left:3px solid var(--accent);background:var(--surface)}.identity code{color:var(--accent)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.code-card{padding:20px;border:1px solid var(--outline);border-radius:10px;background:var(--surface)}code,pre{font-family:'Fira Code',ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-size:.88rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:12px 0 0}.file{display:block;color:var(--muted);overflow-wrap:anywhere}.syntax-key{display:flex;flex-wrap:wrap;gap:10px;color:var(--accent);margin-bottom:14px}.syntax-key span{border-bottom:1px solid var(--outline);padding:4px 8px}.code-card p{margin:12px 0 0}details{margin-top:16px}summary{cursor:pointer;color:var(--primary)}.patterns{display:grid;gap:12px;margin-top:14px}.patterns code{display:block;overflow-wrap:anywhere}
+.syntax-heading,.syntax-word{color:var(--accent);font-weight:500}.syntax-heading{font-weight:700}.syntax-id{font-weight:700}.note{margin-top:12px;color:var(--muted);font-size:.9rem}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}footer a{display:inline-block;margin:0 14px 6px 0}
+@media(max-width:720px){main,header,footer{padding:16px}.brand small{display:none}.trace{grid-template-columns:1fr;gap:12px}.column>.label{margin-bottom:6px}.code-card{padding:14px}.hero{padding-top:12px}}
+@media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}header button{display:none}.card,.code-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="40" height="40"><span>AIDD</span><small class="muted"> / verification</small></div><button id="theme" aria-pressed="false">Dark theme</button></header>
+<main>
+<a href="AIDD-Change.html">← Change</a>
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Spec-anchored example</div><h1>Trace the behavior.</h1></div>
+<section aria-labelledby="trace-title">
+<h2 id="trace-title">01 / Spec → Requirement → Scenario</h2>
+<div class="trace">
+<div class="column"><span class="label">Spec · 0–9 requirements</span><div class="card spec-card"><h3><code>S0001</code> · User access</h3><small>One capability. Stable identity.</small></div></div>
+<div class="column"><span class="label">Requirement · select a rule</span><button class="choice" data-requirement="R1" aria-pressed="true"><strong>R1 · Grant access</strong><small>Valid credentials</small></button><button class="choice" data-requirement="R2" aria-pressed="false"><strong>R2 · Deny access</strong><small>Invalid credentials</small></button></div>
+<div class="column"><span class="label">Scenario · select an example</span><div id="scenarios"></div></div>
+</div>
+<div class="identity" aria-live="polite"><code>S0001</code><span>+</span><code id="local-id">R1</code><span>→</span><code id="full-id">S0001R1</code><span>→</span><span id="scenario-label">Correct password</span></div>
+<p class="note">A requirement has 0–1 .feature file. Each file contains 1+ scenarios. Tags connect every scenario to its requirement.</p>
+</section>
+<section aria-labelledby="syntax-title">
+<h2 id="syntax-title">02 / Three levels of syntax</h2>
+<div class="toolbar" role="group" aria-label="Syntax examples"><button data-syntax="spec" aria-pressed="true">Spec · Markdown</button><button data-syntax="ears" aria-pressed="false">Requirement · EARS</button><button data-syntax="gherkin" aria-pressed="false">Scenario · Gherkin</button></div>
+<div class="code-card" id="syntax-content" aria-live="polite"></div>
+<details><summary>EARS pattern reference</summary><div class="patterns">
+<div><strong>Always</strong><code>The system shall [response].</code></div>
+<div><strong>Event</strong><code>When [event], the system shall [response].</code></div>
+<div><strong>State</strong><code>While [state], the system shall [response].</code></div>
+<div><strong>Optional feature</strong><code>Where [feature is included], the system shall [response].</code></div>
+<div><strong>Unwanted behavior</strong><code>If [unwanted event], then the system shall [response].</code></div>
+<div><strong>Combined</strong><code>While [state], when [event], the system shall [response].</code></div>
+</div></details>
+</section>
+</main>
+<footer><a href="AIDD-Change.html">Change paths</a><a href="SDLC-SDD.md">AIDD SDLC · conventions</a><a href="https://alistairmavin.com/ears/">EARS · syntax reference</a><a href="https://cucumber.io/docs/gherkin/reference/">Gherkin · syntax reference</a><p>AIDD · Alpha · .feature files are required for feat changes with medium or high impact in this SDLC.</p></footer>
+<script>
+const requirements = {
+  R1: { slug: 'grant-access', title: 'Grant access', rule: 'When a user submits valid credentials, the access service shall grant access.', pattern: 'When [event], the [system] shall [response].', scenarios: [
+    { name: 'Correct password', given: 'a registered user with a valid password', when: 'the user submits those credentials', then: 'access is granted' }
+  ] },
+  R2: { slug: 'deny-access', title: 'Deny access', rule: 'If a user submits invalid credentials, then the access service shall deny access.', pattern: 'If [unwanted event], then the [system] shall [response].', scenarios: [
+    { name: 'Wrong password', given: 'a registered user', when: 'the user submits an incorrect password', then: 'access is denied' },
+    { name: 'Unknown user', given: 'an email with no registered account', when: 'credentials are submitted for that email', then: 'access is denied' }
+  ] }
+};
+const state = { requirement: 'R1', scenario: 0, syntax: 'spec' };
+const element = id => document.getElementById(id);
+const fullId = () => 'S0001' + state.requirement;
+function highlightCode(code, text) {
+  const tokens = /(^#{1,3} .+$)|(@?S[0-9]{4}(?:R[1-9])?|`R[1-9]`)|\b(Feature|Scenario|Given|When|Then|And|But|While|Where|If|then|when|shall)\b/gm;
+  let position = 0;
+  code.replaceChildren();
+  for (const match of text.matchAll(tokens)) {
+    code.append(document.createTextNode(text.slice(position, match.index)));
+    const token = document.createElement('span');
+    token.className = match[1] ? 'syntax-heading' : match[2] ? 'syntax-id' : 'syntax-word';
+    token.textContent = match[0];
+    code.append(token);
+    position = match.index + match[0].length;
+  }
+  code.append(document.createTextNode(text.slice(position)));
+}
+function makeCode(text) {
+  const pre = document.createElement('pre');
+  const code = document.createElement('code');
+  highlightCode(code, text);
+  pre.append(code);
+  return pre;
+}
+function syntaxData() {
+  const requirement = requirements[state.requirement];
+  const scenario = requirement.scenarios[state.scenario];
+  const tick = String.fromCharCode(96);
+  const spec = ['# S0001 · User access', '', '## Problem', 'Users need access with valid credentials.', 'Invalid credentials must not grant access.', '', '## Solution', '### 1. Check credentials', '- Check the submitted account and password.', '- Grant or deny access from that result.', '', '## Verification', ...Object.entries(requirements).map(([id, value]) => '- [ ] ' + tick + id + tick + ' · ' + tick + value.slug + tick + ' — ' + value.rule)].join('\n');
+  const gherkin = ['@S0001 @' + fullId(), 'Feature: ' + fullId() + ' - ' + requirement.title, '  ' + requirement.rule, '', '  Scenario: ' + scenario.name, '    Given ' + scenario.given, '    When ' + scenario.when, '    Then ' + scenario.then].join('\n');
+  return {
+    spec: { file: 'S0001.user-access.spec.md · body after YAML frontmatter', keys: ['Problem · why', 'Solution · how', 'Verification · observable rules'], text: spec, note: 'Local IDs inside the spec: R1, R2. Keep the three headings in this order.' },
+    ears: { file: fullId() + ' · ' + requirement.title, keys: ['Condition / event', 'System', 'Required response'], text: requirement.pattern + '\n\n' + requirement.rule, note: 'EARS states a rule. The checkbox records whether required verification is complete.' },
+    gherkin: { file: fullId() + '.' + requirement.slug + '.feature · selected scenario excerpt', keys: ['Given · context', 'When · action', 'Then · observable result'], text: gherkin, note: 'Feature and Scenario use a colon. Given, When, and Then do not. Feature tags also apply to its scenarios.' }
+  }[state.syntax];
+}
+function renderSyntax() {
+  const data = syntaxData();
+  const file = document.createElement('code');
+  file.className = 'file';
+  file.textContent = data.file;
+  const keys = document.createElement('div');
+  keys.className = 'syntax-key';
+  data.keys.forEach(text => {
+    const label = document.createElement('span');
+    label.textContent = text;
+    keys.append(label);
+  });
+  const note = document.createElement('p');
+  note.className = 'muted';
+  note.textContent = data.note;
+  element('syntax-content').replaceChildren(keys, file, makeCode(data.text), note);
+}
+function renderScenarios() {
+  const buttons = requirements[state.requirement].scenarios.map((scenario, index) => {
+    const button = document.createElement('button');
+    button.className = 'choice';
+    button.textContent = scenario.name;
+    button.setAttribute('aria-pressed', String(index === state.scenario));
+    button.onclick = () => {
+      state.scenario = index;
+      updateScenarioSelection();
+    };
+    return button;
+  });
+  element('scenarios').replaceChildren(...buttons);
+}
+function updateScenarioSelection() {
+  element('scenarios').querySelectorAll('button').forEach((button, index) => button.setAttribute('aria-pressed', String(index === state.scenario)));
+  element('scenario-label').textContent = requirements[state.requirement].scenarios[state.scenario].name;
+  renderSyntax();
+}
+function selectRequirement(button) {
+  state.requirement = button.dataset.requirement;
+  state.scenario = 0;
+  document.querySelectorAll('[data-requirement]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
+  element('local-id').textContent = state.requirement;
+  element('full-id').textContent = fullId();
+  renderScenarios();
+  updateScenarioSelection();
+}
+function selectSyntax(button) {
+  state.syntax = button.dataset.syntax;
+  document.querySelectorAll('[data-syntax]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
+  renderSyntax();
+}
+document.querySelectorAll('[data-requirement]').forEach(button => button.onclick = () => selectRequirement(button));
+document.querySelectorAll('[data-syntax]').forEach(button => button.onclick = () => selectSyntax(button));
+element('theme').onclick = () => {
+  const isLight = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.theme = isLight ? 'dark' : 'light';
+  element('theme').textContent = isLight ? 'Light theme' : 'Dark theme';
+  element('theme').setAttribute('aria-pressed', String(isLight));
+};
+renderScenarios();
+updateScenarioSelection();
+document.querySelectorAll('.patterns code').forEach(code => highlightCode(code, code.textContent));
+</script>
+</body>
+</html>

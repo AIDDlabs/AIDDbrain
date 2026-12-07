@@ -94,12 +94,15 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 | View | Order and content |
 |---|---|
 | Overview | Framework → Foundation → Project. |
-| Framework | Brief role labels; Notepad, Log, Memory; Skills and Scripts. |
+| Framework | Notepad, Log, Memory; Skills and Scripts. |
 | Foundation | README and AGENTS → Brief, Blueprint, Playbook. |
 | Project | Knowledge and Change, supported by Automation. |
 | Change | Spec-less · Spec-first · Spec-anchored, with implementation and verification in every path. |
+| Verification | Spec → Requirement → Scenario; selectable examples of Markdown, EARS, and Gherkin. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
+- In the model overview, start with a compact title and the Framework diagram. Avoid a separate menu,
+  overview, or introductory role summary that repeats the main sections.
 - Put additional detail behind selection controls.
 - Keep principles compact. Avoid introductory text cards with long paragraphs.
 - Highlight the link from Project to [Change management](AIDD-Change.html)
@@ -124,6 +127,8 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
 - Blue means "you can act on it". Use `primary` for every element that the reader can act on: links, buttons, controls, boxes that are links, hover, and keyboard focus. Pair solid blue buttons with `on-primary` text.
 - Green means "you cannot act on it, but it is important". Use `accent` only for elements that the reader cannot act on: borders of important boxes, the current page, highlighted connections, highlighted text, and decoration. Pair solid green fills with `on-accent` text.
 - Never use `accent` on an element that the reader can act on.
+- In syntax examples, use `accent` for keywords and headings. Use the normal
+  text color and bold monospace for identifiers and tags. Keep the existing palette.
 - Do not use `accent` as a status. A status always has its text label.
 - Use the status colors with a text label, never alone:
   - `verified` green for checks that pass.
