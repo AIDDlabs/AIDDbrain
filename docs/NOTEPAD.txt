@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se invirtió Framework en AIDD-Foundation.html: Notepad/Log/Memory arriba y Skills/Scripts debajo en Automation; distinción clave Intelligence/Determinism en cajas y detalles. Verificados orden, etiquetas y sintaxis JavaScript.
+- Se separó la gestión del cambio en AIDD-Change.html y se dejó un enlace desde Foundation. Modelo visual acordado: Spec-less (Vibe / Intent), Spec-first y Spec-anchored (un Intent puede afectar a varias specs), con final común Code + Git history. Verificados contenido, alineación a 1366 y 1024 píxeles, móvil, tema, navegación y controles de Foundation con Edge/Playwright; git diff --check correcto. El usuario solicitó commit y push a main.
 
 NEXT
 ----
-- Refinar los tres mapas del framework AIDD con el usuario antes de propagar acuerdos a otros documentos; sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
+- Revisar AIDD-Change.html con el usuario: mantener la comparación general y visual, refinar solo los puntos que el usuario solicite; mantener propuestas separadas de acuerdos antes de propagarlas. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
 
 BLOCK
 -----

@@ -23,13 +23,13 @@
 <div class="lane"><div class="label">Context &amp; change</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change</strong><small>What we change</small></button></div></div>
 <div class="connector">supported by</div>
 <div class="lane"><div class="label">Execution</div><button class="node" data-key="automation" aria-pressed="false"><strong>Automation</strong><small>What we can run</small></button></div>
-<div class="card detail" aria-live="polite"><h3 id="projectTitle">Knowledge — What we know</h3><p id="projectText">Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work.</p></div></section>
+<div class="card detail" aria-live="polite"><h3 id="projectTitle">Knowledge — What we know</h3><p id="projectText">Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work.</p></div><p style="margin-top:16px"><a href="AIDD-Change.html" style="color:var(--primary)">Explore change management →</a> · SDD variants, behavior scenarios, and simple changes.</p></section>
 <section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">03 / Framework</h2><p class="muted">Continuity for agents. Intelligence and determinism for execution.</p>
 <div class="lane"><div class="label">Continuity</div><div class="grid three"><button class="node" data-key="notepad" aria-pressed="true"><strong>Notepad</strong><small>Next action</small></button><button class="node" data-key="log" aria-pressed="false"><strong>Log</strong><small>Work performed</small></button><button class="node" data-key="memory" aria-pressed="false"><strong>Memory</strong><small>Retained learning</small></button></div></div>
 <div class="connector">act → record → learn ↺</div>
 <div class="lane"><div class="label">Automation</div><div class="grid"><button class="node" data-key="skills" aria-pressed="false"><strong>Skills</strong><small>Intelligence</small></button><button class="node" data-key="scripts" aria-pressed="false"><strong>Scripts</strong><small>Determinism</small></button></div></div>
 <div class="card detail" aria-live="polite"><h3 id="frameworkTitle">Notepad — Next action</h3><p id="frameworkText">Immediate work, blockers, and open questions. Replace this short working state as work advances.</p></div></section>
-<section id="sdd" class="section" aria-labelledby="sdd-title"><h2 id="sdd-title">04 / SDD · To refine</h2><p class="muted">Two approaches. Working example, not a selected process.</p><div class="toolbar"><button id="first" aria-pressed="true">Spec-first</button><button id="anchored" aria-pressed="false">Spec-anchored</button><button id="next">Next change</button><button id="reset">Reset</button></div><div class="diagram" aria-live="polite"><div class="label" id="counter">Change 1 of 3</div><div id="flow"></div></div><div class="card detail" aria-live="polite"><h3>Spec lifecycle</h3><p id="explain"></p></div><noscript><p>Spec-first: specs describe changes. Spec-anchored: a maintained spec describes a capability.</p></noscript></section>
+
 </main><footer>AIDD · Alpha · Formats, storage, and lifecycle rules remain open.</footer><script>
 const details = {
 foundationGroup: ['Foundation — Define and guide', 'README and AGENTS lead to Brief, Blueprint, and Playbook: product, technology, and working practices.'],
@@ -47,10 +47,9 @@ knowledge: ['Knowledge — What we know', 'Glossary, Roadmap, Changelog, models,
 automation: ['Automation — What we can run', 'Project scripts, skills, tests, evals, and workflows. A skill can combine instructions, references, and executable scripts; it need not fit a single category.'],
 skills: ['Skills — Intelligence', 'Guide the agent when interpretation, reasoning, or judgment is needed. A skill can consult knowledge and delegate deterministic tasks to scripts.'],
 scripts: ['Scripts — Determinism', 'Execute defined operations with repeatable results, directly or through skills. Prefer scripts when the task does not require interpretation.'],
-change: ['Change — One intervention', 'An intervention that uses and updates project knowledge and resources. Intent, plan, specs, and verification depend on the selected SDLC. SDD defines how specs support the change; its options remain to be refined below.'],
+change: ['Change — One intervention', 'An intervention that uses and updates project knowledge and resources. Intent, plan, specs, and verification depend on the selected SDLC. SDD defines how specs support the change; its options are explored in the Change working document.'],
 };
 const $ = id => document.getElementById(id);
-const simulation = {mode: 'first', step: 1};
 function selectDocument(button) {
   const section = button.closest('[data-panel]');
   section.querySelectorAll('.node').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
@@ -64,29 +63,10 @@ document.querySelectorAll('[data-panel]').forEach(section => {
   const selected = section.querySelector('[aria-pressed="true"]') || buttons[0];
   selectDocument(selected);
 });
-function renderRow(label, description) {
-  return '<div class="timeline">' + [1, 2, 3].map(index => '<div class="tile ' + (index > simulation.step ? 'future' : '') + '"><strong>' + label + ' ' + index + '</strong><br><small>' + description(index) + '</small></div>').join('') + '</div>';
-}
-function render() {
-  const isFirst = simulation.mode === 'first';
-  $('first').setAttribute('aria-pressed', String(isFirst));
-  $('anchored').setAttribute('aria-pressed', String(!isFirst));
-  $('counter').textContent = 'Change ' + simulation.step + ' of 3';
-  const need = renderRow(isFirst ? 'Change' : 'Intent', () => 'Need');
-  const specification = isFirst ? renderRow('Spec', index => index <= simulation.step ? 'Archived' : 'Future') : '<div class="anchor"><strong>Living Spec · S0001</strong><br>Update ' + simulation.step + ' · same identity</div>';
-  $('flow').innerHTML = need + '<div class="arrow">↓</div>' + specification + '<div class="arrow">↓</div><div class="anchor">Project update · ' + simulation.step + '</div>';
-  $('explain').textContent = isFirst ? 'One spec per change; archive after delivery.' : 'One maintained spec per capability; successive intents update it.';
-  $('next').disabled = simulation.step === 3;
-}
-$('first').onclick = () => { simulation.mode = 'first'; render(); };
-$('anchored').onclick = () => { simulation.mode = 'anchored'; render(); };
-$('next').onclick = () => { simulation.step = Math.min(3, simulation.step + 1); render(); };
-$('reset').onclick = () => { simulation.step = 1; render(); };
 $('theme').onclick = () => {
   const isLight = document.documentElement.dataset.theme !== 'light';
   document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
   $('theme').textContent = isLight ? 'Dark theme' : 'Light theme';
   $('theme').setAttribute('aria-pressed', String(isLight));
 };
-render();
 </script></body></html>

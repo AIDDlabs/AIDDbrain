@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIDD · Change management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+<style>
+:root{--canvas:#040711;--surface:#111A31;--outline:#334166;--ink:#E8ECF8;--muted:#9AA5C4;--primary:#60A5FA;--accent:#4ADE80;--on:#040711;color-scheme:dark}
+[data-theme=light]{--canvas:#F8FAFC;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#2563EB;--accent:#15803D;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif}
+main,header,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--outline);gap:12px}
+a{color:var(--primary)}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif}.brand img{width:40px;height:40px}.brand span{color:var(--accent)}
+h1{font:400 clamp(2.2rem,6vw,4rem)/1.15 Audiowide,system-ui,sans-serif;margin:12px 0}h2{font-size:1.45rem;font-weight:500;margin:0 0 12px}h3{font-size:1.25rem;margin:0 0 4px}p{margin:0 0 12px}
+.hero{padding:24px 0}.eyebrow,.label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.muted,small{color:var(--muted)}code{font-family:'Fira Code',monospace;font-size:.94em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.lanes{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--surface);border:1px solid var(--outline);border-radius:12px;padding:20px;min-width:0}
+.flow{display:grid;grid-auto-rows:minmax(70px,auto);gap:30px;list-style:none;padding:0;margin:20px 0}.flow>li{position:relative;text-align:center}.flow>li+li:before{content:'↓';position:absolute;top:-30px;left:0;right:0;color:var(--accent);font-size:1.3rem;line-height:30px}.flow>.skip+li:before{content:none}.skip{visibility:hidden}.flow>.skip+li.bridge:before{content:'↓'}.bridge:after{content:'';position:absolute;left:50%;top:-130px;height:108px;border-left:1px solid var(--accent)}
+.step{height:100%;min-height:70px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--outline);border-radius:8px;background:var(--canvas);padding:10px 12px}.step strong,.step small{display:block}.spec{border-color:var(--primary)}.result{border-color:var(--accent)}
+.tradeoff{font-size:.93rem;margin:0}.tradeoff strong{color:var(--accent)}
+footer{border-top:1px solid var(--outline);font-size:.85rem;color:var(--muted)}
+@media(max-width:960px){.lanes{grid-template-columns:1fr}}
+@media(max-width:650px){main,header,footer{padding:16px}.grid{grid-template-columns:1fr}.brand{gap:8px}.brand small{display:none}.card{padding:16px}.hero{padding:18px 0}}
+@media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#2563EB;--accent:#15803D;color-scheme:light}header button{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="40" height="40"><span>AIDD</span><small> / change</small></div><button id="theme" aria-pressed="false">Dark theme</button></header>
+<main>
+<a href="AIDD-Foundation.html">← Foundation</a>
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Change.</h1><p class="muted">Three paths for change: explore an idea, define a change, or evolve a capability.</p></div>
+<div class="grid lanes">
+<article class="card" id="spec-less">
+<h3>Spec-less</h3><p class="muted">From idea to code. No spec.</p>
+<ol class="flow" aria-label="Spec-less flow">
+<li><div class="step"><strong>Vibe / Intent</strong><small>Explore an idea or state a purpose.</small></div></li>
+<li class="skip" aria-hidden="true"></li>
+<li class="bridge"><div class="step"><strong>Implement + verify</strong><small>Code and tests.</small></div></li>
+<li class="skip" aria-hidden="true"></li>
+<li class="bridge"><div class="step result"><strong>Code + Git history</strong></div></li>
+</ol>
+<p class="tradeoff"><strong>Less documentation.</strong> Keep the change small.</p>
+</article>
+<article class="card" id="spec-first">
+<h3>Spec-first</h3><p class="muted">One spec per change.</p>
+<ol class="flow" aria-label="Spec-first flow">
+<li class="skip" aria-hidden="true"></li>
+<li><div class="step spec"><strong>Write the spec</strong><small>Define this change.</small></div></li>
+<li><div class="step"><strong>Implement + verify</strong><small>Code and tests.</small></div></li>
+<li><div class="step"><strong>Discard or archive the spec</strong><small>The spec ends with this change.</small></div></li>
+<li><div class="step result"><strong>Code + Git history</strong></div></li>
+</ol>
+<p class="tradeoff"><strong>Less spec maintenance.</strong> Current behavior needs another reference.</p>
+</article>
+<article class="card" id="spec-anchored">
+<h3>Spec-anchored</h3><p class="muted">One Intent can affect several specs.</p>
+<ol class="flow" aria-label="Spec-anchored flow">
+<li><div class="step"><strong>Intent</strong><small>State the purpose of this change.</small></div></li>
+<li><div class="step spec"><strong>Write or update specs</strong><small>Define the resulting behavior.</small></div></li>
+<li><div class="step"><strong>Implement + verify</strong><small>Code and tests.</small></div></li>
+<li><div class="step"><strong>Keep the specs</strong><small>The specs evolve with each change.</small></div></li>
+<li><div class="step result"><strong>Code + Git history</strong></div></li>
+</ol>
+<p class="tradeoff"><strong>Current behavior stays explicit.</strong> Keep specs and code aligned.</p>
+</article>
+</div>
+</main>
+<footer>AIDD · Alpha · Details remain open. <a href="AIDD-Foundation.html">Return to Foundation</a>.</footer>
+<script>
+document.getElementById('theme').onclick = () => {
+  const root = document.documentElement;
+  const isLight = root.dataset.theme === 'light';
+  root.dataset.theme = isLight ? 'dark' : 'light';
+  const button = document.getElementById('theme');
+  button.textContent = isLight ? 'Light theme' : 'Dark theme';
+  button.setAttribute('aria-pressed', String(isLight));
+};
+</script>
+</body>
+</html>
