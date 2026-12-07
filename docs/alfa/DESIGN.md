@@ -91,6 +91,13 @@ the theme colors below. Blue marks actions. Green marks important context.
 Use the [working model](foundation.md) for artifact responsibilities and the
 [visual overview](AIDD-Foundation.html) for the presentation pattern.
 
+| Explainer | Visual responsibility |
+|---|---|
+| [Foundation](AIDD-Foundation.html) | Introduce the working model groups. |
+| [Change](AIDD-Change.html) | Compare three change paths. |
+| [Verification](AIDD-Verification.html) | Explore traceability and syntax. |
+| [Catalog](AIDD-Catalog.html) | Compare document types and essential frontmatter in two tables. |
+
 | View | Order and content |
 |---|---|
 | Overview | Framework → Foundation → Project. |
@@ -109,6 +116,16 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 - Highlight the link from Project to [Change management](AIDD-Change.html)
   with a blue border, a clear title, and an arrow. Show the three path names.
 - Link back from Change to the Project section.
+- Link from Change to Verification, and back from Verification to Change.
+- Link from Foundation to Catalog, and back from Catalog to Foundation.
+- Keep Catalog's five columns. Include extensions in document names and
+  required or optional use in Condition. Use Framework, Foundation, and Project
+  for Scope; Living, Temporary, and Cumulative for Evolution.
+- Keep frontmatter in a second table: Attribute, Purpose, Applies to, Values / rule.
+  Its rows are independent of the document-type filters. Distinguish status from
+  resolution and show fields only for the document types defined by the SDLC.
+- Keep Verification focused on traceability and syntax. Show optional EARS
+  patterns in a disclosure; keep execution and evidence procedures in the SDLC.
 - Keep the reading order on mobile. Show keyboard focus and support both themes.
 
 ## Brand mark
@@ -144,7 +161,9 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
 - Use Roboto for reading text, controls, tables, and section headings: `headline-md`, `headline-sm`, `body-md`, and `label-sm`.
 - Use `code` (Fira Code) for commands, source code, paths, and document IDs. Its ligatures are off, so the reader sees each character.
 - Fallback fonts: `system-ui, sans-serif` after Audiowide and Roboto; `ui-monospace, Consolas, monospace` after Fira Code.
-- All three fonts use the SIL Open Font License. Host them with the artifact or embed them in exported files.
+- All three fonts use the SIL Open Font License. Online HTML explainers can
+  load them from Google Fonts, with the fallbacks above. Host or embed them
+  for offline artifacts and exports.
 
 ## Mermaid diagrams
 

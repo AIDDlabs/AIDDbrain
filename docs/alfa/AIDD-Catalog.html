@@ -15,6 +15,7 @@ a{color:var(--primary)}button,select{font:inherit;color:var(--primary);backgroun
 .legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin:12px 0 20px;font-size:.9rem}.legend strong{color:var(--accent);margin-right:5px}.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:20px 0 14px}.toolbar label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}select{min-width:160px}.count{margin-left:auto;font-size:.9rem;color:var(--muted);padding:8px 0}.table-wrap{overflow-x:auto;border:1px solid var(--outline);border-radius:12px;background:var(--surface)}table{width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-size:.9rem}caption{text-align:left;padding:14px 18px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--outline)}th,td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--outline)}thead th{font-weight:600;background:var(--canvas)}tbody th{width:20%;font-weight:500}td:nth-child(2){width:23%}td:nth-child(3){width:31%}td:nth-child(4),td:nth-child(5){white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:var(--canvas)}tbody th small{display:block;font:400 .8rem/1.5 Roboto,system-ui,sans-serif}.scope{font-size:.8rem;border:1px solid var(--outline);border-radius:5px;padding:3px 7px}.evolution{font-weight:500}.empty{padding:24px;text-align:center;color:var(--muted)}.note{font-size:.85rem;color:var(--muted);margin:14px 0}.mobile-hint{display:none}footer{border-top:1px solid var(--outline);font-size:.85rem;color:var(--muted)}footer a{display:inline-block;margin:0 16px 6px 0}[hidden]{display:none!important}
 @media(max-width:720px){main,header,footer{padding:16px}.brand small{display:none}.mobile-hint{display:block;margin:0 0 8px;font-size:.8rem;color:var(--muted)}.toolbar{gap:10px}.toolbar label{flex:1}select{min-width:0;width:100%}.count{margin-left:0;flex-basis:100%;padding:0}.hero{padding-top:12px}}
 @media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}header button,.toolbar,.mobile-hint{display:none}.table-wrap{overflow:visible;border:0}table{min-width:0;font-size:9pt}th,td{padding:6px}code{font-size:8pt}tr{break-inside:avoid}thead{display:table-header-group}}
+h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32px}.metadata td:nth-child(2){width:27%}.metadata td:nth-child(3){width:14%;white-space:nowrap}.metadata td:last-child{width:39%;white-space:normal}.states{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.states strong{font-weight:500}
 </style>
 </head>
 <body>
@@ -22,6 +23,8 @@ a{color:var(--primary)}button,select{font:inherit;color:var(--primary);backgroun
 <main>
 <a href="AIDD-Foundation.html">← Foundation</a>
 <div class="hero"><div class="eyebrow">AIDD · Alpha · Document types</div><h1>Document catalog.</h1></div>
+<section id="document-types" aria-labelledby="types-title">
+<h2 id="types-title">01 / Document types</h2>
 <div class="legend" aria-label="Evolution values"><span><strong>Living</strong>Update current content.</span><span><strong>Temporary</strong>Close after the intervention.</span><span><strong>Cumulative</strong>Add and retain records.</span></div>
 <div class="toolbar"><label>Scope<select id="scope"><option value="all">All scopes</option><option>Framework</option><option>Foundation</option><option>Project</option></select></label><label>Evolution<select id="evolution"><option value="all">All evolution types</option><option>Living</option><option>Temporary</option><option>Cumulative</option></select></label><span class="count" id="count" role="status" aria-live="polite"></span></div>
 <p class="mobile-hint" id="scroll-hint">Scroll the table horizontally to see all columns.</p>
@@ -58,11 +61,33 @@ a{color:var(--primary)}button,select{font:inherit;color:var(--primary);backgroun
 </div>
 <p class="note">Temporary documents can remain as history. Evolution is separate from draft, active, or closed status.</p>
 <p class="note">Names are illustrative unless prescribed by the selected SDLC or Agent Skills. Log and Memory storage remain open.</p>
+</section>
+<section id="frontmatter" aria-labelledby="frontmatter-title">
+<h2 id="frontmatter-title">02 / Essential frontmatter</h2>
+<div class="table-wrap" role="region" aria-label="Essential frontmatter" tabindex="0">
+<table class="metadata">
+<caption>Existing Spec-anchored fields for Intent and Spec documents.</caption>
+<thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th><th scope="col">Applies to</th><th scope="col">Values / rule</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Intent, Spec</td><td><code>I0001</code> for Intent; <code>S0001</code> for Spec.</td></tr>
+<tr><th scope="row"><code>slug</code></th><td>Give the document a short readable name.</td><td>Intent, Spec</td><td>Lowercase kebab-case: <code>user-access</code>.</td></tr>
+<tr><th scope="row"><code>type</code></th><td>Classify the intervention. Spec follows its current Intent.</td><td>Intent, Spec</td><td><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>chore</code>.</td></tr>
+<tr><th scope="row"><code>impact</code></th><td>Indicate how many specs the change affects.</td><td>Intent</td><td><code>low</code>: 0 · <code>medium</code>: 1 · <code>high</code>: 2 or more.</td></tr>
+<tr><th scope="row"><code>status</code></th><td>Show the work state. For Spec, this is the current cycle.</td><td>Intent, Spec</td><td><code>draft</code> · <code>active</code> · <code>closed</code>.</td></tr>
+<tr><th scope="row"><code>resolution</code></th><td>Explain how the work ended. Set when closed.</td><td>Intent, Spec</td><td><code>completed</code>: implemented and verified.<br><code>dropped</code>: stopped before completion.<br><code>superseded</code>: replaced; Spec only.</td></tr>
+<tr><th scope="row"><code>intent_ids</code></th><td>Link the Spec to its change cycles.</td><td>Spec</td><td>Ordered IDs, for example <code>[I0001, I0004]</code>. Last entry identifies the current cycle.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="states" aria-label="Work states"><code>draft</code><span>→</span><code>active</code><span>→</span><code>closed</code><span>+</span><strong>resolution</strong></div>
+<p class="note">A failed check can leave work active. It does not mean dropped. A Living Spec can have a closed cycle.</p>
+<p class="note">The document name stays in its title; no common name or title field is added. These fields do not apply to every document type. <a href="SDLC-SDD.md#6-frontmatter-and-document-bodies">See the SDLC examples →</a></p>
+</section>
 </main>
 <footer><a href="AIDD-Foundation.html">Foundation</a><a href="AIDD-Change.html">Change paths</a><a href="AIDD-Verification.html">Traceability and syntax</a><a href="foundation.md">Working model</a><a href="SDLC-SDD.md">Spec-anchored SDLC</a></footer>
 <script>
 const element = id => document.getElementById(id);
-const rows = [...document.querySelectorAll('tbody tr')];
+const rows = [...document.querySelectorAll('#document-types tbody tr')];
 function filterCatalog() {
   const selected = { scope: element('scope').value, evolution: element('evolution').value };
   rows.forEach(row => {

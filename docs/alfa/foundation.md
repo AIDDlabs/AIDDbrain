@@ -6,6 +6,11 @@
 This document defines working principles and project artifact responsibilities.
 The project Playbook selects and adapts these practices.
 
+The four explainers provide complementary views of this model. Foundation
+introduces the groups, Change compares intervention paths, Verification shows
+traceability and syntax, and Catalog describes document types. The SDLC below
+defines procedures for the Spec-anchored path.
+
 - [Visual overview: Framework → Foundation → Project](AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](AIDD-Change.html).
 - [Requirements and verification: Spec → Requirement → Scenario](AIDD-Verification.html).
@@ -41,7 +46,8 @@ These groups do not prescribe a directory structure.
 
 ### Document catalog
 
-The [catalog](AIDD-Catalog.html) describes document types with five columns:
+The [catalog](AIDD-Catalog.html) contains two tables. The first describes
+document types with five columns:
 
 | Attribute | Meaning |
 |---|---|
@@ -51,15 +57,27 @@ The [catalog](AIDD-Catalog.html) describes document types with five columns:
 | Scope | Framework, Foundation, or Project, following the visual overview groups. |
 | Evolution | Living, Temporary, or Cumulative. |
 
+The [frontmatter table](AIDD-Catalog.html#frontmatter) describes existing Intent
+and Spec fields: id, slug, type, impact, status, resolution, and intent_ids.
+It distinguishes state from closure outcome. It does not add fields or require
+frontmatter on other document types. Document names remain in their titles.
+
 | Evolution | Behavior |
 |---|---|
 | Living | Update content to keep it useful and current. This includes Notepad. |
 | Temporary | Use for an intervention, then close; retain as history when useful. |
 | Cumulative | Add records and preserve previous entries. |
 
-Scope describes the document's role in the model. Change records belong within
-Project. Continuity documents belong within Framework.
+Scope describes the document's role in the model, not its storage location.
+Change records belong within Project. Continuity documents belong within Framework.
+Knowledge, Automation, and Change are responsibilities within Project, not
+additional Scope values. Work continuity does not add a separate Scope.
 Evolution is separate from document status: a living spec can have a closed cycle.
+
+Condition includes required and optional use. Follow the Catalog baseline:
+README, Brief, Blueprint, and Playbook are always present; AGENTS is required
+when agents work on the project. Apply the selected SDLC to conditional change
+documents. Keep example names distinct from prescribed filename patterns.
 
 ## 2. Framework
 
@@ -99,6 +117,8 @@ The mechanisms do not require three new files.
 Prefer deterministic tools when a task does not require interpretation.
 A skill can combine instructions, references, and scripts.
 Framework defines their use. Project Automation contains the concrete resources.
+The Catalog assigns SKILL.md to Framework for its role in agent operation.
+Its use as a project resource also belongs in Automation; this does not add a Scope.
 
 ## 3. Foundation
 
@@ -184,10 +204,13 @@ Both belong within Project.
 |---|---|---|
 | Purpose | Reusable context and capabilities. | Work and evidence for one intervention. |
 | Lifetime | As long as they remain useful. | Associated with a work cycle. |
-| Evolution | Update and maintain. | Create, execute, and close. |
+| Typical evolution | Living or Cumulative; retained decision records can be Temporary. | Temporary: create, execute, and close. |
 
 A closed change artifact can remain as a historical record.
 Classification does not prescribe storage: a change report can sit beside a living spec.
+In the Spec-anchored SDLC, each cycle report is Temporary, while one physical
+report file per spec accumulates records from successive cycles. Preserve the
+closed cycle records when adding a later report.
 
 ### Three paths
 
@@ -300,5 +323,8 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 - [ ] Define how Spec-first maintains current knowledge.
 - [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.
 
-Artifact requirements and storage remain open unless the selected Playbook
-or SDLC defines them. NOTEPAD has the lightweight convention in section 8.
+The Catalog defines general document conditions and evolution. The selected
+Playbook and SDLC define conditional requirements and detailed procedures.
+Templates, storage, and retention remain open where no convention is specified.
+NOTEPAD uses section 8; the Spec-anchored SDLC defines its own identifiers,
+frontmatter, filename patterns, and cycle records.

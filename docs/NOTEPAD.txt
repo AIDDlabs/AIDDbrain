@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se creó AIDD-Catalog.html con 22 entradas y cinco columnas: Document, Purpose, Condition, Scope y Evolution. La extensión va en el nombre; Condition integra obligatoriedad; scopes Framework/Foundation/Project; evolución Living/Temporary/Cumulative, con Notepad Living. Incluye filtros y nombres ilustrativos cuando no existe convención. Enlazado desde Foundation y foundation.md; modelo y DESIGN alineados. Verificadas las 16 combinaciones de filtros, estado vacío, temas y navegación en Edge/Playwright a 1366, 1024 y 390 píxeles, sin errores ni desbordamiento de página; revisadas capturas y enlaces locales. git diff --check correcto. El usuario solicitó commit y push del catálogo y sus enlaces a main.
+- Se añadió al catálogo una segunda tabla con los siete campos existentes de Intent/Spec: id, slug, type, impact, status, resolution e intent_ids. Distingue estados y resolución, limita superseded a Spec y conserva el nombre en el título. Los filtros siguen afectando solo a los 22 tipos de documento. foundation.md y DESIGN alineados. Verificados campos contra ejemplos YAML del SDLC, las 16 combinaciones de filtros con metadatos siempre visibles, temas, enlace al SDLC y ausencia de errores/desbordamiento a 1366 y 390 píxeles en Edge/Playwright; revisadas capturas y enlaces locales. git diff --check correcto. Se conservan los cambios anteriores de coherencia documental. Comprobación final correcta: 48 enlaces y anclas locales, YAML, IDs, formato del informe y anclas históricas preservados. El usuario autorizó commit y push de los cambios a main.
 
 NEXT
 ----
-- Unificar el idioma del SDLC. Log y Memory mantienen abiertos su almacenamiento y reglas detalladas de retención. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
+- Log y Memory mantienen abiertos su almacenamiento y reglas detalladas de retención. Las etiquetas históricas de las subsecciones del informe se conservan para no cambiar su formato. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
 
 BLOCK
 -----
