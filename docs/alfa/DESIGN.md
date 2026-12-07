@@ -99,6 +99,7 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 | Project | Knowledge and Change, supported by Automation. |
 | Change | Spec-less · Spec-first · Spec-anchored, with implementation and verification in every path. |
 | Verification | Spec → Requirement → Scenario; selectable examples of Markdown, EARS, and Gherkin. |
+| Catalog | Document, Purpose, Condition, Scope, Evolution; filters by scope and evolution. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
 - In the model overview, start with a compact title and the Framework diagram. Avoid a separate menu,

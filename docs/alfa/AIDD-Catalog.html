@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIDD · Document catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+<style>
+:root{--canvas:#040711;--surface:#111A31;--outline:#334166;--ink:#E8ECF8;--muted:#9AA5C4;--primary:#60A5FA;--accent:#4ADE80;--on:#040711;color-scheme:dark}
+[data-theme=light]{--canvas:#F8FAFC;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1200px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--outline)}.brand{display:flex;align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif}.brand img{width:40px;height:40px}.brand span{color:var(--accent)}
+a{color:var(--primary)}button,select{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);border-radius:8px;padding:8px 12px}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--primary);outline-offset:4px}button:hover{box-shadow:0 0 0 1px var(--primary)}h1{font:400 clamp(1.8rem,4vw,2.8rem)/1.2 Audiowide,system-ui,sans-serif;margin:12px 0}p{margin:0 0 12px}.hero{padding:18px 0 8px}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}small,.muted{color:var(--muted)}code{font:500 .9rem/1.6 'Fira Code',ui-monospace,Consolas,monospace;font-variant-ligatures:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin:12px 0 20px;font-size:.9rem}.legend strong{color:var(--accent);margin-right:5px}.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:20px 0 14px}.toolbar label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}select{min-width:160px}.count{margin-left:auto;font-size:.9rem;color:var(--muted);padding:8px 0}.table-wrap{overflow-x:auto;border:1px solid var(--outline);border-radius:12px;background:var(--surface)}table{width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-size:.9rem}caption{text-align:left;padding:14px 18px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--outline)}th,td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--outline)}thead th{font-weight:600;background:var(--canvas)}tbody th{width:20%;font-weight:500}td:nth-child(2){width:23%}td:nth-child(3){width:31%}td:nth-child(4),td:nth-child(5){white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:var(--canvas)}tbody th small{display:block;font:400 .8rem/1.5 Roboto,system-ui,sans-serif}.scope{font-size:.8rem;border:1px solid var(--outline);border-radius:5px;padding:3px 7px}.evolution{font-weight:500}.empty{padding:24px;text-align:center;color:var(--muted)}.note{font-size:.85rem;color:var(--muted);margin:14px 0}.mobile-hint{display:none}footer{border-top:1px solid var(--outline);font-size:.85rem;color:var(--muted)}footer a{display:inline-block;margin:0 16px 6px 0}[hidden]{display:none!important}
+@media(max-width:720px){main,header,footer{padding:16px}.brand small{display:none}.mobile-hint{display:block;margin:0 0 8px;font-size:.8rem;color:var(--muted)}.toolbar{gap:10px}.toolbar label{flex:1}select{min-width:0;width:100%}.count{margin-left:0;flex-basis:100%;padding:0}.hero{padding-top:12px}}
+@media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}header button,.toolbar,.mobile-hint{display:none}.table-wrap{overflow:visible;border:0}table{min-width:0;font-size:9pt}th,td{padding:6px}code{font-size:8pt}tr{break-inside:avoid}thead{display:table-header-group}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="40" height="40"><span>AIDD</span><small class="muted"> / catalog</small></div><button id="theme" aria-pressed="false">Dark theme</button></header>
+<main>
+<a href="AIDD-Foundation.html">← Foundation</a>
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Document types</div><h1>Document catalog.</h1></div>
+<div class="legend" aria-label="Evolution values"><span><strong>Living</strong>Update current content.</span><span><strong>Temporary</strong>Close after the intervention.</span><span><strong>Cumulative</strong>Add and retain records.</span></div>
+<div class="toolbar"><label>Scope<select id="scope"><option value="all">All scopes</option><option>Framework</option><option>Foundation</option><option>Project</option></select></label><label>Evolution<select id="evolution"><option value="all">All evolution types</option><option>Living</option><option>Temporary</option><option>Cumulative</option></select></label><span class="count" id="count" role="status" aria-live="polite"></span></div>
+<p class="mobile-hint" id="scroll-hint">Scroll the table horizontally to see all columns.</p>
+<div class="table-wrap" role="region" aria-label="Document catalog" tabindex="0">
+<table>
+<caption>Scope follows the Foundation explainer groups. Condition includes required and optional use.</caption>
+<thead><tr><th scope="col">Document</th><th scope="col">Purpose</th><th scope="col">Condition</th><th scope="col">Scope</th><th scope="col">Evolution</th></tr></thead>
+<tbody>
+<tr data-scope="Framework" data-evolution="Living"><th scope="row"><code>NOTEPAD.txt</code></th><td>Keep next actions, blockers, and questions.</td><td>Optional unless required by the Playbook.</td><td><span class="scope">Framework</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Framework" data-evolution="Cumulative"><th scope="row"><code>Log.txt</code></th><td>Record agent actions, checks, and handovers.</td><td>Optional unless required by the Playbook.</td><td><span class="scope">Framework</span></td><td class="evolution">Cumulative</td></tr>
+<tr data-scope="Framework" data-evolution="Living"><th scope="row"><code>Memory.md</code></th><td>Retain useful lessons for future work.</td><td>Optional unless required by the Playbook.</td><td><span class="scope">Framework</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Framework" data-evolution="Living"><th scope="row"><code>SKILL.md</code></th><td>Guide a reusable agent task.</td><td>When a reusable agent workflow is useful.</td><td><span class="scope">Framework</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>README.md</code></th><td>Introduce the project and first steps.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>AGENTS.md</code></th><td>Guide agents to rules and context.</td><td>When agents work on the project.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>brief.md</code></th><td>Define product vision and scope.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>blueprint.md</code></th><td>Define architecture and technology.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>playbook.md</code></th><td>Select and adapt working practices.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>glossary.md</code></th><td>Define shared terminology.</td><td>When terms need explicit definitions.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>ROADMAP.md</code></th><td>Show current and planned capabilities.</td><td>When product direction needs a reference.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Cumulative"><th scope="row"><code>CHANGELOG.md</code></th><td>Record implemented product changes.</td><td>When implemented changes affect users.</td><td><span class="scope">Project</span></td><td class="evolution">Cumulative</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>domain-model.md</code></th><td>Describe domain concepts and relationships.</td><td>When domain structure needs a reference.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>data-model.md</code></th><td>Describe data structure and rules.</td><td>When data structure needs a reference.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.adr.md</code></th><td>Record one significant decision.</td><td>When a significant decision needs a record.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>SDLC.md</code></th><td>Detail lifecycle and verification procedures.</td><td>When the Playbook delegates detailed procedures.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>*.spec.md</code><small>Spec-anchored</small></th><td>Describe current system behavior.</td><td>Spec-anchored changes with medium or high impact.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.spec.md</code><small>Spec-first</small></th><td>Define one intervention.</td><td>When Spec-first is selected.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
+<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>*.feature</code></th><td>Describe concrete behavior scenarios.</td><td>Create for Spec-anchored feat changes with medium/high impact. Maintain existing scenarios.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.intent.md</code></th><td>State the purpose of one change.</td><td>For Spec-anchored; otherwise as selected by the SDLC.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>plan.md</code></th><td>Organize an intervention's execution.</td><td>When the change needs an execution plan.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.report.md</code></th><td>Record cycle results and exceptions.</td><td>When checks fail, cannot run, or leave findings.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
+</tbody>
+</table>
+<p class="empty" id="empty" hidden>No documents match these filters.</p>
+</div>
+<p class="note">Temporary documents can remain as history. Evolution is separate from draft, active, or closed status.</p>
+<p class="note">Names are illustrative unless prescribed by the selected SDLC or Agent Skills. Log and Memory storage remain open.</p>
+</main>
+<footer><a href="AIDD-Foundation.html">Foundation</a><a href="AIDD-Change.html">Change paths</a><a href="AIDD-Verification.html">Traceability and syntax</a><a href="foundation.md">Working model</a><a href="SDLC-SDD.md">Spec-anchored SDLC</a></footer>
+<script>
+const element = id => document.getElementById(id);
+const rows = [...document.querySelectorAll('tbody tr')];
+function filterCatalog() {
+  const selected = { scope: element('scope').value, evolution: element('evolution').value };
+  rows.forEach(row => {
+    const matchesScope = selected.scope === 'all' || row.dataset.scope === selected.scope;
+    const matchesEvolution = selected.evolution === 'all' || row.dataset.evolution === selected.evolution;
+    row.hidden = !(matchesScope && matchesEvolution);
+  });
+  const visible = rows.filter(row => !row.hidden).length;
+  element('count').textContent = visible + ' / ' + rows.length + ' documents';
+  element('empty').hidden = visible > 0;
+}
+element('scope').onchange = filterCatalog;
+element('evolution').onchange = filterCatalog;
+element('theme').onclick = () => {
+  const isLight = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.theme = isLight ? 'dark' : 'light';
+  element('theme').textContent = isLight ? 'Light theme' : 'Dark theme';
+  element('theme').setAttribute('aria-pressed', String(isLight));
+};
+filterCatalog();
+</script>
+</body>
+</html>

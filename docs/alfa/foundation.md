@@ -9,6 +9,7 @@ The project Playbook selects and adapts these practices.
 - [Visual overview: Framework → Foundation → Project](AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](AIDD-Change.html).
 - [Requirements and verification: Spec → Requirement → Scenario](AIDD-Verification.html).
+- [Document catalog: purpose, condition, scope, and evolution](AIDD-Catalog.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
 ## 1. General model
@@ -38,6 +39,28 @@ Framework supplies working principles. Foundation adapts them to a project.
 Project holds the resources and interventions that put the decisions to work.
 These groups do not prescribe a directory structure.
 
+### Document catalog
+
+The [catalog](AIDD-Catalog.html) describes document types with five columns:
+
+| Attribute | Meaning |
+|---|---|
+| Document | Name or filename pattern, including its extension. |
+| Purpose | Main responsibility. |
+| Condition | Always required, required under a stated condition, or optional. |
+| Scope | Framework, Foundation, or Project, following the visual overview groups. |
+| Evolution | Living, Temporary, or Cumulative. |
+
+| Evolution | Behavior |
+|---|---|
+| Living | Update content to keep it useful and current. This includes Notepad. |
+| Temporary | Use for an intervention, then close; retain as history when useful. |
+| Cumulative | Add records and preserve previous entries. |
+
+Scope describes the document's role in the model. Change records belong within
+Project. Continuity documents belong within Framework.
+Evolution is separate from document status: a living spec can have a closed cycle.
+
 ## 2. Framework
 
 | Role | Responsibility |
@@ -62,8 +85,9 @@ Move stable project rules to their reference documents.
 Log records agent work; Changelog records product changes.
 Memory retains lessons; Knowledge describes the project.
 
-Their storage and lifecycle remain open, except for the lightweight NOTEPAD
-convention in section 8. The mechanisms do not require three new files.
+Notepad and Memory are Living. Log is Cumulative. Storage and detailed retention
+rules remain open, except for the NOTEPAD convention in section 8.
+The mechanisms do not require three new files.
 
 ### Execution
 
@@ -270,8 +294,8 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 
 ## Open decisions
 
-- [ ] Define artifact templates, names, storage, and lifecycle conventions.
-- [ ] Define Log and Memory scope, storage, and maintenance.
+- [ ] Define artifact templates, names, storage, and detailed lifecycle conventions.
+- [ ] Define Log and Memory storage, retention, and maintenance.
 - [ ] Validate the model with different methodologies and harnesses.
 - [ ] Define how Spec-first maintains current knowledge.
 - [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.

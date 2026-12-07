@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se simplificó el inicio de Foundation y se añadió AIDD-Verification.html, enlazado desde Change y los Markdown alfa. Incluye trazabilidad Spec → Requirement → Scenario, sintaxis Markdown/EARS/Gherkin y resaltado verde; IDs y etiquetas en negrita con color normal. SDLC y DESIGN alineados. Verificados 22 enlaces locales, navegación, controles y temas en Edge/Playwright a 1366, 1024 y 390 píxeles, además del contraste y la conservación del texto. git diff --check correcto. El usuario solicitó commit y push de los cambios a main.
+- Se creó AIDD-Catalog.html con 22 entradas y cinco columnas: Document, Purpose, Condition, Scope y Evolution. La extensión va en el nombre; Condition integra obligatoriedad; scopes Framework/Foundation/Project; evolución Living/Temporary/Cumulative, con Notepad Living. Incluye filtros y nombres ilustrativos cuando no existe convención. Enlazado desde Foundation y foundation.md; modelo y DESIGN alineados. Verificadas las 16 combinaciones de filtros, estado vacío, temas y navegación en Edge/Playwright a 1366, 1024 y 390 píxeles, sin errores ni desbordamiento de página; revisadas capturas y enlaces locales. git diff --check correcto. El usuario solicitó commit y push del catálogo y sus enlaces a main.
 
 NEXT
 ----
-- Unificar el idioma del SDLC. Log y Memory mantienen abiertos sus formatos y almacenamiento. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
+- Unificar el idioma del SDLC. Log y Memory mantienen abiertos su almacenamiento y reglas detalladas de retención. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
 
 BLOCK
 -----
