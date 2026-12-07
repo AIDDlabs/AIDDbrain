@@ -1,191 +1,216 @@
-# Metodología AIDD · Modelo documental
+# AIDD · Working model
 
-> **Estado: alfa.** Modelo experimental de organización del conocimiento y del trabajo en proyectos de AI-Driven Development.
-> Independiente del producto, la tecnología, el harness y el SDLC elegido.
+> **Status: alpha.** An experimental model for AI-driven development.
+> Independent of the product, technology, harness, and selected SDLC.
 
-Este documento define las responsabilidades de los artefactos de un proyecto.
-Foundation es uno de sus niveles: el de los documentos fundacionales.
-El Playbook de cada proyecto concreta la metodología y enlaza su SDLC.
-Para la variante Spec-anchored de SDD, consulta [SDLC-SDD.md](SDLC-SDD.md).
+This document defines working principles and project artifact responsibilities.
+The project Playbook selects and adapts these practices.
 
-## 1. Modelo general
+- [Visual overview: Framework → Foundation → Project](AIDD-Foundation.html).
+- [Change management: Spec-less · Spec-first · Spec-anchored](AIDD-Change.html).
+- [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
-El modelo se organiza en cuatro niveles: **2–3–2–1**.
+## 1. General model
 
-| Nivel | Nombre | Artefactos o familias | Finalidad |
-|---|---|---|---|
-| 1 | Entry points | README, AGENTS | Orientar a humanos y agentes. |
-| 2 | Foundation | Brief, Blueprint, Playbook | Establecer las decisiones fundacionales. |
-| 3 | Project assets | Knowledge, Automation | Mantener el conocimiento y las capacidades del proyecto. |
-| 4 | Change assets | Artefactos de cambio | Organizar y registrar cada intervención. |
+**Framework → Foundation → Project**
+
+| Group | Question | Content |
+|---|---|---|
+| Framework | How do we work with AI? | Responsibilities, context, execution, verification, and continuity. |
+| Foundation | What guides this project? | README and AGENTS lead to Brief, Blueprint, and Playbook. |
+| Project | What do we use and change? | Knowledge, Automation, and Change. |
 
 ```mermaid
 graph TD
-    Readme[README] --> Foundation[Foundation]
-    Agents[AGENTS] --> Foundation
-    Foundation --> Brief[Brief]
-    Foundation --> Blueprint[Blueprint]
-    Foundation --> Playbook[Playbook]
-    Brief --> Project[Project assets]
-    Blueprint --> Project
-    Playbook --> Project
-    Project --> Knowledge[Knowledge]
-    Project --> Automation[Automation]
-    Knowledge -->|contexto| Change[Change assets]
-    Automation -->|capacidades| Change
-    Change -->|actualiza| Project
-    Notepad[NOTEPAD] -.->|continuidad| Change
+    Framework[Framework] -->|guides| Foundation[Foundation]
+    Foundation -->|defines decisions for| Project[Project]
+    Project -->|maintains| Knowledge[Knowledge]
+    Project -->|provides| Automation[Automation]
+    Project -->|evolves through| Change[Change]
+    Knowledge -->|context| Change
+    Automation -->|capabilities| Change
+    Change -->|updates| Knowledge
+    Change -->|updates| Automation
 ```
 
-Las puertas de entrada orientan hacia Foundation. Sus tres perspectivas
-se desarrollan mediante recursos de conocimiento y automatización.
-Los cambios usan esos recursos y pueden actualizarlos. NOTEPAD facilita
-la continuidad del trabajo sin constituir un nivel adicional.
+Framework supplies working principles. Foundation adapts them to a project.
+Project holds the resources and interventions that put the decisions to work.
+These groups do not prescribe a directory structure.
 
-Los niveles son conceptuales. No obligan a replicar el modelo en carpetas.
+## 2. Framework
 
-## 2. Entry points
+| Role | Responsibility |
+|---|---|
+| Humans | Set direction, priorities, and authority boundaries. |
+| Agents | Propose and carry out work within the agreed scope. |
+| Checks | Verify results against expected behavior. |
 
-| Artefacto | Audiencia principal | Responsabilidad |
-|---|---|---|
-| `README.md` | Humanos | Presentar el proyecto, su propósito y cómo empezar. |
-| `AGENTS.md` | Agentes | Orientar el trabajo, indicar las restricciones y enlazar el contexto y las capacidades relevantes. |
+Give agents relevant project decisions, current knowledge, and the change purpose.
+Use references instead of duplicate facts.
 
-Ambos son puntos de entrada, no copias de la documentación del proyecto.
-Enlazan los documentos fundacionales y los recursos que cada audiencia necesita.
+### Continuity
+
+| Mechanism | Purpose |
+|---|---|
+| Notepad | Next actions, blockers, and open questions. |
+| Log | Relevant actions, checks, results, and handovers. |
+| Memory | Selected, revisable lessons for future work. |
+
+**Act → record → learn.** Replace immediate working state as work advances.
+Move stable project rules to their reference documents.
+Log records agent work; Changelog records product changes.
+Memory retains lessons; Knowledge describes the project.
+
+Their storage and lifecycle remain open, except for the lightweight NOTEPAD
+convention in section 8. The mechanisms do not require three new files.
+
+### Execution
+
+| Mechanism | Purpose |
+|---|---|
+| Skills | Guide interpretation, reasoning, and judgment. |
+| Scripts | Execute defined operations with repeatable results. |
+
+Prefer deterministic tools when a task does not require interpretation.
+A skill can combine instructions, references, and scripts.
+Framework defines their use. Project Automation contains the concrete resources.
 
 ## 3. Foundation
 
-Tres perspectivas complementarias: **producto, tecnología y proceso**.
+Adapt the framework to the project: **product, technology, and process**.
 
-| Documento | Perspectiva | Pregunta | Audiencia principal |
-|---|---|---|---|
-| Brief | Producto | ¿Qué construimos y por qué? | Product owners, analistas, negocio. |
-| Blueprint | Tecnología | ¿Con qué arquitectura y tecnología? | Arquitectos y desarrolladores. |
-| Playbook | Proceso | ¿Cómo trabajamos? | Humanos y agentes que intervienen en el proyecto. |
+### Entry points
 
-### Brief
-
-Define la visión, los objetivos, el alcance y las capacidades del producto.
-Enlaza los modelos de dominio, el glosario, las reglas de negocio y el roadmap.
-
-### Blueprint
-
-Define las decisiones principales de arquitectura, tecnología y diseño.
-Enlaza modelos de datos, diagramas, ADR y recursos técnicos de apoyo.
-
-### Playbook
-
-Define las políticas de trabajo: metodología, documentación, gestión de cambios,
-calidad, verificación, integración y publicación.
-Enlaza el SDLC elegido, los procedimientos y los recursos de automatización.
-
-Los tres documentos son vivos, pero relativamente estables. Establecen
-las grandes decisiones y delegan el detalle en los Project assets.
-
-## 4. Project assets
-
-Recursos permanentes que evolucionan con el producto. Su clasificación es
-funcional, no una repetición de las tres perspectivas de Foundation.
-
-| Familia | Responsabilidad | Ejemplos |
+| Artifact | Main audience | Responsibility |
 |---|---|---|
-| Knowledge | Describir el sistema y el modo de trabajo. | Glosario, modelos, reglas, ADR, SDLC, roadmap, changelog, specs vivas, escenarios Gherkin. |
-| Automation | Proporcionar capacidades para actuar y comprobar. | Scripts, skills, linters, workflows, tests ejecutables y evals ejecutables. |
+| `README.md` | Humans | Introduce the project, purpose, and first steps. |
+| `AGENTS.md` | Agents | State operating constraints and link relevant context and capabilities. |
+
+Entry points guide readers to project documents. They do not duplicate them.
+
+### Project decisions
+
+| Document | Perspective | Question | References |
+|---|---|---|---|
+| Brief | Product | What do we build, and why? | Domain models, business rules, Glossary, and Roadmap. |
+| Blueprint | Technology | Which architecture and technology do we use? | Data models, diagrams, ADRs, and implementation rules. |
+| Playbook | Process | How do we work on this project? | Selected SDLC, quality policies, procedures, integration, and releases. |
+
+Brief defines vision, objectives, scope, and product capabilities.
+Blueprint defines the main architecture, technology, and design decisions.
+Playbook selects and adapts framework practices, including continuity and automation.
+
+These documents are living but relatively stable. They delegate details to
+project resources.
+
+## 4. Project
+
+Knowledge and Automation support each Change. Changes can update both.
+
+| Part | Responsibility | Examples |
+|---|---|---|
+| Knowledge | Describe the system and working practices. | Glossary, models, rules, ADRs, SDLC, Roadmap, Changelog, living specs, and behavior scenarios. |
+| Automation | Provide reusable execution and checks. | Skills, scripts, linters, workflows, executable tests, and executable evals. |
+| Change | Organize one intervention and its evidence. | Intents, issues, plans, change specs, and reports, as required by the SDLC. |
 
 ### Knowledge
 
-Conocimiento consultable por humanos y agentes: negocio, tecnología y proceso.
-Mantén vigente la información que describe el sistema y conserva los registros
-históricos que tengan valor, como los ADR y las entradas del changelog.
+Keep current system knowledge accurate. Preserve useful historical records,
+such as ADRs and Changelog entries. Knowledge covers product, technology,
+and process.
 
 ### Automation
 
-Recursos reutilizables para ejecutar tareas del proyecto, incluidas las de calidad.
-Las skills son transversales: pueden aplicar conocimiento de cualquiera de las
-perspectivas fundacionales, no solo del Playbook.
+Skills can apply knowledge from any Foundation perspective.
+They can use scripts and other tools for deterministic operations.
 
-**Prefiere scripts y herramientas deterministas frente a instrucciones
-interpretadas por un LLM cuando la tarea pueda resolverse de forma determinista.**
-Reduce el consumo de tokens y mejora la reproducibilidad. Usa skills para aportar
-contexto, dirigir tareas que requieren razonamiento y coordinar herramientas.
+Example: Blueprint sets a technical decision, a skill guides its application,
+and a linter checks the rules that can be automated.
+Declarative rules belong in Knowledge.
 
-Ejemplo: el Blueprint establece las decisiones técnicas; una skill guía su
-aplicación y un linter comprueba las reglas que pueden automatizarse.
-Las reglas declarativas que sigan siendo necesarias pertenecen a Knowledge.
+### Change
 
-## 5. Documentos de referencia
+A feature, fix, refactoring, or maintenance task uses project context and resources.
+The selected SDLC defines its artifacts, verification, and closure.
 
-Estos artefactos pertenecen a Knowledge y tienen especial relevancia para todo
-el proyecto. No constituyen una cuarta perspectiva fundacional.
+**[Explore change management →](AIDD-Change.html)**
 
-| Artefacto | Responsabilidad |
+Spec-less · Spec-first · Spec-anchored
+
+## 5. Reference documents
+
+These artifacts belong in Knowledge. They do not add a Foundation perspective.
+
+| Artifact | Responsibility |
 |---|---|
-| Glossary | Mantener un lenguaje ubicuo para humanos y agentes, en producto, tecnología y proceso. |
-| ROADMAP | Mostrar las capacidades actuales y previstas del producto y orientar su evolución. |
-| CHANGELOG | Registrar los cambios implementados que afectan al usuario y distinguir los publicados de los pendientes de publicación. |
+| Glossary | Define shared terms for product, technology, and process. |
+| ROADMAP | Show current and planned capabilities and product direction. |
+| CHANGELOG | Record implemented changes that affect users; distinguish released and unreleased changes. |
 
-El glosario mantiene los términos y sus significados. El roadmap expresa la
-dirección del producto, no el detalle de cada intervención. El changelog registra
-la evolución efectiva, no sustituye al histórico de intents, issues o informes.
+Roadmap does not plan each intervention. Changelog does not replace intents,
+issues, reports, or the agent Log.
 
-## 6. Change assets
+## 6. Change artifacts and paths
 
-Artefactos asociados a una intervención concreta: una funcionalidad, una corrección,
-un refactoring o una tarea de mantenimiento (`feat`, `fix`, `refactor`, `chore`).
+Reusable resources and intervention records have different lifecycles.
+Both belong within Project.
 
-Ejemplos: intents, issues, planes, specs de cambio e informes.
-El SDLC elegido determina cuáles se crean, cómo se relacionan y cuándo se cierran.
-
-| Dimensión | Project assets | Change assets |
+| Dimension | Knowledge and Automation | Change artifacts |
 |---|---|---|
-| Finalidad | Conocimiento y capacidades reutilizables. | Trabajo y evidencia de una intervención. |
-| Vida | Permanente mientras resulte útil. | Asociada a un ciclo de trabajo. |
-| Evolución | Actualización y mantenimiento. | Creación, ejecución y cierre. |
+| Purpose | Reusable context and capabilities. | Work and evidence for one intervention. |
+| Lifetime | As long as they remain useful. | Associated with a work cycle. |
+| Evolution | Update and maintain. | Create, execute, and close. |
 
-Temporal no significa que deba borrarse: un artefacto de cambio cerrado puede
-conservarse como registro histórico. La clasificación tampoco impone una
-ubicación física: un informe de cambio puede vivir junto a una spec permanente.
+A closed change artifact can remain as a historical record.
+Classification does not prescribe storage: a change report can sit beside a living spec.
 
-## 7. SDD y verificación
+### Three paths
 
-El modelo admite diferentes metodologías. Dentro de SDD, distingue dos
-variantes según la naturaleza de la spec.
-
-| Artefacto | Spec-first | Spec-anchored |
+| Path | Spec role | After implementation and verification |
 |---|---|---|
-| Intent o issue, si se usa | Change | Change |
-| Spec | Change: describe una intervención. | Knowledge: describe una parte vigente del sistema. |
-| Requisitos EARS, si se usan | En la spec de cambio. | En la spec viva. |
-| Escenarios `.feature`, si se usan | Knowledge: comportamiento vigente. | Knowledge: comportamiento vigente. |
-| Tests y evals ejecutables | Automation | Automation |
-| Planes e informes de ejecución | Change | Change |
+| Spec-less | No spec. Start from an idea or purpose. | Keep code and Git history. Keep the change small. |
+| Spec-first | One spec describes one change. | Discard or archive the spec. Current behavior needs another reference. |
+| Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Preserve their revisions in Git. |
 
-En Spec-first, las specs cerradas pueden archivarse sin modificarlas. El
-conocimiento vigente se mantiene en los Project assets, incluidos los escenarios
-que se decida conservar. En Spec-anchored, las specs mantienen su identidad y
-se actualizan con los sucesivos intents. Git conserva sus revisiones.
+All paths include implementation and verification. Code and Git history are
+the common result. Spec-anchored also retains current behavior in specs.
 
-### Verification como actividad transversal
+### Artifact responsibilities in SDD
 
-Verification no es una familia independiente de artefactos. El Playbook
-establece las políticas y el SDLC concreta los procedimientos.
+| Artifact | Spec-first | Spec-anchored |
+|---|---|---|
+| Intent or issue, when used | Change | Change |
+| Spec | Change: one intervention. | Knowledge: current system behavior. |
+| EARS requirements, when used | In the change spec. | In the living spec. |
+| Maintained behavior scenarios, when used | Knowledge | Knowledge |
+| Executable tests and evals | Automation | Automation |
+| Execution plans and reports | Change | Change |
 
-- Knowledge describe lo que se espera: requisitos y escenarios.
-- Automation comprueba lo que sucede: tests, evals y linters.
-- Change registra los resultados y las excepciones de cada intervención.
+In Spec-first, keep current knowledge in the project resources, including
+any maintained scenarios. In Spec-anchored, retain spec identities and update
+them through successive Intents. See the [Spec-anchored SDLC](SDLC-SDD.md).
 
-Los `.feature` son opcionales en el modelo. Si se usan, representan escenarios
-de comportamiento verificable y se mantienen alineados con el producto vigente.
-El SDLC determina su granularidad, ubicación, obligatoriedad y relación con las
-pruebas ejecutables. En la variante AIDD Spec-anchored, el Gherkin sirve de
-fuente para generar pruebas; no se ejecuta directamente.
+## 7. Verification
+
+Verification applies across the model.
+
+| Area | Responsibility |
+|---|---|
+| Framework | Establish the principle: check results against expected behavior. |
+| Playbook | Set project quality policies and select procedures. |
+| Knowledge | Describe expected behavior through requirements and scenarios. |
+| Automation | Check behavior through tests, evals, and linters. |
+| Change | Record results and exceptions for an intervention. |
+
+The selected SDLC determines whether behavior scenarios use `.feature` files,
+their granularity, location, and relation to executable tests.
+In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated tests;
+it is not executed directly.
 
 ## 8. Working memory
 
-`NOTEPAD.txt` es una memoria de trabajo minimalista compartida entre humano
-y agente. Permite continuar el trabajo entre sesiones sin reconstruir todo el
-contexto anterior. Es transversal a los cuatro niveles.
+`NOTEPAD.txt` is lightweight working state shared by humans and agents.
+It supports Framework continuity across project work.
 
 ```text
 NOTEPAD
@@ -208,45 +233,44 @@ QUESTION
 - Should duplicate sources be rejected?
 ```
 
-| Sección | Contenido |
+| Section | Content |
 |---|---|
-| LAST | Último trabajo realizado. |
-| NEXT | Próximos pasos. |
-| BLOCK | Impedimentos para continuar. |
-| QUESTION | Decisiones pendientes de resolver. |
+| LAST | Last completed work. |
+| NEXT | Next actions. |
+| BLOCK | Current blockers. |
+| QUESTION | Open decisions. |
 
-Usa texto plano con encabezados Setext (`=` para H1 y `-` para H2).
-Consulta el archivo al comenzar una sesión y actualízalo al terminarla.
-No requiere frontmatter, identificadores, fechas ni histórico acumulativo.
-Puede ser local y personal, o versionarse si el equipo necesita compartirlo.
-No es documentación oficial ni evidencia de verificación. Traslada las
-decisiones duraderas y los resultados relevantes a sus artefactos correspondientes.
+Use plain text with Setext headings. Read it at session start and update it
+at session end. No frontmatter, identifiers, dates, or accumulated history are required.
+It can be personal and local, or versioned for a team.
 
-La dimensión temporal se complementa así:
+Notepad does not replace official documents or verification evidence.
+Move durable decisions and results to their reference artifacts.
+Log and Memory have separate purposes; their formats remain open.
 
-| Pasado | Presente de trabajo | Futuro |
+| Product changes | Current work | Product direction |
 |---|---|---|
 | CHANGELOG | NOTEPAD | ROADMAP |
 
-El roadmap también recoge capacidades actuales y el changelog puede contener
-cambios integrados pendientes de publicación.
+Roadmap can include current capabilities. Changelog can include unreleased changes.
 
-## 9. Principios
+## 9. Principles
 
-- Orienta a cada audiencia desde su punto de entrada.
-- Separa las decisiones fundacionales del detalle que las desarrolla.
-- Evita duplicar información. Enlaza la fuente de referencia de cada dato.
-- Separa el conocimiento y las capacidades permanentes del trabajo de cambio.
-- Prioriza automatización determinista cuando sea viable.
-- Mantén la verificación como actividad transversal al desarrollo.
-- Adapta los artefactos a la metodología y al SDLC del proyecto.
+- Guide each audience from its entry point.
+- Adapt framework practices through Foundation decisions.
+- Keep Knowledge, Automation, and Change responsibilities clear.
+- Link reference information instead of duplicating it.
+- Prefer deterministic automation when possible.
+- Verify results in every change path.
+- Keep working state, activity records, and retained lessons distinct.
 
-## Abierto
+## Open decisions
 
-- [ ] Definir formatos, plantillas y convenciones de nombres y ubicación de los artefactos.
-- [ ] Validar el modelo en proyectos con distintas metodologías y harnesses.
-- [ ] Concretar el mantenimiento del conocimiento vigente en Spec-first.
-- [ ] Definir un SDLC Spec-first. Entre otras cosas, cómo se trata una prueba que falla cuando su spec ya está archivada.
+- [ ] Define artifact templates, names, storage, and lifecycle conventions.
+- [ ] Define Log and Memory scope, storage, and maintenance.
+- [ ] Validate the model with different methodologies and harnesses.
+- [ ] Define how Spec-first maintains current knowledge.
+- [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.
 
-La estructura física, la obligatoriedad de cada artefacto y su formato quedan
-pendientes de concreción, salvo el formato ligero acordado para NOTEPAD.
+Artifact requirements and storage remain open unless the selected Playbook
+or SDLC defines them. NOTEPAD has the lightweight convention in section 8.

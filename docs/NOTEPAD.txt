@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se separó la gestión del cambio en AIDD-Change.html y se dejó un enlace desde Foundation. Modelo visual acordado: Spec-less (Vibe / Intent), Spec-first y Spec-anchored (un Intent puede afectar a varias specs), con final común Code + Git history. Verificados contenido, alineación a 1366 y 1024 píxeles, móvil, tema, navegación y controles de Foundation con Edge/Playwright; git diff --check correcto. El usuario solicitó commit y push a main.
+- Se alinearon foundation.md, SDLC-SDD.md y DESIGN.md con Framework → Foundation → Project. Se incorporaron Notepad/Log/Memory, la relación Skills/Scripts con Automation y las tres vías de Change. DESIGN recoge la presentación visual breve y el enlace destacado a Change. Revisados los cinco documentos alfa; verificados 18 enlaces y anclas locales, procedimientos y formatos del SDLC intactos, claves de frontmatter de DESIGN conservadas y git diff --check correcto. El usuario solicitó commit y push de estos cambios a main.
 
 NEXT
 ----
-- Revisar AIDD-Change.html con el usuario: mantener la comparación general y visual, refinar solo los puntos que el usuario solicite; mantener propuestas separadas de acuerdos antes de propagarlas. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
+- Log y Memory mantienen abiertos sus formatos y almacenamiento. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
 
 BLOCK
 -----

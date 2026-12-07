@@ -3,7 +3,7 @@
 > **Estado: alfa.** Modelo experimental de AI-Driven Development basado en SDD (Spec-Driven Development), en su variante Spec-anchored. Independiente del proyecto, la tecnología y el harness.
 
 > El modelo de documentos del ciclo de vida: entidades, relaciones, identificadores, estados y frontmatter.
-> Este documento concreta el SDLC Spec-anchored dentro del [modelo documental](foundation.md) de AIDD.
+> This document defines the Spec-anchored SDLC within the [AIDD working model](foundation.md).
 > **Este documento manda en el ámbito de este SDLC.** Si otro procedimiento de este SDLC dice otra cosa, gana este.
 > Las partes marcadas con 🧪 están en experimento. El desglose y las plantillas de cada documento llegan después.
 
@@ -17,12 +17,27 @@
 | **Archivo `.feature`** | La prueba: los escenarios de un requisito, en Gherkin. El Gherkin **no se ejecuta**: el código de las pruebas se genera directamente a partir de él. | Permanente. |
 | **Escenario** | Un caso concreto (Given / When / Then) dentro de un `.feature`. | Permanente. |
 
-### Encaje en el modelo documental
+### Framework → Foundation → Project
 
-- Las specs vivas, sus requisitos EARS y los escenarios `.feature` son Project assets de Knowledge.
-- Los tests y las evals ejecutables son Project assets de Automation.
-- Los intents y los informes de cada ciclo son Change assets, aunque el informe viva junto a la spec.
-- La verificación es una actividad transversal. El modelo documental no exige `.feature` para todas las metodologías; este SDLC concreta cuándo se crean y actualizan.
+| Group | Application in this SDLC |
+|---|---|
+| Framework | Humans set direction. Agents act within scope. Checks verify results. |
+| Foundation | The project Playbook selects and adapts this SDLC. Brief and Blueprint guide product and technology decisions. |
+| Project | Knowledge and Automation support each Change and can be updated by it. |
+
+- Living specs, EARS requirements, and maintained `.feature` scenarios belong in Knowledge.
+- Executable tests, evals, skills, scripts, and workflows belong in Automation.
+- Intents, execution plans, and cycle reports belong in Change, including reports stored beside a living spec.
+
+**[Compare change paths →](AIDD-Change.html)**
+
+Spec-less · Spec-first · Spec-anchored. This document details Spec-anchored:
+one Intent can affect several specs, and specs remain aligned with code.
+The `low` impact path uses no spec for that intervention; it does not change
+the lifecycle of existing living specs.
+
+Verification applies to every path. This SDLC defines when `.feature` files
+are required for Spec-anchored; the general model does not require them for all paths.
 
 ## 2. Relaciones
 
@@ -289,7 +304,22 @@ Solo el producto tiene versión (SemVer). Las specs no tienen versión: sus cicl
 
 ## 11. Continuidad del trabajo
 
-Si el proyecto usa `NOTEPAD.txt`, consúltalo al comenzar la sesión y actualízalo al terminar con LAST, NEXT, BLOCK y QUESTION, según el [modelo documental](foundation.md). No sustituye a los intents, las specs, los informes ni el changelog.
+Continuity follows the [Framework mechanisms](foundation.md#2-framework).
+The Playbook selects their use for the project.
+
+| Mechanism | Use |
+|---|---|
+| Notepad | Next actions, blockers, and open questions. |
+| Log | Relevant actions, checks, results, and handovers. |
+| Memory | Selected, revisable lessons for future work. |
+
+When the project uses `NOTEPAD.txt`, read it at session start and update it
+at session end with LAST, NEXT, BLOCK, and QUESTION. Follow the
+[working memory convention](foundation.md#8-working-memory).
+
+Keep stable rules in the relevant project documents. Keep verification evidence
+in the artifacts required by this SDLC. Log and Memory formats remain open;
+this SDLC does not require additional files for them.
 
 ## Abierto
 

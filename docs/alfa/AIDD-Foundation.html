@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIDD · Documentation and use</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIDD · AI-driven development framework</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
 <style>
@@ -7,47 +7,54 @@
 .brand,h1{font-family:"Audiowide",system-ui,sans-serif;font-weight:400}.brand{display:flex;align-items:center;gap:12px}.brand img{width:40px;height:40px}
 .section-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}.section-links a{display:block;padding:16px 20px;border:1px solid var(--primary);border-radius:8px;background:var(--surface);color:var(--primary);font-weight:600;text-align:center;text-decoration:none}.section-links a:hover{box-shadow:0 0 0 2px var(--primary)}.section-links a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}section[id]{scroll-margin-top:24px}@media(max-width:650px){.section-links{grid-template-columns:1fr;gap:8px}.section-links a{padding:10px 16px}}
 
+.principles{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.principles div{flex:1;min-width:140px;border-left:3px solid var(--accent);padding:4px 12px}.principles strong,.principles small{display:block}.principles small{color:var(--muted)}.change-link{display:block;margin-top:24px;padding:22px;border:2px solid var(--primary);border-radius:12px;background:var(--surface);color:var(--primary);text-decoration:none}.change-link strong{display:flex;justify-content:space-between;gap:12px;font-size:1.35rem}.change-link small{display:block;margin-top:8px;color:var(--muted)}.change-link:hover{box-shadow:0 0 0 2px var(--primary)}.change-link:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
 </style></head><body><header><div class="brand"><img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="40" height="40"><span>AIDD</span><small class="muted"> / framework</small></div><button id="theme" aria-pressed="true">Dark theme</button></header><main>
-<nav class="section-links" aria-label="Main sections"><a href="#foundation">01 · Foundation</a><a href="#project">02 · Project</a><a href="#framework">03 · Framework</a></nav>
-<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Documentation.<br>Put to work.</h1><p class="lead">Foundation · Project · Framework</p></div>
-<section id="overview" class="section" data-panel="overview" aria-labelledby="overview-title"><h2 id="overview-title">Document overview</h2><p class="muted">Documentation and its use. Select a group for details.</p>
-<div class="lane"><div class="label">Main groups</div><div class="grid three"><button class="node" data-key="foundationGroup" aria-pressed="true"><strong>Foundation</strong><small>Define and guide</small></button><button class="node" data-key="projectGroup" aria-pressed="false"><strong>Project</strong><small>Maintain and change</small></button><button class="node" data-key="frameworkGroup" aria-pressed="false"><strong>Framework</strong><small>Work with agents</small></button></div></div>
-<div class="connector">define → develop → learn ↺</div>
-<div class="card detail" aria-live="polite"><h3 id="overviewTitle">Foundation — Define and guide</h3><p id="overviewText">README and AGENTS lead to Brief, Blueprint, and Playbook: product, technology, and working practices.</p></div>
+<nav class="section-links" aria-label="Main sections"><a href="#framework">01 · Framework</a><a href="#foundation">02 · Foundation</a><a href="#project">03 · Project</a></nav>
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Documentation.<br>Put to work.</h1><p class="lead">Framework · Foundation · Project</p><p class="muted">AI-driven development: principles → decisions → changes.</p></div>
+<section id="overview" class="section" data-panel="overview" aria-labelledby="overview-title"><h2 id="overview-title">From framework to project</h2><p class="muted">Select a group for details.</p>
+<div class="lane"><div class="label">Main groups</div><div class="grid three"><button class="node" data-key="frameworkGroup" aria-pressed="true"><strong>Framework</strong><small>Set working principles</small></button><button class="node" data-key="foundationGroup" aria-pressed="false"><strong>Foundation</strong><small>Adapt to the project</small></button><button class="node" data-key="projectGroup" aria-pressed="false"><strong>Project</strong><small>Maintain and change</small></button></div></div>
+<div class="connector">guide → adapt → evolve</div>
+<div class="card detail" aria-live="polite"><h3 id="overviewTitle">Framework — Set working principles</h3><p id="overviewText">Humans guide. Agents act. Checks verify. Keep context and learn.</p></div>
 </section>
-<section id="foundation" class="section" data-panel="detail" aria-labelledby="foundation-title"><h2 id="foundation-title">01 / Foundation</h2><p class="muted">Define the project. Guide humans and agents.</p>
-<div class="lane"><div class="label">01 · Entry</div><div class="grid"><button class="node" data-key="readme" aria-pressed="false"><strong>README.md</strong><small>For humans</small></button><button class="node" data-key="agents" aria-pressed="false"><strong>AGENTS.md</strong><small>For agents</small></button></div></div><div class="connector">guide readers to</div>
-<div class="lane"><div class="label">02 · Foundation</div><div class="grid three"><button class="node" data-key="brief" aria-pressed="true"><strong>Brief</strong><small>Product · What and why</small></button><button class="node" data-key="blueprint" aria-pressed="false"><strong>Blueprint</strong><small>Technology · What we build with</small></button><button class="node" data-key="playbook" aria-pressed="false"><strong>Playbook</strong><small>Process · How we work</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="detailTitle">Brief — Product</h3><p id="detailText">Vision, purpose, scope, and business needs. Links to domain models and rules without duplicating them.</p></div></section>
-<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">02 / Project</h2><p class="muted">Knowledge evolves through changes. Automation supports the work.</p>
-<div class="lane"><div class="label">Context &amp; change</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change</strong><small>What we change</small></button></div></div>
-<div class="connector">supported by</div>
-<div class="lane"><div class="label">Execution</div><button class="node" data-key="automation" aria-pressed="false"><strong>Automation</strong><small>What we can run</small></button></div>
-<div class="card detail" aria-live="polite"><h3 id="projectTitle">Knowledge — What we know</h3><p id="projectText">Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work.</p></div><p style="margin-top:16px"><a href="AIDD-Change.html" style="color:var(--primary)">Explore change management →</a> · SDD variants, behavior scenarios, and simple changes.</p></section>
-<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">03 / Framework</h2><p class="muted">Continuity for agents. Intelligence and determinism for execution.</p>
+<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">01 / Framework</h2><p class="muted">Work with agents. Keep context. Verify and learn.</p>
+<div class="principles" role="group" aria-label="Working principles">
+<div><strong>Humans</strong><small>Set direction</small></div>
+<div><strong>Agents</strong><small>Act within scope</small></div>
+<div><strong>Checks</strong><small>Verify results</small></div>
+</div>
 <div class="lane"><div class="label">Continuity</div><div class="grid three"><button class="node" data-key="notepad" aria-pressed="true"><strong>Notepad</strong><small>Next action</small></button><button class="node" data-key="log" aria-pressed="false"><strong>Log</strong><small>Work performed</small></button><button class="node" data-key="memory" aria-pressed="false"><strong>Memory</strong><small>Retained learning</small></button></div></div>
 <div class="connector">act → record → learn ↺</div>
 <div class="lane"><div class="label">Automation</div><div class="grid"><button class="node" data-key="skills" aria-pressed="false"><strong>Skills</strong><small>Intelligence</small></button><button class="node" data-key="scripts" aria-pressed="false"><strong>Scripts</strong><small>Determinism</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="frameworkTitle">Notepad — Next action</h3><p id="frameworkText">Immediate work, blockers, and open questions. Replace this short working state as work advances.</p></div></section>
+<div class="card detail" aria-live="polite"><h3 id="frameworkTitle">Notepad — Next action</h3><p id="frameworkText">Next actions, blockers, and open questions.</p></div></section>
+<section id="foundation" class="section" data-panel="detail" aria-labelledby="foundation-title"><h2 id="foundation-title">02 / Foundation</h2><p class="muted">Adapt the framework: product, technology, and process.</p>
+<div class="lane"><div class="label">01 · Entry</div><div class="grid"><button class="node" data-key="readme" aria-pressed="false"><strong>README.md</strong><small>For humans</small></button><button class="node" data-key="agents" aria-pressed="false"><strong>AGENTS.md</strong><small>For agents</small></button></div></div><div class="connector">guide readers to</div>
+<div class="lane"><div class="label">02 · Foundation</div><div class="grid three"><button class="node" data-key="brief" aria-pressed="true"><strong>Brief</strong><small>Product · What and why</small></button><button class="node" data-key="blueprint" aria-pressed="false"><strong>Blueprint</strong><small>Technology · What we build with</small></button><button class="node" data-key="playbook" aria-pressed="false"><strong>Playbook</strong><small>Process · How we work</small></button></div></div>
+<div class="card detail" aria-live="polite"><h3 id="detailTitle">Brief — Product</h3><p id="detailText">Vision, purpose, scope, and business needs. Links to domain models and rules without duplicating them.</p></div></section>
+<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">03 / Project</h2><p class="muted">Knowledge and automation support each change.</p>
+<div class="lane"><div class="label">Context &amp; change</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change</strong><small>What we change</small></button></div></div>
+<div class="connector">supported by</div>
+<div class="lane"><div class="label">Execution</div><button class="node" data-key="automation" aria-pressed="false"><strong>Automation</strong><small>What we can run</small></button></div>
+<div class="card detail" aria-live="polite"><h3 id="projectTitle">Knowledge — What we know</h3><p id="projectText">Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work.</p></div><a class="change-link" href="AIDD-Change.html"><strong>Explore change management <span aria-hidden="true">→</span></strong><small>Spec-less · Spec-first · Spec-anchored</small></a></section>
+
 
 </main><footer>AIDD · Alpha · Formats, storage, and lifecycle rules remain open.</footer><script>
 const details = {
-foundationGroup: ['Foundation — Define and guide', 'README and AGENTS lead to Brief, Blueprint, and Playbook: product, technology, and working practices.'],
+foundationGroup: ['Foundation — Adapt to the project', 'Brief, Blueprint, and Playbook define product, technology, and working practices for this project. README and AGENTS guide readers to these decisions.'],
 projectGroup: ['Project — Maintain and change', 'Knowledge provides context and evolves through Change. Automation supports both.'],
-frameworkGroup: ['Framework — Work with agents', 'Notepad, Log, and Memory provide continuity. Skills use agent intelligence; scripts execute deterministic tasks. The Playbook defines their use.'],
+frameworkGroup: ['Framework — Set working principles', 'Humans guide. Agents act. Checks verify. Keep context and learn.'],
 readme: ['README.md — Humans', 'Project introduction, purpose, and first steps. Guides readers to the relevant documentation.'],
 agents: ['AGENTS.md — Agents', 'Operating instructions, boundaries, and references that agents need to work on the project without duplicating its documentation.'],
 brief: ['Brief — Product', 'Vision, purpose, scope, and business needs. Links to domain models and rules without duplicating them.'],
 blueprint: ['Blueprint — Technology', 'Architecture, technology, and structural decisions. Links to technical models and implementation rules.'],
-playbook: ['Playbook — Process', 'Methodology, document management, SDLC, quality, tests, integration, and releases. Defines or references working practices and how AIDD is applied.'],
-notepad: ['Notepad — Next action', 'Immediate work, blockers, and open questions. Replace this short working state as work advances.'],
-log: ['Log — Work performed', 'Relevant agent actions, checks, results, and handovers in chronological order. The project Changelog records product changes.'],
-memory: ['Memory — Retained learning', 'Selected, revisable lessons for future work. Stable project rules belong in the relevant document. Scope and storage remain open.'],
+playbook: ['Playbook — Process', 'Methodology, document management, SDLC, quality, tests, integration, and releases. Selects and adapts the framework practices for this project.'],
+notepad: ['Notepad — Next action', 'Next actions, blockers, and open questions.'],
+log: ['Log — Work performed', 'Actions, checks, and results. Changelog tracks product changes.'],
+memory: ['Memory — Retained learning', 'Lessons for future work. Stable rules belong in project documents.'],
 knowledge: ['Knowledge — What we know', 'Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work. Examples, not a required inventory.'],
-automation: ['Automation — What we can run', 'Project scripts, skills, tests, evals, and workflows. A skill can combine instructions, references, and executable scripts; it need not fit a single category.'],
-skills: ['Skills — Intelligence', 'Guide the agent when interpretation, reasoning, or judgment is needed. A skill can consult knowledge and delegate deterministic tasks to scripts.'],
-scripts: ['Scripts — Determinism', 'Execute defined operations with repeatable results, directly or through skills. Prefer scripts when the task does not require interpretation.'],
-change: ['Change — One intervention', 'An intervention that uses and updates project knowledge and resources. Intent, plan, specs, and verification depend on the selected SDLC. SDD defines how specs support the change; its options are explored in the Change working document.'],
+automation: ['Automation — What we can run', 'Project skills, scripts, tests, evals, and workflows. Framework principles put to work.'],
+skills: ['Skills — Intelligence', 'Guide reasoning and judgment. Use scripts for repeatable tasks.'],
+scripts: ['Scripts — Determinism', 'Run repeatable operations, directly or through skills.'],
+change: ['Change — One intervention', 'One intervention. Use and update project resources. Explore the three paths below.'],
 };
 const $ = id => document.getElementById(id);
 function selectDocument(button) {

@@ -1,14 +1,14 @@
 ---
 version: alpha
-name: AIDDbot
-description: Visual identity for AIDDbot documents and diagrams.
+name: AIDD
+description: Visual identity for AIDD documents and diagrams.
 aiddbot:
   id: design-system
   type: design-system
-  title: AIDDbot Design System
+  title: AIDD Design System
   status: draft
   created: "2026-11-24"
-  updated: "2026-11-25"
+  updated: "2026-12-07"
   links:
     sources:
       - https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md
@@ -78,19 +78,42 @@ typography:
     fontFeature: '"liga" 0, "calt" 0'
 ---
 
-# AIDDbot Design System
+# AIDD Design System
 
 ## Overview
 
-Use this visual identity for AIDDbot visual outputs: documents and diagrams. Use dark surfaces and clear labels. Blue marks what the reader can act on. Green marks what is important. [Testing Inteligente stylesheet](https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css)
+Use this visual identity for AIDD documents and diagrams. Use clear labels and
+the theme colors below. Blue marks actions. Green marks important context.
+[Testing Inteligente stylesheet](https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css)
 
-### Brand mark
+## Working model presentation
+
+Use the [working model](foundation.md) for artifact responsibilities and the
+[visual overview](AIDD-Foundation.html) for the presentation pattern.
+
+| View | Order and content |
+|---|---|
+| Overview | Framework → Foundation → Project. |
+| Framework | Brief role labels; Notepad, Log, Memory; Skills and Scripts. |
+| Foundation | README and AGENTS → Brief, Blueprint, Playbook. |
+| Project | Knowledge and Change, supported by Automation. |
+| Change | Spec-less · Spec-first · Spec-anchored, with implementation and verification in every path. |
+
+- Prefer diagrams, short labels, and one-line descriptions.
+- Put additional detail behind selection controls.
+- Keep principles compact. Avoid introductory text cards with long paragraphs.
+- Highlight the link from Project to [Change management](AIDD-Change.html)
+  with a blue border, a clear title, and an arrow. Show the three path names.
+- Link back from Change to the Project section.
+- Keep the reading order on mobile. Show keyboard focus and support both themes.
+
+## Brand mark
 
 <img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="80" height="80">
 
-Use the original icon beside the text `AIDDbot`. Keep its proportions and colors. [Original PNG](https://albertobasalo.dev/logo_2.png)
+Use the original icon beside the text `AIDD`. Keep its proportions and colors. [Original PNG](https://albertobasalo.dev/logo_2.png)
 
-Open question: AIDDbot uses the author's icon for now. Decide later if AIDDbot needs its own logo.
+Open question: AIDD uses the author's icon for now. Decide later if AIDD needs its own logo.
 
 ## Colors
 
