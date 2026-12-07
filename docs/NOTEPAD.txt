@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se actualizó el remoto de Git y las referencias del repositorio a AIDDlabs.
+- Se invirtió Framework en AIDD-Foundation.html: Notepad/Log/Memory arriba y Skills/Scripts debajo en Automation; distinción clave Intelligence/Determinism en cajas y detalles. Verificados orden, etiquetas y sintaxis JavaScript.
 
 NEXT
 ----
-- El Blueprint conserva una referencia histórica a la instalación de una sola skill.
+- Refinar los tres mapas del framework AIDD con el usuario antes de propagar acuerdos a otros documentos; sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
 
 BLOCK
 -----
