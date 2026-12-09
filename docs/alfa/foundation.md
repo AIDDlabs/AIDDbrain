@@ -13,7 +13,7 @@ defines procedures for the Spec-anchored path.
 
 - [Visual overview: Framework → Foundation → Project](AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](AIDD-Change.html).
-- [Requirements and verification: Spec → Requirement → Scenario](AIDD-Verification.html).
+- [Requirements and verification: Spec → Feature](AIDD-Verification.html).
 - [Document catalog: purpose, condition, scope, and evolution](AIDD-Catalog.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
@@ -51,16 +51,17 @@ document types with five columns:
 
 | Attribute | Meaning |
 |---|---|
+| Scope | Foundation, Project, or Framework. |
 | Document | Name or filename pattern, including its extension. |
+| Evolution | Living, Temporary, or Cumulative. |
 | Purpose | Main responsibility. |
 | Condition | Always required, required under a stated condition, or optional. |
-| Scope | Framework, Foundation, or Project, following the visual overview groups. |
-| Evolution | Living, Temporary, or Cumulative. |
 
 The [frontmatter table](AIDD-Catalog.html#frontmatter) describes existing Intent
 and Spec fields: id, slug, type, impact, status, resolution, and intent_ids.
-It distinguishes state from closure outcome. It does not add fields or require
-frontmatter on other document types. Document names remain in their titles.
+The cards below the table explain the allowed values. Status tracks work.
+Resolution records its outcome at closure. Use these fields for Intent and Spec
+documents. Keep document names in their titles.
 
 | Evolution | Behavior |
 |---|---|
@@ -103,8 +104,8 @@ Move stable project rules to their reference documents.
 Log records agent work; Changelog records product changes.
 Memory retains lessons; Knowledge describes the project.
 
-Notepad and Memory are Living. Log is Cumulative. Storage and detailed retention
-rules remain open, except for the NOTEPAD convention in section 8.
+Notepad and Memory are Living. Log is Cumulative. Use `yyyymmdd.log` for
+the log filename. Log and Memory storage and retention rules remain open.
 The mechanisms do not require three new files.
 
 ### Execution
@@ -117,8 +118,6 @@ The mechanisms do not require three new files.
 Prefer deterministic tools when a task does not require interpretation.
 A skill can combine instructions, references, and scripts.
 Framework defines their use. Project Automation contains the concrete resources.
-The Catalog assigns SKILL.md to Framework for its role in agent operation.
-Its use as a project resource also belongs in Automation; this does not add a Scope.
 
 ## 3. Foundation
 
@@ -216,12 +215,13 @@ closed cycle records when adding a later report.
 
 | Path | Spec role | After implementation and verification |
 |---|---|---|
-| Spec-less | No spec. Start from an idea or purpose. | Keep code and Git history. Keep the change small. |
+| Spec-less | Implement from the agreed purpose. | Keep code and useful regression tests. |
 | Spec-first | One spec describes one change. | Archive the spec as a record of the change. Maintain current behavior in project resources. |
-| Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Preserve their revisions in Git. |
+| Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Archive the final Intent and preserve its links to affected specs. |
 
-All paths include implementation and verification. Code and Git history are
-the common result. Spec-anchored also retains current behavior in specs.
+All paths start from a written purpose or an idea refined in chat. Implement
+and verify the change in each path. The shared result is verified code and
+Git history.
 
 ### Artifact responsibilities in SDD
 
@@ -234,8 +234,9 @@ the common result. Spec-anchored also retains current behavior in specs.
 | Executable tests and evals | Automation | Automation |
 | Execution plans and reports | Change | Change |
 
-In Spec-first, keep current knowledge in the project resources, including
-any maintained scenarios. In Spec-anchored, retain spec identities and update
+In Spec-first, archive the spec at closure. Keep scenarios and tests that
+still cover current behavior. In Spec-less, verify against the agreed purpose
+with tests or direct checks. In Spec-anchored, retain spec identities and update
 them through successive Intents. See the [Spec-anchored SDLC](SDLC-SDD.md).
 
 ## 7. Verification
@@ -256,7 +257,10 @@ In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated test
 it is not executed directly.
 
 See the [traceability and syntax explainer](AIDD-Verification.html) for a linked
-example of spec sections, EARS requirements, and Gherkin scenarios.
+example of spec sections, EARS requirements, and Gherkin scenarios. Inside
+the spec, a criterion such as R1 has a local ID. Outside it, S0001R1 combines
+the spec and requirement IDs. Scenario labels such as SC1 are local to the
+feature example.
 
 ## 8. Working memory
 
@@ -297,7 +301,7 @@ It can be personal and local, or versioned for a team.
 
 Notepad does not replace official documents or verification evidence.
 Move durable decisions and results to their reference artifacts.
-Log and Memory have separate purposes; their formats remain open.
+Log and Memory have separate purposes. Their content formats remain open.
 
 | Product changes | Current work | Product direction |
 |---|---|---|

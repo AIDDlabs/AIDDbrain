@@ -101,12 +101,12 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 | View | Order and content |
 |---|---|
 | Overview | Framework → Foundation → Project. |
-| Framework | Notepad, Log, Memory; Skills and Scripts. |
+| Framework | Notepad, Log, and Memory. |
 | Foundation | README and AGENTS → Brief, Blueprint, Playbook. |
-| Project | Knowledge and Change, supported by Automation. |
-| Change | Spec-less · Spec-first · Spec-anchored, with implementation and verification in every path. |
-| Verification | Spec → Requirement → Scenario; selectable examples of Markdown, EARS, and Gherkin. |
-| Catalog | Document, Purpose, Condition, Scope, Evolution; filters by scope and evolution. |
+| Project | Knowledge and Change. |
+| Change | Shared Vibe / Intent and verified code. Align Spec-less, Spec-first, and Spec-anchored in three lanes. |
+| Verification | Spec and feature panels with matching selectors. Show Markdown and Gherkin examples together. |
+| Catalog | Scope, Document, Evolution, Purpose, Condition. Show scope and evolution filter buttons. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
 - In the model overview, start with a compact title and the Framework diagram. Avoid a separate menu,
@@ -118,14 +118,17 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 - Link back from Change to the Project section.
 - Link from Change to Verification, and back from Verification to Change.
 - Link from Foundation to Catalog, and back from Catalog to Foundation.
-- Keep Catalog's five columns. Include extensions in document names and
-  required or optional use in Condition. Use Framework, Foundation, and Project
-  for Scope; Living, Temporary, and Cumulative for Evolution.
+- Group catalog entries by Foundation, Project, and Framework, in that order.
+  List Project entries from Intent to Spec. Include filename extensions and
+  show required or optional use in Condition. Use Living, Temporary, and
+  Cumulative for Evolution.
 - Keep frontmatter in a second table: Attribute, Purpose, Applies to, Values / rule.
   Its rows are independent of the document-type filters. Distinguish status from
-  resolution and show fields only for the document types defined by the SDLC.
-- Keep Verification focused on traceability and syntax. Show optional EARS
-  patterns in a disclosure; keep execution and evidence procedures in the SDLC.
+  resolution. Show the allowed values of type, impact, status, and resolution
+  in cards below the table.
+- In Verification, show the filename in each panel. Use matching buttons
+  for requirements and scenarios. Show the full requirement ID and local
+  scenario ID in the trace. Keep execution and evidence procedures in the SDLC.
 - Keep the reading order on mobile. Show keyboard focus and support both themes.
 
 ## Brand mark

@@ -10,7 +10,7 @@
 |---|---|
 | [Foundation](AIDD-Foundation.html) | Framework → Foundation → Project. |
 | [Change](AIDD-Change.html) | Spec-less · Spec-first · Spec-anchored. |
-| [Verification](AIDD-Verification.html) | Spec → Requirement → Scenario; Markdown, EARS, and Gherkin. |
+| [Verification](AIDD-Verification.html) | Spec and feature files; EARS, Gherkin, and traceability. |
 | [Catalog](AIDD-Catalog.html) | Document, Purpose, Condition, Scope, and Evolution. |
 
 <a id="1-entidades"></a>
@@ -62,7 +62,7 @@ graph LR
     Spec -->|defines 0..9| Req[EARS requirement]
     Req -->|described by 0..1| Feature[.feature file]
     Feature -->|contains 1..N| Scenario[Scenario]
-    Spec -.->|groups 0..N| Feature
+    Spec -.->|groups 0..9| Feature
 ```
 
 | Relationship | Cardinality | Rule |
@@ -70,7 +70,7 @@ graph LR
 | Intent → Spec | 0..N in both directions | An Intent can change several specs. A spec can change through several Intents. Impact determines the number affected by one Intent. |
 | Spec → EARS requirement | 0..9 | A technical spec has no requirements. The limit keeps specs small. |
 | Requirement → .feature | 0..1 | Each requirement has at most one .feature file. |
-| Spec → .feature | 0..N | 🧪 Experimental. Only feat Intents with medium or high impact create .feature files. |
+| Spec → .feature | 0..9 | At most one file per requirement. Only feat Intents with medium or high impact create files. |
 | .feature → Scenario | 1..N | Each file contains at least one scenario. |
 
 <a id="3-impacto-y-tipo"></a>
@@ -288,7 +288,7 @@ event, system, and required response. An always-active requirement has no condit
 - Record Intents in the spec's `intent_ids`, not in individual criteria.
 
 ```markdown
-- [ ] `R1` · `valid-login` — When a user submits valid credentials, the access service shall grant access.
+- [ ] `R1.valid-login` WHEN a user submits valid credentials, the access service SHALL grant access.
 ```
 
 <a id="archivo-feature"></a>
@@ -299,16 +299,17 @@ Gherkin has no YAML frontmatter. Feature tags link the file and its scenarios
 to the spec and full requirement ID. One file can contain several scenarios
 for that requirement. Each scenario describes a concrete case: initial context
 (`Given`), action or event (`When`), and observable result (`Then`).
-Use a colon after `Feature` and `Scenario`, and no colon after step keywords.
+A scenario label such as SC1 is local to its feature. The feature tags retain
+requirement traceability. Use a colon after `Feature` and `Scenario`, and no colon after step keywords.
 See the [Gherkin reference](https://cucumber.io/docs/gherkin/reference/).
 
 ```gherkin
 @S0001 @S0001R1
 Feature: S0001R1 - Valid credentials
-  When a user submits valid credentials, the access service shall grant access.
+  WHEN a user submits valid credentials, the access service SHALL grant access.
 
   @happy-path
-  Scenario: Correct password
+  Scenario: SC1 · Correct password
     Given a registered user with a valid password
     When the user submits those credentials
     Then access is granted
@@ -356,7 +357,7 @@ layout makes understanding difficult. Preserve scenario-to-requirement traceabil
 1. **Review the pair's diff.** Check agreement between code, spec, requirement IDs, and .feature files. Confirm that the opening Intent is last in `intent_ids`. Resolve findings. Record unresolved findings, deviations, and limitations in the cycle report. Record general technical decisions in Blueprint or an ADR.
 2. **Verify the final spec state.** Run applicable tests, type checks, and builds. For a skill, evaluate the complete workflow in the target harness. Also test in the repository when it is a suitable target. Check preservation of original data. Keep local test data out of integration.
 3. **Record exceptions.** When all checks pass, the checkboxes are sufficient. Record failed or unavailable checks by full requirement ID, including harness and revision when relevant. Link the report from `Verification`. Preserve earlier cycle sections. Keep the change pending while work continues on a failed or unavailable mandatory check.
-4. **Close the cycle.** Set a verified spec cycle to `closed` with `completed` on its implementation branch. Use `failed` when the work ends with unmet required criteria. Record the evidence in the cycle report and retain the last verified behavior on the integration branch, when one exists. Use the resolution rules in section 5 for dropped or superseded specs. Link replacements for superseded specs. Close the Intent with `completed` only after all affected specs are implemented and verified.
+4. **Close the cycle.** Set a verified spec cycle to `closed` with `completed` on its implementation branch. Use `failed` when the work ends with unmet required criteria. Record the evidence in the cycle report and retain the last verified behavior on the integration branch, when one exists. Use the resolution rules in section 5 for dropped or superseded specs. Link replacements for superseded specs. Close the Intent with `completed` only after all affected specs are implemented and verified. Archive the final Intent at closure. Retain the links from affected specs through `intent_ids`.
 5. **Update CHANGELOG** when the change affects users. Add a short entry under `Unreleased` in the root CHANGELOG.md, or create it for the first entry. Describe the user effect. Keep evidence in specs, tests, and reports.
 6. **Integrate.** Review the integration diff and report evidence and remaining work. Include code, optional report, final spec state, and Changelog entry in the same change. Follow repository authorization rules for commit, push, and merge. After merge, check that the changes are on the integration branch.
 
