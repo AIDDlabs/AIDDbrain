@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se publicaron en main los cuatro explicadores alfa refinados (d86bd47). Se alinearon DESIGN, foundation y el SDLC con las vistas, el catálogo reducido, el archivo de Spec e Intent y la notación de verificación. Verificados los enlaces locales y las interacciones en Edge a 1366 y 390 píxeles. El usuario autorizó el segundo commit y push.
+- Se aplicó el alfa a AIDDbrain: Playbook y Blueprint actualizados, dos títulos Gherkin alineados, y dogfooding de scan, ingestión y consulta sobre la wiki. Verificados 16 requisitos, 21 tests, typecheck y compilación de las tres CLI.
 
 NEXT
 ----
-- Log y Memory mantienen abiertos su almacenamiento y reglas detalladas de retención. Las etiquetas históricas de las subsecciones del informe se conservan para no cambiar su formato. Sigue pendiente la referencia histórica del Blueprint a la instalación de una sola skill.
+- Log y Memory mantienen abiertos su almacenamiento y reglas detalladas de retención. Las etiquetas históricas de las subsecciones del informe se conservan para no cambiar su formato.
 
 BLOCK
 -----

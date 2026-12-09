@@ -1,5 +1,5 @@
 @S0001 @S0001R6
-Feature: Validate a page revision
+Feature: S0001R6 - Validate a page revision
   Scenario Outline: Reject revisions without changing the wiki
     Given a topic page with an existing source
     When a revision <problem>

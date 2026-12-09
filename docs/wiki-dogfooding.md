@@ -15,3 +15,13 @@ On 2026-12-04, Codex CLI 0.174.0 ran the v0.5.1 skills on the AIDDbrain reposito
 We asked Codex CLI to scan the repository root against v0.5.1 with the default workflow. The scan found README.md as the only changed active source. Ingestion revised the existing Product Overview page. The source stayed Active, and its content, the source register, and the index stayed unchanged during ingestion. The query script resolved both citations on the revised page to their original documents.
 
 This run verified the active-source update in [milestone 2](../ROADMAP.md). The scan test and the [S0003 verification](specs/S0003.scan-sources/S0003.scan-sources.spec.md#results-for-i0005-2026-12-04) cover the exclusion of closed sources. Both checks passed with the existing skills.
+
+## Trial — Apply the updated alpha workflow
+
+We asked which documents AIDDbrain keeps at closure and when it records a failed outcome. The Codex workspace ran the installed scan, ingestion, and query workflows on the AIDDbrain repository with Bun 1.4.5.
+
+- The scan compared docs/alfa with Git commit 076a673. It reported three changed Active sources: DESIGN.md, SDLC-SDD.md, and foundation.md.
+- Ingestion updated Visual Design and Repository Maintenance. It also checked the revised Playbook and Blueprint as Active sources. The source files retained their hashes during ingestion.
+- The query opened Repository Maintenance from the wiki index and resolved its citations to the Playbook, SDLC, and working model. The originals support archiving a Spec-first spec or Spec-anchored Intent at closure. They distinguish a failed check during active work from a failed closure with unmet required criteria.
+- The traceability audit matched all 16 criteria in the three living specs to their feature filenames and tags. Two feature titles gained their existing full requirement IDs. All six historical Intents and recorded verification outcomes remained intact.
+- All 21 Bun tests, the TypeScript check, and builds of the three CLI scripts passed. This run verified citation destinations through the query workflow.
