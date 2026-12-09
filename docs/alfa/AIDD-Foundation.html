@@ -10,19 +10,15 @@ section[id]{scroll-margin-top:24px}
 .change-link{display:block;margin-top:24px;padding:22px;border:2px solid var(--primary);border-radius:12px;background:var(--surface);color:var(--primary);text-decoration:none}.change-link strong{display:flex;justify-content:space-between;gap:12px;font-size:1.35rem}.change-link small{display:block;margin-top:8px;color:var(--muted)}.change-link:hover{box-shadow:0 0 0 2px var(--primary)}.change-link:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
 </style></head><body><header><div class="brand"><img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="40" height="40"><span>AIDD</span><small class="muted"> / framework</small></div><button id="theme" aria-pressed="true">Dark theme</button></header><main>
 <div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Documentation, put to work.</h1></div>
-<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">01 / Framework</h2><p class="muted">Continuity and automation for working with agents.</p>
+<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">01 / Framework</h2><p class="muted">Continuity for working with agents.</p>
 <div class="lane"><div class="label">Continuity</div><div class="grid three"><button class="node" data-key="notepad" aria-pressed="true"><strong>Notepad</strong><small>Next action</small></button><button class="node" data-key="log" aria-pressed="false"><strong>Log</strong><small>Work performed</small></button><button class="node" data-key="memory" aria-pressed="false"><strong>Memory</strong><small>Retained learning</small></button></div></div>
-<div class="connector">act → record → learn ↺</div>
-<div class="lane"><div class="label">Automation</div><div class="grid"><button class="node" data-key="skills" aria-pressed="false"><strong>Skills</strong><small>Intelligence</small></button><button class="node" data-key="scripts" aria-pressed="false"><strong>Scripts</strong><small>Determinism</small></button></div></div>
 <div class="card detail" aria-live="polite"><h3 id="frameworkTitle">Notepad — Next action</h3><p id="frameworkText">Next actions, blockers, and open questions.</p></div></section>
 <section id="foundation" class="section" data-panel="detail" aria-labelledby="foundation-title"><h2 id="foundation-title">02 / Foundation</h2><p class="muted">Adapt the framework: product, technology, and process.</p>
 <div class="lane"><div class="label">01 · Entry</div><div class="grid"><button class="node" data-key="readme" aria-pressed="false"><strong>README.md</strong><small>For humans</small></button><button class="node" data-key="agents" aria-pressed="false"><strong>AGENTS.md</strong><small>For agents</small></button></div></div><div class="connector">guide readers to</div>
 <div class="lane"><div class="label">02 · Foundation</div><div class="grid three"><button class="node" data-key="brief" aria-pressed="true"><strong>Brief</strong><small>Product · What and why</small></button><button class="node" data-key="blueprint" aria-pressed="false"><strong>Blueprint</strong><small>Technology · What we build with</small></button><button class="node" data-key="playbook" aria-pressed="false"><strong>Playbook</strong><small>Process · How we work</small></button></div></div>
 <div class="card detail" aria-live="polite"><h3 id="detailTitle">Brief — Product</h3><p id="detailText">Vision, purpose, scope, and business needs. Links to domain models and rules without duplicating them.</p></div></section>
-<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">03 / Project</h2><p class="muted">Knowledge and automation support each change.</p>
+<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">03 / Project</h2><p class="muted">Project knowledge supports each change.</p>
 <div class="lane"><div class="label">Context &amp; change</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change</strong><small>What we change</small></button></div></div>
-<div class="connector">supported by</div>
-<div class="lane"><div class="label">Execution</div><button class="node" data-key="automation" aria-pressed="false"><strong>Automation</strong><small>What we can run</small></button></div>
 <div class="card detail" aria-live="polite"><h3 id="projectTitle">Knowledge — What we know</h3><p id="projectText">Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work.</p></div><a class="change-link" href="AIDD-Change.html"><strong>Explore change management <span aria-hidden="true">→</span></strong><small>Spec-less · Spec-first · Spec-anchored</small></a></section>
 
 
@@ -37,9 +33,6 @@ notepad: ['Notepad — Next action', 'Next actions, blockers, and open questions
 log: ['Log — Work performed', 'Actions, checks, and results. Changelog tracks product changes.'],
 memory: ['Memory — Retained learning', 'Lessons for future work. Stable rules belong in project documents.'],
 knowledge: ['Knowledge — What we know', 'Glossary, Roadmap, Changelog, models, ADRs, and living specs when used. Context and expected behavior that guide work. Examples, not a required inventory.'],
-automation: ['Automation — What we can run', 'Project skills, scripts, tests, evals, and workflows. Framework principles put to work.'],
-skills: ['Skills — Intelligence', 'Guide reasoning and judgment. Use scripts for repeatable tasks.'],
-scripts: ['Scripts — Determinism', 'Run repeatable operations, directly or through skills.'],
 change: ['Change — One intervention', 'One intervention. Use and update project resources. Explore the three paths below.'],
 };
 const $ = id => document.getElementById(id);

@@ -159,7 +159,8 @@ When an entity becomes `closed`, set `resolution`:
 | resolution | Meaning | Applies to |
 |---|---|---|
 | completed | Implemented and verified. | Intent, spec. |
-| dropped | Stopped before completion. | Intent, spec. |
+| failed | Verification found unmet required criteria, and the work ended without a fix. | Intent, spec. |
+| dropped | The owner stopped the work before it reached a final verification outcome. | Intent, spec. |
 | superseded | Replaced by another spec or design. | Spec. |
 
 **For a spec, closed refers to its cycle.** A spec closed with `completed`
@@ -192,7 +193,7 @@ slug: login-user
 type: feat               # feat | fix | refactor | chore
 impact: medium           # low (0 specs) | medium (1) | high (2 or more)
 status: active           # draft | active | closed
-resolution:              # only when closed: completed | dropped
+resolution:              # only when closed: completed | failed | dropped
 ---
 ```
 
@@ -204,7 +205,7 @@ id: S0001
 slug: login-user
 type: feat               # feat | fix | refactor | chore; from the current Intent
 status: draft            # draft | active | closed
-resolution:              # only when closed: completed | dropped | superseded
+resolution:              # only when closed: completed | failed | dropped | superseded
 intent_ids: [I0001]      # in cycle order; last entry identifies the current cycle
 ---
 ```
@@ -354,8 +355,8 @@ layout makes understanding difficult. Preserve scenario-to-requirement traceabil
 
 1. **Review the pair's diff.** Check agreement between code, spec, requirement IDs, and .feature files. Confirm that the opening Intent is last in `intent_ids`. Resolve findings. Record unresolved findings, deviations, and limitations in the cycle report. Record general technical decisions in Blueprint or an ADR.
 2. **Verify the final spec state.** Run applicable tests, type checks, and builds. For a skill, evaluate the complete workflow in the target harness. Also test in the repository when it is a suitable target. Check preservation of original data. Keep local test data out of integration.
-3. **Record exceptions.** When all checks pass, the checkboxes are sufficient. Record failed or unavailable checks by full requirement ID, including harness and revision when relevant. Link the report from `Verification`. Preserve earlier cycle sections. Leave the change pending if a mandatory check fails or cannot run.
-4. **Close the cycle.** Set a verified spec cycle to `closed` with `completed` on its implementation branch. For dropped or superseded specs, use the resolution rules in section 5 and link replacements. Close the Intent with `completed` only after all affected specs are implemented and verified.
+3. **Record exceptions.** When all checks pass, the checkboxes are sufficient. Record failed or unavailable checks by full requirement ID, including harness and revision when relevant. Link the report from `Verification`. Preserve earlier cycle sections. Keep the change pending while work continues on a failed or unavailable mandatory check.
+4. **Close the cycle.** Set a verified spec cycle to `closed` with `completed` on its implementation branch. Use `failed` when the work ends with unmet required criteria. Record the evidence in the cycle report and retain the last verified behavior on the integration branch, when one exists. Use the resolution rules in section 5 for dropped or superseded specs. Link replacements for superseded specs. Close the Intent with `completed` only after all affected specs are implemented and verified.
 5. **Update CHANGELOG** when the change affects users. Add a short entry under `Unreleased` in the root CHANGELOG.md, or create it for the first entry. Describe the user effect. Keep evidence in specs, tests, and reports.
 6. **Integrate.** Review the integration diff and report evidence and remaining work. Include code, optional report, final spec state, and Changelog entry in the same change. Follow repository authorization rules for commit, push, and merge. After merge, check that the changes are on the integration branch.
 

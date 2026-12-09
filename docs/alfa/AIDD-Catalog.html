@@ -11,11 +11,20 @@
 :root{--canvas:#040711;--surface:#111A31;--outline:#334166;--ink:#E8ECF8;--muted:#9AA5C4;--primary:#60A5FA;--accent:#4ADE80;--on:#040711;color-scheme:dark}
 [data-theme=light]{--canvas:#F8FAFC;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1200px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--outline)}.brand{display:flex;align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif}.brand img{width:40px;height:40px}.brand span{color:var(--accent)}
-a{color:var(--primary)}button,select{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);border-radius:8px;padding:8px 12px}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--primary);outline-offset:4px}button:hover{box-shadow:0 0 0 1px var(--primary)}h1{font:400 clamp(1.8rem,4vw,2.8rem)/1.2 Audiowide,system-ui,sans-serif;margin:12px 0}p{margin:0 0 12px}.hero{padding:18px 0 8px}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}small,.muted{color:var(--muted)}code{font:500 .9rem/1.6 'Fira Code',ui-monospace,Consolas,monospace;font-variant-ligatures:none}
-.legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin:12px 0 20px;font-size:.9rem}.legend strong{color:var(--accent);margin-right:5px}.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:20px 0 14px}.toolbar label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}select{min-width:160px}.count{margin-left:auto;font-size:.9rem;color:var(--muted);padding:8px 0}.table-wrap{overflow-x:auto;border:1px solid var(--outline);border-radius:12px;background:var(--surface)}table{width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-size:.9rem}caption{text-align:left;padding:14px 18px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--outline)}th,td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--outline)}thead th{font-weight:600;background:var(--canvas)}tbody th{width:20%;font-weight:500}td:nth-child(2){width:23%}td:nth-child(3){width:31%}td:nth-child(4),td:nth-child(5){white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:var(--canvas)}tbody th small{display:block;font:400 .8rem/1.5 Roboto,system-ui,sans-serif}.scope{font-size:.8rem;border:1px solid var(--outline);border-radius:5px;padding:3px 7px}.evolution{font-weight:500}.empty{padding:24px;text-align:center;color:var(--muted)}.note{font-size:.85rem;color:var(--muted);margin:14px 0}.mobile-hint{display:none}footer{border-top:1px solid var(--outline);font-size:.85rem;color:var(--muted)}footer a{display:inline-block;margin:0 16px 6px 0}[hidden]{display:none!important}
-@media(max-width:720px){main,header,footer{padding:16px}.brand small{display:none}.mobile-hint{display:block;margin:0 0 8px;font-size:.8rem;color:var(--muted)}.toolbar{gap:10px}.toolbar label{flex:1}select{min-width:0;width:100%}.count{margin-left:0;flex-basis:100%;padding:0}.hero{padding-top:12px}}
+a{color:var(--primary)}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);border-radius:8px;padding:8px 12px}button{cursor:pointer}button:focus-visible,a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--primary);outline-offset:4px}button:hover{box-shadow:0 0 0 1px var(--primary)}h1{font:400 clamp(1.8rem,4vw,2.8rem)/1.2 Audiowide,system-ui,sans-serif;margin:12px 0}p{margin:0 0 12px}.hero{padding:18px 0 8px}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}small,.muted{color:var(--muted)}code{font:500 .9rem/1.6 'Fira Code',ui-monospace,Consolas,monospace;font-variant-ligatures:none}
+.toolbar{display:grid;gap:8px;margin:16px 0 12px}.filter-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.filter-label{flex:0 0 90px;color:var(--accent);font-weight:600}.filter-options button{padding:5px 10px}.filter-options button[aria-pressed=true]{background:var(--primary);color:var(--on)}.count{font-size:.85rem;color:var(--muted)}.table-wrap{overflow-x:auto;border:1px solid var(--outline);border-radius:12px;background:var(--surface)}table{width:100%;min-width:900px;border-collapse:collapse;text-align:left;font-size:.9rem}caption{text-align:left;padding:14px 18px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--outline)}th,td{padding:9px 14px;vertical-align:top;border-bottom:1px solid var(--outline)}thead th{font-weight:600;background:var(--canvas)}tbody th{font-weight:500}.documents tbody th{width:20%}.documents td:first-child,.documents .evolution{width:12%;white-space:nowrap}.documents td:last-child{width:31%}tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:var(--canvas)}tbody th small{display:block;font:400 .8rem/1.5 Roboto,system-ui,sans-serif}.scope{font-size:.8rem;border:1px solid var(--outline);border-radius:5px;padding:3px 7px}.evolution{font-weight:500}.empty{padding:24px;text-align:center;color:var(--muted)}.note{font-size:.85rem;color:var(--muted);margin:14px 0}.mobile-hint{display:none}footer{border-top:1px solid var(--outline);font-size:.85rem;color:var(--muted)}footer a{display:inline-block;margin:0 16px 6px 0}[hidden]{display:none!important}
+@media(max-width:720px){main,header,footer{padding:16px}.brand small{display:none}.mobile-hint{display:block;margin:0 0 8px;font-size:.8rem;color:var(--muted)}.toolbar{gap:10px}.filter-label{flex-basis:100%}.hero{padding-top:12px}}
 @media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;--on:#fff;color-scheme:light}header button,.toolbar,.mobile-hint{display:none}.table-wrap{overflow:visible;border:0}table{min-width:0;font-size:9pt}th,td{padding:6px}code{font-size:8pt}tr{break-inside:avoid}thead{display:table-header-group}}
-h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32px}.metadata td:nth-child(2){width:27%}.metadata td:nth-child(3){width:14%;white-space:nowrap}.metadata td:last-child{width:39%;white-space:normal}.states{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.states strong{font-weight:500}
+h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32px}.metadata td:nth-child(2){width:27%}.metadata td:nth-child(3){width:14%;white-space:nowrap}.metadata td:last-child{width:39%;white-space:normal}
+.enum-title{margin:18px 0 10px;font-size:1.15rem;font-weight:500}
+.enum-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.enum-card{min-width:0;padding:14px;border:1px solid var(--outline);border-radius:10px;background:var(--surface)}
+.enum-card h4{margin:0 0 10px;color:var(--accent)}.enum-card dl{margin:0}
+.enum-card dt{font-weight:600}.enum-card dd{margin:0 0 8px;color:var(--muted);font-size:.875rem}.enum-card dd:last-child{margin-bottom:0}
+.enum-flow{margin:12px 0 0;color:var(--muted);font-size:.875rem}.enum-flow span{color:var(--accent)}
+@media(max-width:900px){.enum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.enum-grid{grid-template-columns:1fr}}
+@media print{.enum-card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -24,72 +33,114 @@ h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32
 <a href="AIDD-Foundation.html">← Foundation</a>
 <div class="hero"><div class="eyebrow">AIDD · Alpha · Document types</div><h1>Document catalog.</h1></div>
 <section id="document-types" aria-labelledby="types-title">
-<h2 id="types-title">01 / Document types</h2>
-<div class="legend" aria-label="Evolution values"><span><strong>Living</strong>Update current content.</span><span><strong>Temporary</strong>Close after the intervention.</span><span><strong>Cumulative</strong>Add and retain records.</span></div>
-<div class="toolbar"><label>Scope<select id="scope"><option value="all">All scopes</option><option>Framework</option><option>Foundation</option><option>Project</option></select></label><label>Evolution<select id="evolution"><option value="all">All evolution types</option><option>Living</option><option>Temporary</option><option>Cumulative</option></select></label><span class="count" id="count" role="status" aria-live="polite"></span></div>
+<h2 id="types-title">Document types</h2>
+<div class="toolbar">
+<div class="filter-options" role="group" id="scope" aria-labelledby="scope-label">
+<span class="filter-label" id="scope-label">Scope</span>
+<button type="button" value="all" aria-pressed="true">All scopes</button>
+<button type="button" value="Foundation" aria-pressed="false">Foundation</button>
+<button type="button" value="Project" aria-pressed="false">Project</button>
+<button type="button" value="Framework" aria-pressed="false">Framework</button>
+</div>
+<div class="filter-options" role="group" id="evolution" aria-labelledby="evolution-label">
+<span class="filter-label" id="evolution-label">Evolution</span>
+<button type="button" value="all" aria-pressed="true">All evolution</button>
+<button type="button" value="Living" aria-pressed="false">Living</button>
+<button type="button" value="Temporary" aria-pressed="false">Temporary</button>
+<button type="button" value="Cumulative" aria-pressed="false">Cumulative</button>
+</div>
+<span class="count" id="count" role="status" aria-live="polite"></span>
+</div>
 <p class="mobile-hint" id="scroll-hint">Scroll the table horizontally to see all columns.</p>
 <div class="table-wrap" role="region" aria-label="Document catalog" tabindex="0">
-<table>
-<caption>Scope follows the Foundation explainer groups. Condition includes required and optional use.</caption>
-<thead><tr><th scope="col">Document</th><th scope="col">Purpose</th><th scope="col">Condition</th><th scope="col">Scope</th><th scope="col">Evolution</th></tr></thead>
+<table class="documents">
+<caption>Documents by scope and evolution</caption>
+<thead><tr><th scope="col">Scope</th><th scope="col">Document</th><th scope="col">Evolution</th><th scope="col">Purpose</th><th scope="col">Condition</th></tr></thead>
 <tbody>
-<tr data-scope="Framework" data-evolution="Living"><th scope="row"><code>NOTEPAD.txt</code></th><td>Keep next actions, blockers, and questions.</td><td>Optional unless required by the Playbook.</td><td><span class="scope">Framework</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Framework" data-evolution="Cumulative"><th scope="row"><code>Log.txt</code></th><td>Record agent actions, checks, and handovers.</td><td>Optional unless required by the Playbook.</td><td><span class="scope">Framework</span></td><td class="evolution">Cumulative</td></tr>
-<tr data-scope="Framework" data-evolution="Living"><th scope="row"><code>Memory.md</code></th><td>Retain useful lessons for future work.</td><td>Optional unless required by the Playbook.</td><td><span class="scope">Framework</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Framework" data-evolution="Living"><th scope="row"><code>SKILL.md</code></th><td>Guide a reusable agent task.</td><td>When a reusable agent workflow is useful.</td><td><span class="scope">Framework</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>README.md</code></th><td>Introduce the project and first steps.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>AGENTS.md</code></th><td>Guide agents to rules and context.</td><td>When agents work on the project.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>brief.md</code></th><td>Define product vision and scope.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>blueprint.md</code></th><td>Define architecture and technology.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><th scope="row"><code>playbook.md</code></th><td>Select and adapt working practices.</td><td>Always.</td><td><span class="scope">Foundation</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>glossary.md</code></th><td>Define shared terminology.</td><td>When terms need explicit definitions.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>ROADMAP.md</code></th><td>Show current and planned capabilities.</td><td>When product direction needs a reference.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Cumulative"><th scope="row"><code>CHANGELOG.md</code></th><td>Record implemented product changes.</td><td>When implemented changes affect users.</td><td><span class="scope">Project</span></td><td class="evolution">Cumulative</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>domain-model.md</code></th><td>Describe domain concepts and relationships.</td><td>When domain structure needs a reference.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>data-model.md</code></th><td>Describe data structure and rules.</td><td>When data structure needs a reference.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.adr.md</code></th><td>Record one significant decision.</td><td>When a significant decision needs a record.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>SDLC.md</code></th><td>Detail lifecycle and verification procedures.</td><td>When the Playbook delegates detailed procedures.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>*.spec.md</code><small>Spec-anchored</small></th><td>Describe current system behavior.</td><td>Spec-anchored changes with medium or high impact.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.spec.md</code><small>Spec-first</small></th><td>Define one intervention.</td><td>When Spec-first is selected.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
-<tr data-scope="Project" data-evolution="Living"><th scope="row"><code>*.feature</code></th><td>Describe concrete behavior scenarios.</td><td>Create for Spec-anchored feat changes with medium/high impact. Maintain existing scenarios.</td><td><span class="scope">Project</span></td><td class="evolution">Living</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.intent.md</code></th><td>State the purpose of one change.</td><td>For Spec-anchored; otherwise as selected by the SDLC.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>plan.md</code></th><td>Organize an intervention's execution.</td><td>When the change needs an execution plan.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><th scope="row"><code>*.report.md</code></th><td>Record cycle results and exceptions.</td><td>When checks fail, cannot run, or leave findings.</td><td><span class="scope">Project</span></td><td class="evolution">Temporary</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>README.md</code></th><td class="evolution">Living</td><td>Introduce the project and first steps.</td><td>Always.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>AGENTS.md</code></th><td class="evolution">Living</td><td>Guide agents to rules and context.</td><td>When agents contribute.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>brief.md</code></th><td class="evolution">Living</td><td>Define product vision and scope.</td><td>Always.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>blueprint.md</code></th><td class="evolution">Living</td><td>Define architecture and technology.</td><td>Always.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>playbook.md</code></th><td class="evolution">Living</td><td>Select and adapt working practices.</td><td>Always.</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><td><span class="scope">Project</span></td><th scope="row"><code>*.intent.md</code></th><td class="evolution">Temporary</td><td>State why a change is needed.</td><td>Spec-anchored: archive at closure.</td></tr>
+<tr data-scope="Project" data-evolution="Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.feature</code></th><td class="evolution">Living</td><td>Describe Gherkin scenarios.</td><td>One per affected EARS requirement for Spec-anchored <code>feat</code> changes with medium or high impact.</td></tr>
+<tr data-scope="Project" data-evolution="Temporary"><td><span class="scope">Project</span></td><th scope="row"><code>*.spec.md</code><small>Spec-first</small></th><td class="evolution">Temporary</td><td>Define one change.</td><td>Archive at closure.</td></tr>
+<tr data-scope="Project" data-evolution="Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.spec.md</code><small>Spec-anchored</small></th><td class="evolution">Living</td><td>Describe current system behavior.</td><td>Medium or high impact.</td></tr>
+<tr data-scope="Framework" data-evolution="Living"><td><span class="scope">Framework</span></td><th scope="row"><code>NOTEPAD.txt</code></th><td class="evolution">Living</td><td>Keep next actions, blockers, and questions.</td><td>Optional by default.</td></tr>
+<tr data-scope="Framework" data-evolution="Cumulative"><td><span class="scope">Framework</span></td><th scope="row"><code>yyyymmdd.log</code></th><td class="evolution">Cumulative</td><td>Record agent actions, checks, and handovers.</td><td>Optional by default.</td></tr>
+<tr data-scope="Framework" data-evolution="Living"><td><span class="scope">Framework</span></td><th scope="row"><code>Memory.md</code></th><td class="evolution">Living</td><td>Retain useful lessons for future work.</td><td>Optional by default.</td></tr>
 </tbody>
 </table>
 <p class="empty" id="empty" hidden>No documents match these filters.</p>
 </div>
-<p class="note">Temporary documents can remain as history. Evolution is separate from draft, active, or closed status.</p>
-<p class="note">Names are illustrative unless prescribed by the selected SDLC or Agent Skills. Log and Memory storage remain open.</p>
+<p class="note">Storage locations for Log and Memory remain open.</p>
 </section>
 <section id="frontmatter" aria-labelledby="frontmatter-title">
-<h2 id="frontmatter-title">02 / Essential frontmatter</h2>
+<h2 id="frontmatter-title">Intent and Spec frontmatter</h2>
 <div class="table-wrap" role="region" aria-label="Essential frontmatter" tabindex="0">
 <table class="metadata">
-<caption>Existing Spec-anchored fields for Intent and Spec documents.</caption>
+<caption><a href="SDLC-SDD.md#6-frontmatter-and-document-bodies">Spec-anchored SDLC examples →</a></caption>
 <thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th><th scope="col">Applies to</th><th scope="col">Values / rule</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Intent, Spec</td><td><code>I0001</code> for Intent; <code>S0001</code> for Spec.</td></tr>
-<tr><th scope="row"><code>slug</code></th><td>Give the document a short readable name.</td><td>Intent, Spec</td><td>Lowercase kebab-case: <code>user-access</code>.</td></tr>
-<tr><th scope="row"><code>type</code></th><td>Classify the intervention. Spec follows its current Intent.</td><td>Intent, Spec</td><td><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>chore</code>.</td></tr>
-<tr><th scope="row"><code>impact</code></th><td>Indicate how many specs the change affects.</td><td>Intent</td><td><code>low</code>: 0 · <code>medium</code>: 1 · <code>high</code>: 2 or more.</td></tr>
-<tr><th scope="row"><code>status</code></th><td>Show the work state. For Spec, this is the current cycle.</td><td>Intent, Spec</td><td><code>draft</code> · <code>active</code> · <code>closed</code>.</td></tr>
-<tr><th scope="row"><code>resolution</code></th><td>Explain how the work ended. Set when closed.</td><td>Intent, Spec</td><td><code>completed</code>: implemented and verified.<br><code>dropped</code>: stopped before completion.<br><code>superseded</code>: replaced; Spec only.</td></tr>
-<tr><th scope="row"><code>intent_ids</code></th><td>Link the Spec to its change cycles.</td><td>Spec</td><td>Ordered IDs, for example <code>[I0001, I0004]</code>. Last entry identifies the current cycle.</td></tr>
+<tr><th scope="row"><code>slug</code></th><td>Give the document a short name.</td><td>Intent, Spec</td><td>Lowercase kebab-case: <code>user-access</code>.</td></tr>
+<tr><th scope="row"><code>type</code></th><td>Classify the change. Spec follows Intent.</td><td>Intent, Spec</td><td><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>chore</code>.</td></tr>
+<tr><th scope="row"><code>impact</code></th><td>Count affected specs.</td><td>Intent</td><td><code>low</code>: 0 · <code>medium</code>: 1 · <code>high</code>: 2 or more.</td></tr>
+<tr><th scope="row"><code>status</code></th><td>Track the current cycle.</td><td>Intent, Spec</td><td><code>draft</code> · <code>active</code> · <code>closed</code>.</td></tr>
+<tr><th scope="row"><code>resolution</code></th><td>Record the outcome at closure.</td><td>Intent, Spec</td><td><code>completed</code>: implemented and verified.<br><code>failed</code>: closed with unmet required criteria.<br><code>dropped</code>: stopped before a final verification outcome.<br><code>superseded</code>: replaced; Spec only.</td></tr>
+<tr><th scope="row"><code>intent_ids</code></th><td>Link the Spec to its Intents.</td><td>Spec</td><td><code>[I0001, I0004]</code>. The last ID is the current cycle.</td></tr>
 </tbody>
 </table>
 </div>
-<div class="states" aria-label="Work states"><code>draft</code><span>→</span><code>active</code><span>→</span><code>closed</code><span>+</span><strong>resolution</strong></div>
-<p class="note">A failed check can leave work active. It does not mean dropped. A Living Spec can have a closed cycle.</p>
-<p class="note">The document name stays in its title; no common name or title field is added. These fields do not apply to every document type. <a href="SDLC-SDD.md#6-frontmatter-and-document-bodies">See the SDLC examples →</a></p>
+<h3 class="enum-title">Allowed values</h3>
+<div class="enum-grid">
+<article class="enum-card">
+<h4><code>type</code></h4>
+<dl>
+<dt><code>feat</code></dt><dd>Add behavior.</dd>
+<dt><code>fix</code></dt><dd>Correct a defect.</dd>
+<dt><code>refactor</code></dt><dd>Change code and preserve behavior.</dd>
+<dt><code>chore</code></dt><dd>Maintain tools, dependencies, or configuration.</dd>
+</dl>
+</article>
+<article class="enum-card">
+<h4><code>impact</code></h4>
+<dl>
+<dt><code>low</code></dt><dd>0 affected specs.</dd>
+<dt><code>medium</code></dt><dd>1 affected spec.</dd>
+<dt><code>high</code></dt><dd>2 or more affected specs.</dd>
+</dl>
+</article>
+<article class="enum-card">
+<h4><code>status</code></h4>
+<dl>
+<dt><code>draft</code></dt><dd>Define the work.</dd>
+<dt><code>active</code></dt><dd>Implement or verify the change.</dd>
+<dt><code>closed</code></dt><dd>End the Intent or Spec cycle.</dd>
+</dl>
+</article>
+<article class="enum-card">
+<h4><code>resolution</code></h4>
+<dl>
+<dt><code>completed</code></dt><dd>Implemented and verified.</dd>
+<dt><code>failed</code></dt><dd>Work ended with unmet required criteria.</dd>
+<dt><code>dropped</code></dt><dd>Stopped before a final verification outcome.</dd>
+<dt><code>superseded</code></dt><dd>Replaced by another spec or design. Spec only.</dd>
+</dl>
+</article>
+</div>
+<p class="enum-flow"><code>draft</code> <span>→</span> <code>active</code> <span>→</span> <code>closed</code> <span>+</span> <code>resolution</code></p>
 </section>
 </main>
 <footer><a href="AIDD-Foundation.html">Foundation</a><a href="AIDD-Change.html">Change paths</a><a href="AIDD-Verification.html">Traceability and syntax</a><a href="foundation.md">Working model</a><a href="SDLC-SDD.md">Spec-anchored SDLC</a></footer>
 <script>
 const element = id => document.getElementById(id);
 const rows = [...document.querySelectorAll('#document-types tbody tr')];
+function selectedFilter(id) {
+  return element(id).querySelector('[aria-pressed="true"]').value;
+}
 function filterCatalog() {
-  const selected = { scope: element('scope').value, evolution: element('evolution').value };
+  const selected = { scope: selectedFilter('scope'), evolution: selectedFilter('evolution') };
   rows.forEach(row => {
     const matchesScope = selected.scope === 'all' || row.dataset.scope === selected.scope;
     const matchesEvolution = selected.evolution === 'all' || row.dataset.evolution === selected.evolution;
@@ -99,8 +150,15 @@ function filterCatalog() {
   element('count').textContent = visible + ' / ' + rows.length + ' documents';
   element('empty').hidden = visible > 0;
 }
-element('scope').onchange = filterCatalog;
-element('evolution').onchange = filterCatalog;
+document.querySelectorAll('.filter-options').forEach(group => {
+  const buttons = group.querySelectorAll('button');
+  buttons.forEach(button => {
+    button.onclick = () => {
+      buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      filterCatalog();
+    };
+  });
+});
 element('theme').onclick = () => {
   const isLight = document.documentElement.dataset.theme === 'light';
   document.documentElement.dataset.theme = isLight ? 'dark' : 'light';

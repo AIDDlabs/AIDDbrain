@@ -17,57 +17,56 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-of
 .brand{display:flex;align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif}.brand img{width:40px;height:40px}.brand span{color:var(--accent)}
 h1{font:400 clamp(2.2rem,6vw,4rem)/1.15 Audiowide,system-ui,sans-serif;margin:12px 0}h2{font-size:1.45rem;font-weight:500;margin:0 0 12px}h3{font-size:1.25rem;margin:0 0 4px}p{margin:0 0 12px}
 .hero{padding:24px 0}.eyebrow,.label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.muted,small{color:var(--muted)}code{font-family:'Fira Code',monospace;font-size:.94em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.lanes{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--surface);border:1px solid var(--outline);border-radius:12px;padding:20px;min-width:0}
-.flow{display:grid;grid-auto-rows:minmax(70px,auto);gap:30px;list-style:none;padding:0;margin:20px 0}.flow>li{position:relative;text-align:center}.flow>li+li:before{content:'↓';position:absolute;top:-30px;left:0;right:0;color:var(--accent);font-size:1.3rem;line-height:30px}.flow>.skip+li:before{content:none}.skip{visibility:hidden}.flow>.skip+li.bridge:before{content:'↓'}.bridge:after{content:'';position:absolute;left:50%;top:-130px;height:108px;border-left:1px solid var(--accent)}
-.step{height:100%;min-height:70px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--outline);border-radius:8px;background:var(--canvas);padding:10px 12px}.step strong,.step small{display:block}.spec{border-color:var(--primary)}.result{border-color:var(--accent)}
-.tradeoff{font-size:.93rem;margin:0}.tradeoff strong{color:var(--accent)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}.card,.shared{background:var(--surface);border:1px solid var(--outline);border-radius:12px;padding:20px;min-width:0}
+.shared{text-align:center}.shared h2{color:var(--accent)}.shared p,.card p:last-child{margin-bottom:0}.shared.result{border-color:var(--accent)}
+.lane{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:24px;text-align:center}
+.lane h2,.shared.result h2{margin:0}
+.flow-step{position:relative;display:grid;align-content:center;min-height:64px;padding:8px 12px;border:1px solid var(--outline);border-radius:8px;background:var(--canvas)}
+.flow-step strong,.flow-step small{display:block}
+.flow-step::before{content:'↓';position:absolute;inset:-25px 0 auto;color:var(--accent);line-height:24px}
+.flow-gap{display:grid;justify-items:center}
+.flow-gap::after{content:'';border-inline-start:1px dashed var(--accent)}
+.spec-step{border-color:var(--accent)}
 footer{border-top:1px solid var(--outline);font-size:.85rem;color:var(--muted)}
 .next{display:block;margin:24px 0 0;padding:20px;border:2px solid var(--primary);border-radius:12px;background:var(--surface);text-decoration:none}.next strong{display:block;font-size:1.2rem}.next small{display:block;margin-top:6px}.next:hover{box-shadow:0 0 0 1px var(--primary)}
-@media(max-width:960px){.lanes{grid-template-columns:1fr}}
-@media(max-width:650px){main,header,footer{padding:16px}.grid{grid-template-columns:1fr}.brand{gap:8px}.brand small{display:none}.card{padding:16px}.hero{padding:18px 0}}
-@media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;color-scheme:light}header button{display:none}.card{break-inside:avoid}}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}.lane{grid-row:auto;grid-template-rows:auto}.flow-gap{display:none}}
+@media(max-width:650px){main,header,footer{padding:16px}.brand{gap:8px}.brand small{display:none}.card,.shared{padding:16px}.hero{padding:18px 0}}
+@media print{body{--canvas:#fff;--surface:#fff;--outline:#CBD5E1;--ink:#0F172A;--muted:#475569;--primary:#1D4ED8;--accent:#15803D;color-scheme:light}header button{display:none}.card,.shared{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header><div class="brand"><img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="40" height="40"><span>AIDD</span><small> / change</small></div><button id="theme" aria-pressed="false">Dark theme</button></header>
 <main>
 <a href="AIDD-Foundation.html#project">← Project</a>
-<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Change.</h1><p class="muted">Changes use and update project knowledge and automation. Three paths: explore an idea, define a change, or evolve a capability.</p></div>
-<div class="grid lanes">
-<article class="card" id="spec-less">
-<h3>Spec-less</h3><p class="muted">From idea to code. No spec.</p>
-<ol class="flow" aria-label="Spec-less flow">
-<li><div class="step"><strong>Vibe / Intent</strong><small>Explore an idea or state a purpose.</small></div></li>
-<li class="skip" aria-hidden="true"></li>
-<li class="bridge"><div class="step"><strong>Implement + verify</strong><small>Code and tests.</small></div></li>
-<li class="skip" aria-hidden="true"></li>
-<li class="bridge"><div class="step result"><strong>Code + Git history</strong></div></li>
-</ol>
-<p class="tradeoff"><strong>Less documentation.</strong> Keep the change small.</p>
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Change.</h1><p class="muted">Changes use and update project knowledge and automation.</p></div>
+<section class="shared">
+<h2>Vibe / Intent</h2>
+<p>Start with a written purpose or refine an idea in chat until the change is clear.</p>
+</section>
+<div class="lanes">
+<article class="card lane" id="spec-less">
+<h2>Spec-less</h2>
+<div class="flow-gap" aria-hidden="true"></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Work directly from the intent.</small></div>
+<div class="flow-gap" aria-hidden="true"></div>
 </article>
-<article class="card" id="spec-first">
-<h3>Spec-first</h3><p class="muted">One spec per change.</p>
-<ol class="flow" aria-label="Spec-first flow">
-<li class="skip" aria-hidden="true"></li>
-<li><div class="step spec"><strong>Write the spec</strong><small>Define this change.</small></div></li>
-<li><div class="step"><strong>Implement + verify</strong><small>Code and tests.</small></div></li>
-<li><div class="step"><strong>Discard or archive the spec</strong><small>The spec ends with this change.</small></div></li>
-<li><div class="step result"><strong>Code + Git history</strong></div></li>
-</ol>
-<p class="tradeoff"><strong>Less spec maintenance.</strong> Current behavior needs another reference.</p>
+<article class="card lane" id="spec-first">
+<h2>Spec-first</h2>
+<div class="flow-step spec-step"><strong>Write the spec</strong><small>Define this change.</small></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Use the spec to check the change.</small></div>
+<div class="flow-step spec-step"><strong>Archive the spec</strong><small>Keep a record of this change.</small></div>
 </article>
-<article class="card" id="spec-anchored">
-<h3>Spec-anchored</h3><p class="muted">One Intent can affect several specs.</p>
-<ol class="flow" aria-label="Spec-anchored flow">
-<li><div class="step"><strong>Intent</strong><small>State the purpose of this change.</small></div></li>
-<li><div class="step spec"><strong>Write or update specs</strong><small>Define the resulting behavior.</small></div></li>
-<li><div class="step"><strong>Implement + verify</strong><small>Code and tests.</small></div></li>
-<li><div class="step"><strong>Keep the specs</strong><small>The specs evolve with each change.</small></div></li>
-<li><div class="step result"><strong>Code + Git history</strong></div></li>
-</ol>
-<p class="tradeoff"><strong>Current behavior stays explicit.</strong> Keep specs and code aligned.</p>
+<article class="card lane" id="spec-anchored">
+<h2>Spec-anchored</h2>
+<div class="flow-step spec-step"><strong>Write or update specs</strong><small>Define the resulting behavior.</small></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Use the specs to check the change.</small></div>
+<div class="flow-step spec-step"><strong>Keep the specs current</strong><small>Archive the final Intent with links to the affected specs.</small></div>
 </article>
 </div>
+<section class="shared result">
+<h2>Verified code + Git history</h2>
+
+</section>
 <a class="next" href="AIDD-Verification.html"><strong>Explore requirements and verification →</strong><small>Spec → Requirement → Scenario · Markdown, EARS, and Gherkin</small></a>
 </main>
 <footer>AIDD · Alpha · Details remain open. <a href="AIDD-Foundation.html#project">Return to Project</a>.</footer>

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Documentation
+
+- Document the failed closure resolution for changes that end with unmet verification criteria.
+
 ## 0.5.3 - 2026-12-05
 
 ### Documentation

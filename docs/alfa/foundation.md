@@ -217,7 +217,7 @@ closed cycle records when adding a later report.
 | Path | Spec role | After implementation and verification |
 |---|---|---|
 | Spec-less | No spec. Start from an idea or purpose. | Keep code and Git history. Keep the change small. |
-| Spec-first | One spec describes one change. | Discard or archive the spec. Current behavior needs another reference. |
+| Spec-first | One spec describes one change. | Archive the spec as a record of the change. Maintain current behavior in project resources. |
 | Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Preserve their revisions in Git. |
 
 All paths include implementation and verification. Code and Git history are
