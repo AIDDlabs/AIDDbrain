@@ -4,57 +4,112 @@ import config from '../astro.config.mjs';
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 const home = new URL('/AIDDbrain/', 'https://aiddlabs.github.io');
+const example = new URL('example/', home);
+const documentation = new URL('documentation/', home);
 const repository = 'https://github.com/AIDDlabs/AIDDbrain';
 const filePrefix = repository + '/blob/main/';
 const aiddbook = 'https://aiddlabs.github.io/AIDDbook/';
 const organization = 'https://github.com/AIDDlabs';
-const references = [
+const skills = [
   'skills/ingest-source/SKILL.md',
   'skills/scan-sources/SKILL.md',
   'skills/answer-from-wiki/SKILL.md',
-  'docs/product.brief.md',
-  'docs/tech.blueprint.md',
-  'docs/glossary.md',
-  'docs/data-model.md',
-  'docs/process.playbook.md',
-  'ROADMAP.md',
 ];
+const references = [
+  'docs/product.brief.md',
+  'ROADMAP.md',
+  'docs/tech.blueprint.md',
+  'docs/data-model.md',
+  'docs/glossary.md',
+  'docs/process.playbook.md',
+];
+const header = [home.pathname, organization, home.pathname, documentation.pathname, example.pathname, repository];
+const footer = [
+  'https://albertobasalo.dev', organization, 'https://www.linkedin.com/in/albertobasalo/',
+  'https://x.com/albertobasalo', 'https://aicode.academy', 'https://aiddbot.com',
+];
+
+async function readPage(file) {
+  const html = await Bun.file(new URL(file, dist)).text();
+  const links = [];
+  const active = [];
+  const icons = [];
+  const ids = new Set();
+  const summaries = [];
+
+  await new HTMLRewriter()
+    .on('link[rel="icon"][type="image/png"]', {
+      element(element) {
+        icons.push(element.getAttribute('href'));
+      },
+    })
+    .on('[id]', {
+      element(element) {
+        ids.add(element.getAttribute('id'));
+      },
+    })
+    .on('a[href]', {
+      element(element) {
+        const href = element.getAttribute('href');
+        const destination = new URL(href, home);
+        const isExternal = destination.origin !== home.origin || !destination.pathname.startsWith(home.pathname);
+        assert.equal(element.getAttribute('target'), isExternal ? '_blank' : null, href);
+        if (isExternal) {
+          const rel = element.getAttribute('rel') ?? '';
+          assert.ok(rel.split(/\s+/).includes('noopener'), href);
+        }
+        links.push(href);
+      },
+    })
+    .on('nav a[aria-current="page"]', {
+      element(element) {
+        active.push(element.getAttribute('href'));
+      },
+    })
+    .on('.directory .summary', {
+      text(chunk) {
+        summaries.push(chunk.text);
+      },
+    })
+    .transform(new Response(html))
+    .text();
+
+  assert.match(html, /<html lang="en" data-theme="light">/);
+  assert.match(html, /<button id="theme"[^>]*>Dark theme<\/button>/);
+  assert.deepEqual(icons, [new URL('favicon.png', home).pathname]);
+  return { html, links, active, ids, summaries };
+}
 
 assert.equal(new URL(config.base, config.site).href, home.href);
 assert.ok(await Bun.file(new URL('.nojekyll', dist)).exists(), 'Missing .nojekyll');
 
-const html = await Bun.file(new URL('index.html', dist)).text();
-const links = [];
-const ids = new Set();
+assert.ok(await Bun.file(new URL('favicon.png', dist)).exists(), 'Missing favicon');
 
-await new HTMLRewriter()
-  .on('[id]', {
-    element(element) {
-      ids.add(element.getAttribute('id'));
-    },
-  })
-  .on('a[href]', {
-    element(element) {
-      links.push(element.getAttribute('href'));
-    },
-  })
-  .transform(new Response(html))
-  .text();
-
-assert.match(html, /<title>AIDDbrain · Public guide<\/title>/);
-assert.match(html, /Build a wiki from project documents/);
-assert.match(html, /21 days/);
-assert.deepEqual(links, [
-  home.pathname, '#example', '#documentation', repository, '#example',
-  ...references.map(path => filePrefix + path), aiddbook, organization,
+const cover = await readPage('index.html');
+assert.match(cover.html, /<title>AIDDbrain · Public guide<\/title>/);
+assert.match(cover.html, /Build a wiki from project documents/);
+assert.ok(cover.ids.has('example'), 'Missing example on the home page');
+assert.deepEqual(cover.active, [home.pathname]);
+assert.deepEqual(cover.links, [
+  ...header, example.pathname, example.pathname, documentation.pathname, ...footer,
 ]);
 
-for (const link of links.filter(link => link.startsWith('#'))) {
-  assert.ok(ids.has(link.slice(1)), `Missing target for ${link}`);
-}
+const walkthrough = await readPage('example/index.html');
+assert.match(walkthrough.html, /<title>AIDDbrain · Example<\/title>/);
+assert.match(walkthrough.html, /21 days/);
+assert.deepEqual(walkthrough.active, [example.pathname]);
+assert.deepEqual(walkthrough.links, [...header, ...skills.map(path => filePrefix + path), ...footer]);
 
-for (const path of references) {
+const documents = await readPage('documentation/index.html');
+assert.match(documents.html, /<title>AIDDbrain · Documentation<\/title>/);
+assert.deepEqual(documents.active, [documentation.pathname]);
+assert.deepEqual(documents.links, [
+  ...header, ...references.map(path => filePrefix + path), aiddbook, ...footer,
+]);
+assert.equal(documents.summaries.filter(text => text.trim()).length, references.length);
+
+for (const path of [...skills, ...references]) {
   assert.ok(await Bun.file(new URL(path, root)).exists(), `Missing document ${path}`);
 }
 
-console.log('Verified the public guide, base path, document links, and .nojekyll.');
+console.log('Verified the home, example, and documentation pages, navigation, summaries, links, and .nojekyll.');

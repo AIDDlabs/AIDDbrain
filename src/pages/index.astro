@@ -1,68 +1,33 @@
 ---
+import GuideLayout from '../layouts/GuideLayout.astro';
 import '../styles/guide.css';
 
-const repository = 'https://github.com/AIDDlabs/AIDDbrain';
-const files = repository + '/blob/main/';
-const aiddbook = 'https://aiddlabs.github.io/AIDDbook/';
-const documentation = [
-  ['Brief', 'docs/product.brief.md'],
-  ['Blueprint', 'docs/tech.blueprint.md'],
-  ['Glossary', 'docs/glossary.md'],
-  ['Data model', 'docs/data-model.md'],
-  ['Playbook', 'docs/process.playbook.md'],
-  ['Roadmap', 'ROADMAP.md'],
-];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AIDDbrain · Public guide</title>
-    <meta name="description" content="Build a project wiki and use citations to check answers from it." />
-  </head>
-  <body>
-    <header>
-      <nav class="wrap" aria-label="Main navigation">
-        <a class="wordmark" href={import.meta.env.BASE_URL} aria-current="page">AIDDbrain</a>
-        <a href="#example">Example</a>
-        <a href="#documentation">Documentation</a>
-        <a href={repository}>GitHub</a>
-      </nav>
-    </header>
-    <main class="wrap">
-      <section class="intro" aria-labelledby="title">
-        <h1 id="title">Build a wiki from project documents</h1>
-        <p>AIDDbrain maintains a Markdown wiki from your sources. Use the wiki to ask an AI agent a question, then open the cited source to check the answer.</p>
-        <a class="action" href="#example">Follow the example</a>
-      </section>
-      <section id="example" aria-labelledby="workflow">
-        <h2 id="workflow">Example • A library app</h2>
-        <p>Use a sample Git project and an AI harness with the three AIDDbrain skills. Create <code>docs/loans.md</code> with the sentence below. Commit the file and keep the commit ID as your baseline.</p>
-        <blockquote>Readers can borrow a book for 14 days.</blockquote>
-        <ol class="steps">
-          <li>
-            <h3><a href={files + 'skills/ingest-source/SKILL.md'}>ingest-source</a></h3>
-            <p>Ask the agent to ingest <code>docs/loans.md</code>. Open the wiki index and find the page with the loan rule.</p>
-          </li>
-          <li>
-            <h3><a href={files + 'skills/scan-sources/SKILL.md'}>scan-sources</a></h3>
-            <p>Change 14 to 21 in <code>docs/loans.md</code>. Ask the agent to preview a scan of <code>docs</code> against the baseline. Check that the source appears as changed. Ask the agent to run the scan to update the wiki.</p>
-          </li>
-          <li>
-            <h3><a href={files + 'skills/answer-from-wiki/SKILL.md'}>answer-from-wiki</a></h3>
-            <p>Ask how long a reader can borrow a book. Check that the answer says 21 days. Follow the citation to <code>docs/loans.md</code> and check the rule.</p>
-          </li>
-        </ol>
-      </section>
-      <section id="documentation" aria-labelledby="references">
-        <h2 id="references">Documentation</h2>
-        <ul class="references">
-          {documentation.map(([label, path]) => <li><a href={files + path}>{label}</a></li>)}
-        </ul>
-        <p>Read <a href={aiddbook}>AIDDbook</a> for the AIDD framework and development process.</p>
-      </section>
-    </main>
-    <footer><div class="wrap"><a href="https://github.com/AIDDlabs">AIDDlabs</a></div></footer>
-  </body>
-</html>
+
+<GuideLayout title="AIDDbrain · Public guide" description="Build a project wiki and use citations to check answers from it." section="home">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">Build a wiki from project documents</h1>
+      <p class="intro">AIDDbrain maintains a Markdown wiki from your sources. Use the wiki to ask an AI agent a question, then open the cited source to check the answer.</p>
+      <a class="action" href={import.meta.env.BASE_URL + 'example/'}>Follow the example</a>
+    </div>
+    <aside class="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">From source to answer</h2>
+      <ol>
+        <li><strong>Ingest</strong><span>Add a source to the wiki.</span></li>
+        <li><strong>Scan</strong><span>Find changes and update the wiki.</span></li>
+        <li><strong>Query</strong><span>Ask a question and check its citation.</span></li>
+      </ol>
+    </aside>
+  </section>
+  <section id="example" aria-labelledby="example-title">
+    <h2 id="example-title">Example • A library app</h2>
+    <p>Follow a loan rule from its source to an answer you can verify.</p>
+    <a href={import.meta.env.BASE_URL + 'example/'}>Open the library example</a>
+  </section>
+  <section id="documentation" aria-labelledby="references">
+    <h2 id="references">Documentation</h2>
+    <p>Find the documents that explain the product, how the wiki works, and how to contribute.</p>
+    <a href={import.meta.env.BASE_URL + 'documentation/'}>Explore the documentation</a>
+  </section>
+</GuideLayout>

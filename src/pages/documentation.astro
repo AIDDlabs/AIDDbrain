@@ -1,0 +1,78 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import '../styles/guide.css';
+
+const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
+const groups = [
+  {
+    title: 'What the product does',
+    documents: [
+      {
+        title: 'Brief',
+        path: 'docs/product.brief.md',
+        summary: 'Defines the purpose and scope of AIDDbrain. It describes the minimum workflow from source ingestion to an answer that a reader can verify.',
+      },
+      {
+        title: 'Roadmap',
+        path: 'ROADMAP.md',
+        summary: 'Lists the milestones and their completion checks. It starts with answers from one source and continues with wiki updates, review, and explainers.',
+      },
+    ],
+  },
+  {
+    title: 'How the wiki works',
+    documents: [
+      {
+        title: 'Blueprint',
+        path: 'docs/tech.blueprint.md',
+        summary: 'Describes the architecture, local storage, and Agent Skills. It also states the implementation and distribution rules.',
+      },
+      {
+        title: 'Data model',
+        path: 'docs/data-model.md',
+        summary: 'Shows how sources, topics, pages, citations, the index, and explainers relate. It also lists the information that the wiki must preserve.',
+      },
+      {
+        title: 'Glossary',
+        path: 'docs/glossary.md',
+        summary: 'Defines the terms used in the wiki and its operations. It explains when a source is Draft, Active, or Closed.',
+      },
+    ],
+  },
+  {
+    title: 'How to contribute',
+    documents: [
+      {
+        title: 'Playbook',
+        path: 'docs/process.playbook.md',
+        summary: 'Describes how contributors plan, verify, and release a change. It links to the AIDDbook procedure for Intents, Specs, and verification.',
+      },
+    ],
+  },
+];
+---
+
+<GuideLayout title="AIDDbrain · Documentation" description="Find the AIDDbrain document that answers your question." section="documentation">
+  <section class="hero documentation-intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">Documentation</h1>
+      <p class="intro">Start with the Brief to understand the product. Use the other documents to learn how the wiki works or how to contribute.</p>
+    </div>
+  </section>
+  {groups.map(({ title, documents }, index) => (
+    <section aria-labelledby={`group-${index}`}>
+      <h2 id={`group-${index}`}>{title}</h2>
+      <ul class="directory">
+        {documents.map(({ title, path, summary }) => (
+          <li>
+            <a href={files + path} target="_blank" rel="noopener">
+              <strong>{title}<span aria-hidden="true">→</span></strong>
+              <span class="summary">{summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p>Read <a href="https://aiddlabs.github.io/AIDDbook/" target="_blank" rel="noopener">AIDDbook</a> for the AIDD framework and development process.</p>
+</GuideLayout>

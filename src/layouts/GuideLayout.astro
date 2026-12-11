@@ -1,0 +1,67 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+  section: 'home' | 'documentation' | 'example';
+}
+
+const { title, description, section } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repository = 'https://github.com/AIDDlabs/AIDDbrain';
+const organization = 'https://github.com/AIDDlabs';
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href={base + 'favicon.png'} />
+    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('aidd-theme');
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      } catch {
+        // Keep the default theme if the browser blocks storage.
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" />
+  </head>
+  <body>
+    <header>
+      <div class="brand-group">
+        <a class="brand" href={base} aria-label="AIDDbrain home">
+          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40" />
+          <span>AIDDbrain</span>
+        </a>
+        <a class="labs-link" href={organization} target="_blank" rel="noopener">by AIDDlabs</a>
+      </div>
+      <nav class="guide-nav" aria-label="Main navigation">
+        <a href={base} aria-current={section === 'home' ? 'page' : undefined}>Home</a>
+        <a href={base + 'documentation/'} aria-current={section === 'documentation' ? 'page' : undefined}>Documentation</a>
+        <a href={base + 'example/'} aria-current={section === 'example' ? 'page' : undefined}>Example</a>
+        <a href={repository} target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <ThemeToggle />
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
+      <nav aria-label="Contact and projects">
+        <ul>
+          <li><a href={organization} target="_blank" rel="noopener">AIDDlabs on GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
+          <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>
+          <li><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>

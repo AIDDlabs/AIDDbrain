@@ -1,0 +1,28 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import '../styles/guide.css';
+
+const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
+---
+
+<GuideLayout title="AIDDbrain · Example" description="Follow a source from ingestion to a verified answer in a sample library project." section="example">
+  <section id="example" aria-labelledby="example-title">
+    <h1 id="example-title">Example • A library app</h1>
+    <p>Use a sample Git project and an AI harness with the three AIDDbrain skills. Create <code>docs/loans.md</code> with the sentence below. Commit the file and keep the commit ID as your baseline.</p>
+    <blockquote>Readers can borrow a book for 14 days.</blockquote>
+    <ol class="steps">
+      <li>
+        <h3><a href={files + 'skills/ingest-source/SKILL.md'} target="_blank" rel="noopener">ingest-source</a></h3>
+        <p>Ask the agent to ingest <code>docs/loans.md</code>. Open the wiki index and find the page with the loan rule.</p>
+      </li>
+      <li>
+        <h3><a href={files + 'skills/scan-sources/SKILL.md'} target="_blank" rel="noopener">scan-sources</a></h3>
+        <p>Change 14 to 21 in <code>docs/loans.md</code>. Ask the agent to preview a scan of <code>docs</code> against the baseline. Check that the source appears as changed. Ask the agent to run the scan to update the wiki.</p>
+      </li>
+      <li>
+        <h3><a href={files + 'skills/answer-from-wiki/SKILL.md'} target="_blank" rel="noopener">answer-from-wiki</a></h3>
+        <p>Ask how long a reader can borrow a book. Check that the answer says 21 days. Follow the citation to <code>docs/loans.md</code> and check the rule.</p>
+      </li>
+    </ol>
+  </section>
+</GuideLayout>

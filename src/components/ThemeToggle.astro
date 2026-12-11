@@ -1,0 +1,26 @@
+<button id="theme" type="button" aria-pressed="false" hidden>Dark theme</button>
+<script is:inline>
+  (() => {
+    const button = document.getElementById('theme');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = theme;
+      button.textContent = isDark ? 'Light theme' : 'Dark theme';
+      button.setAttribute('aria-pressed', String(isDark));
+    }
+
+    applyTheme(root.dataset.theme);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try {
+        localStorage.setItem('aidd-theme', theme);
+      } catch {
+        // The current page still uses the selected theme.
+      }
+    });
+  })();
+</script>

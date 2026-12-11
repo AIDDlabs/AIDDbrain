@@ -6,6 +6,11 @@
 
 - Add a public guide with a sample wiki workflow and a local release command for GitHub Pages.
 
+### Changed
+
+- Align the public guide with AIDDbook. Use the same navigation and footer layout, and let readers select a light or dark theme.
+- Add a Documentation explainer with a summary and source link for each reference. Link back to the home page from the menu and the brand.
+
 ### Documentation
 
 - Document the failed closure resolution for changes that end with unmet verification criteria.
