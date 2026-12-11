@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se completó S0004–I0007 en feat/s0004-i0007. AIDDbrain tiene una guía pública en Astro y el flujo web de AIDDbook con bun run release. Pasaron la comprobación de tipos, 21 pruebas, la compilación, la comprobación de enlaces y la navegación en Chrome. Un remoto Git local recibió gh-pages, reutilizó el commit al repetir la compilación y conservó sus referencias ante un fallo de verificación. main sigue en 351298a.
+- Se subió c3a953f a feat/s0004-i0007. Pasó bun run verify con 21 pruebas y se publicó gh-pages en 046af58. GitHub Pages quedó configurado para la raíz de gh-pages. La guía pública devolvió HTTP 200 y contiene el ejemplo de biblioteca. main sigue en 351298a.
 
 NEXT
 ----
-- Publicar la guía en gh-pages con la aprobación del propietario y comprobar https://aiddlabs.github.io/AIDDbrain/. Queda pendiente integrar la rama en main y definir el almacenamiento, la retención y el mantenimiento del Log.
+- Integrar la rama en main cuando lo pida el propietario. Después queda pendiente definir el almacenamiento, la retención y el mantenimiento del Log.
 
 BLOCK
 -----
