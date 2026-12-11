@@ -182,7 +182,7 @@ its own section in the shared spec report.
 ## 6. Frontmatter and document bodies
 
 **Intent and spec files** start with YAML frontmatter. Field names are in English.
-Gherkin uses tags instead. NOTEPAD uses plain text without frontmatter.
+Gherkin uses tags instead. Session notes use plain text without frontmatter.
 
 ### Intent
 
@@ -382,17 +382,16 @@ The Playbook selects their use for the project.
 
 | Mechanism | Use | Scope | Evolution |
 |---|---|---|---|
-| Notepad | Next actions, blockers, and open questions. | Framework | Living |
+| Session notes | Last completed work, next actions, blockers, and open questions. | Framework | Living |
 | Log | Relevant actions, checks, results, and handovers. | Framework | Cumulative |
-| Memory | Selected, revisable lessons for future work. | Framework | Living |
 
-When the project uses `NOTEPAD.txt`, read it at session start and update it
+When the project uses `session.notes.txt`, read it at session start and update it
 at session end with LAST, NEXT, BLOCK, and QUESTION. Follow the
-[working memory convention](foundation.md#8-working-memory).
+[session notes convention](foundation.md#8-session-notes).
 
 Keep stable rules in project documents. Keep evidence in the artifacts required
-by this SDLC. Log and Memory formats, storage, and retention remain open.
-This SDLC does not require additional files for them.
+by this SDLC. Log format, storage, and retention remain open. The Playbook determines
+whether the project uses a Log.
 
 <a id="abierto"></a>
 

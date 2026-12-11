@@ -61,7 +61,7 @@ test("S0001R2 rejects a source or destination redirected outside the project", (
   mkdirSync("external-fixture");
   const target = resolve(originalDirectory, "docs");
   symlinkSync(target, "docs/redirect", "junction");
-  expect(() => ingest("docs/redirect/brief.md", billingDecision)).toThrow("in the project");
+  expect(() => ingest("docs/redirect/product.brief.md", billingDecision)).toThrow("in the project");
   symlinkSync(target, "aiddbrain", "junction");
   expect(() => record()).toThrow("redirected");
 });

@@ -65,7 +65,7 @@ documents. Keep document names in their titles.
 
 | Evolution | Behavior |
 |---|---|
-| Living | Update content to keep it useful and current. This includes Notepad. |
+| Living | Update content to keep it useful and current. This includes Session notes. |
 | Temporary | Use for an intervention, then close; retain as history when useful. |
 | Cumulative | Add records and preserve previous entries. |
 
@@ -95,18 +95,15 @@ Use references instead of duplicate facts.
 
 | Mechanism | Purpose |
 |---|---|
-| Notepad | Next actions, blockers, and open questions. |
+| Session notes | Last completed work, next actions, blockers, and open questions. |
 | Log | Relevant actions, checks, results, and handovers. |
-| Memory | Selected, revisable lessons for future work. |
 
-**Act → record → learn.** Replace immediate working state as work advances.
+Update the session notes as work advances.
 Move stable project rules to their reference documents.
 Log records agent work; Changelog records product changes.
-Memory retains lessons; Knowledge describes the project.
 
-Notepad and Memory are Living. Log is Cumulative. Use `yyyymmdd.log` for
-the log filename. Log and Memory storage and retention rules remain open.
-The mechanisms do not require three new files.
+Session notes are Living. Log is Cumulative. Use `yyyymmdd.log` for
+the log filename. Log storage and retention rules remain open.
 
 ### Execution
 
@@ -262,14 +259,14 @@ the spec, a criterion such as R1 has a local ID. Outside it, S0001R1 combines
 the spec and requirement IDs. Scenario labels such as SC1 are local to the
 feature example.
 
-## 8. Working memory
+## 8. Session notes
 
-`NOTEPAD.txt` is lightweight working state shared by humans and agents.
+`session.notes.txt` is lightweight working state shared by humans and agents.
 It supports Framework continuity across project work.
 
 ```text
-NOTEPAD
-=======
+Session notes
+=============
 
 LAST
 ----
@@ -299,13 +296,11 @@ Use plain text with Setext headings. Read it at session start and update it
 at session end. No frontmatter, identifiers, dates, or accumulated history are required.
 It can be personal and local, or versioned for a team.
 
-Notepad does not replace official documents or verification evidence.
-Move durable decisions and results to their reference artifacts.
-Log and Memory have separate purposes. Their content formats remain open.
+Record durable decisions and verification results in their reference artifacts.
 
 | Product changes | Current work | Product direction |
 |---|---|---|
-| CHANGELOG | NOTEPAD | ROADMAP |
+| CHANGELOG | `session.notes.txt` | ROADMAP |
 
 Roadmap can include current capabilities. Changelog can include unreleased changes.
 
@@ -317,12 +312,12 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 - Link reference information instead of duplicating it.
 - Prefer deterministic automation when possible.
 - Verify results in every change path.
-- Keep working state, activity records, and retained lessons distinct.
+- Keep current working state and activity records distinct.
 
 ## Open decisions
 
 - [ ] Define artifact templates, names, storage, and detailed lifecycle conventions.
-- [ ] Define Log and Memory storage, retention, and maintenance.
+- [ ] Define Log storage, retention, and maintenance.
 - [ ] Validate the model with different methodologies and harnesses.
 - [ ] Define how Spec-first maintains current knowledge.
 - [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.
@@ -330,5 +325,5 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 The Catalog defines general document conditions and evolution. The selected
 Playbook and SDLC define conditional requirements and detailed procedures.
 Templates, storage, and retention remain open where no convention is specified.
-NOTEPAD uses section 8; the Spec-anchored SDLC defines its own identifiers,
+Session notes use the convention in section 8; the Spec-anchored SDLC defines its own identifiers,
 frontmatter, filename patterns, and cycle records.

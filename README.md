@@ -29,12 +29,12 @@ The roadmap describes planned work for wiki review, explainers, and the Explorer
 
 | Document | Purpose |
 | --- | --- |
-| [Brief](docs/brief.md) | Product vision and scope. |
+| [Brief](docs/product.brief.md) | Product vision and scope. |
 | [Roadmap](ROADMAP.md) | MVP and proposed milestones. |
 | [Glossary](docs/glossary.md) | Domain terminology. |
 | [Data model](docs/data-model.md) | Relationships, cardinality, and knowledge lifecycle. |
-| [Blueprint](docs/blueprint.md) | Architecture and technology stack. |
-| [Playbook](docs/playbook.md) | Development process for this repository. |
+| [Blueprint](docs/tech.blueprint.md) | Architecture and technology stack. |
+| [Playbook](docs/process.playbook.md) | Development process for this repository. |
 
 Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 

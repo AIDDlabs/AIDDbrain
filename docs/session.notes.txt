@@ -1,0 +1,23 @@
+Session notes
+==============
+
+Lee este fichero al iniciar la sesión.
+Actualízalo después de cada trabajo importante, cuando el usuario lo pida y al cerrar la sesión.
+Escribe un solo punto por sección.
+Conserva los mensajes del usuario hasta que se resuelvan.
+
+LAST
+----
+- Se actualizó el framework alfa y sus explainers: se retiró Memory, se adoptó session.notes.txt y se renombraron los tres documentos de Foundation.
+
+NEXT
+----
+- Definir el almacenamiento, la retención y el mantenimiento del Log.
+
+BLOCK
+-----
+- No hay bloqueos pendientes.
+
+QUESTION
+--------
+- No hay preguntas pendientes.

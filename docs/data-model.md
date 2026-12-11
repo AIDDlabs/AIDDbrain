@@ -1,6 +1,6 @@
 # AIDDbrain — Data Model
 
-This model describes the knowledge that AIDDbrain maintains in a project. See the [glossary](glossary.md) for definitions and the [blueprint](blueprint.md) for storage decisions.
+This model describes the knowledge that AIDDbrain maintains in a project. See the [glossary](glossary.md) for definitions and the [blueprint](tech.blueprint.md) for storage decisions.
 
 ## Conceptual entities
 

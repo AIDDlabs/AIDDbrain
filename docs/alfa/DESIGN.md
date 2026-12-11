@@ -101,7 +101,7 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 | View | Order and content |
 |---|---|
 | Overview | Framework → Foundation → Project. |
-| Framework | Notepad, Log, and Memory. |
+| Framework | Session notes and Log. |
 | Foundation | README and AGENTS → Brief, Blueprint, Playbook. |
 | Project | Knowledge and Change. |
 | Change | Shared Vibe / Intent and verified code. Align Spec-less, Spec-first, and Spec-anchored in three lanes. |

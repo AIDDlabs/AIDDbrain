@@ -1,15 +1,15 @@
 # AIDDbrain — Agent Instructions
 
 Develop and maintain AIDDbrain.
-Follow the [Playbook](docs/playbook.md) for the development process.
+Follow the [Playbook](docs/process.playbook.md) for the development process.
 
 ## Context
 
 Read the relevant documents before making changes:
 
-- [Brief](docs/brief.md): product vision, scope, and behavior.
+- [Brief](docs/product.brief.md): product vision, scope, and behavior.
 - [Glossary](docs/glossary.md): domain terminology.
-- [Blueprint](docs/blueprint.md): architecture and technical decisions.
+- [Blueprint](docs/tech.blueprint.md): architecture and technical decisions.
 - [README](README.md): public product description.
 
 Follow the blueprint and use glossary terms. Keep the documents complementary.

@@ -59,21 +59,19 @@ h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32
 <tbody>
 <tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>README.md</code></th><td class="evolution">Living</td><td>Introduce the project and first steps.</td><td>Always.</td></tr>
 <tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>AGENTS.md</code></th><td class="evolution">Living</td><td>Guide agents to rules and context.</td><td>When agents contribute.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>brief.md</code></th><td class="evolution">Living</td><td>Define product vision and scope.</td><td>Always.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>blueprint.md</code></th><td class="evolution">Living</td><td>Define architecture and technology.</td><td>Always.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>playbook.md</code></th><td class="evolution">Living</td><td>Select and adapt working practices.</td><td>Always.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>product.brief.md</code></th><td class="evolution">Living</td><td>Define product vision and scope.</td><td>Always.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>tech.blueprint.md</code></th><td class="evolution">Living</td><td>Define architecture and technology.</td><td>Always.</td></tr>
+<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>process.playbook.md</code></th><td class="evolution">Living</td><td>Select and adapt working practices.</td><td>Always.</td></tr>
 <tr data-scope="Project" data-evolution="Temporary"><td><span class="scope">Project</span></td><th scope="row"><code>*.intent.md</code></th><td class="evolution">Temporary</td><td>State why a change is needed.</td><td>Spec-anchored: archive at closure.</td></tr>
-<tr data-scope="Project" data-evolution="Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.feature</code></th><td class="evolution">Living</td><td>Describe Gherkin scenarios.</td><td>One per affected EARS requirement for Spec-anchored <code>feat</code> changes with medium or high impact.</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><td><span class="scope">Project</span></td><th scope="row"><code>*.spec.md</code><small>Spec-first</small></th><td class="evolution">Temporary</td><td>Define one change.</td><td>Archive at closure.</td></tr>
-<tr data-scope="Project" data-evolution="Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.spec.md</code><small>Spec-anchored</small></th><td class="evolution">Living</td><td>Describe current system behavior.</td><td>Medium or high impact.</td></tr>
-<tr data-scope="Framework" data-evolution="Living"><td><span class="scope">Framework</span></td><th scope="row"><code>NOTEPAD.txt</code></th><td class="evolution">Living</td><td>Keep next actions, blockers, and questions.</td><td>Optional by default.</td></tr>
-<tr data-scope="Framework" data-evolution="Cumulative"><td><span class="scope">Framework</span></td><th scope="row"><code>yyyymmdd.log</code></th><td class="evolution">Cumulative</td><td>Record agent actions, checks, and handovers.</td><td>Optional by default.</td></tr>
-<tr data-scope="Framework" data-evolution="Living"><td><span class="scope">Framework</span></td><th scope="row"><code>Memory.md</code></th><td class="evolution">Living</td><td>Retain useful lessons for future work.</td><td>Optional by default.</td></tr>
+<tr data-scope="Project" data-evolution="Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.feature</code></th><td class="evolution">Living</td><td>Describe Gherkin scenarios.</td><td>One per EARS requirement in a spec.</td></tr>
+<tr data-scope="Project" data-evolution="Temporary Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.spec.md</code></th><td class="evolution">Temporary / Living</td><td>Define expected behavior.</td><td>Spec-first or Spec-anchored.</td></tr>
+<tr data-scope="Framework" data-evolution="Living"><td><span class="scope">Framework</span></td><th scope="row"><code>session.notes.txt</code></th><td class="evolution">Living</td><td>Help resume work.</td><td>Optional by default.</td></tr>
+<tr data-scope="Framework" data-evolution="Cumulative"><td><span class="scope">Framework</span></td><th scope="row"><code>yyyymmdd.log</code></th><td class="evolution">Cumulative</td><td>Record work and checks.</td><td>Optional by default.</td></tr>
 </tbody>
 </table>
 <p class="empty" id="empty" hidden>No documents match these filters.</p>
 </div>
-<p class="note">Storage locations for Log and Memory remain open.</p>
+<p class="note">Log storage and retention remain open.</p>
 </section>
 <section id="frontmatter" aria-labelledby="frontmatter-title">
 <h2 id="frontmatter-title">Intent and Spec frontmatter</h2>
@@ -84,17 +82,17 @@ h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32
 <tbody>
 <tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Intent, Spec</td><td><code>I0001</code> for Intent; <code>S0001</code> for Spec.</td></tr>
 <tr><th scope="row"><code>slug</code></th><td>Give the document a short name.</td><td>Intent, Spec</td><td>Lowercase kebab-case: <code>user-access</code>.</td></tr>
-<tr><th scope="row"><code>type</code></th><td>Classify the change. Spec follows Intent.</td><td>Intent, Spec</td><td><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>chore</code>.</td></tr>
-<tr><th scope="row"><code>impact</code></th><td>Count affected specs.</td><td>Intent</td><td><code>low</code>: 0 · <code>medium</code>: 1 · <code>high</code>: 2 or more.</td></tr>
-<tr><th scope="row"><code>status</code></th><td>Track the current cycle.</td><td>Intent, Spec</td><td><code>draft</code> · <code>active</code> · <code>closed</code>.</td></tr>
-<tr><th scope="row"><code>resolution</code></th><td>Record the outcome at closure.</td><td>Intent, Spec</td><td><code>completed</code>: implemented and verified.<br><code>failed</code>: closed with unmet required criteria.<br><code>dropped</code>: stopped before a final verification outcome.<br><code>superseded</code>: replaced; Spec only.</td></tr>
+<tr><th scope="row"><code>type</code></th><td>Classify the change. Spec follows Intent.</td><td>Intent, Spec</td><td><a href="#values-type"><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>chore</code></a></td></tr>
+<tr><th scope="row"><code>impact</code></th><td>Count affected specs.</td><td>Intent</td><td><a href="#values-impact"><code>low</code> · <code>medium</code> · <code>high</code></a></td></tr>
+<tr><th scope="row"><code>status</code></th><td>Track the current cycle.</td><td>Intent, Spec</td><td><a href="#values-status"><code>draft</code> · <code>active</code> · <code>closed</code></a></td></tr>
+<tr><th scope="row"><code>resolution</code></th><td>Record the outcome at closure.</td><td>Intent, Spec</td><td><a href="#values-resolution"><code>completed</code> · <code>failed</code> · <code>dropped</code> · <code>superseded</code></a></td></tr>
 <tr><th scope="row"><code>intent_ids</code></th><td>Link the Spec to its Intents.</td><td>Spec</td><td><code>[I0001, I0004]</code>. The last ID is the current cycle.</td></tr>
 </tbody>
 </table>
 </div>
 <h3 class="enum-title">Allowed values</h3>
 <div class="enum-grid">
-<article class="enum-card">
+<article class="enum-card" id="values-type">
 <h4><code>type</code></h4>
 <dl>
 <dt><code>feat</code></dt><dd>Add behavior.</dd>
@@ -103,7 +101,7 @@ h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32
 <dt><code>chore</code></dt><dd>Maintain tools, dependencies, or configuration.</dd>
 </dl>
 </article>
-<article class="enum-card">
+<article class="enum-card" id="values-impact">
 <h4><code>impact</code></h4>
 <dl>
 <dt><code>low</code></dt><dd>0 affected specs.</dd>
@@ -111,7 +109,7 @@ h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32
 <dt><code>high</code></dt><dd>2 or more affected specs.</dd>
 </dl>
 </article>
-<article class="enum-card">
+<article class="enum-card" id="values-status">
 <h4><code>status</code></h4>
 <dl>
 <dt><code>draft</code></dt><dd>Define the work.</dd>
@@ -119,7 +117,7 @@ h2{font-size:1.45rem;font-weight:500;margin:20px 0 12px}section{margin-bottom:32
 <dt><code>closed</code></dt><dd>End the Intent or Spec cycle.</dd>
 </dl>
 </article>
-<article class="enum-card">
+<article class="enum-card" id="values-resolution">
 <h4><code>resolution</code></h4>
 <dl>
 <dt><code>completed</code></dt><dd>Implemented and verified.</dd>
@@ -143,7 +141,7 @@ function filterCatalog() {
   const selected = { scope: selectedFilter('scope'), evolution: selectedFilter('evolution') };
   rows.forEach(row => {
     const matchesScope = selected.scope === 'all' || row.dataset.scope === selected.scope;
-    const matchesEvolution = selected.evolution === 'all' || row.dataset.evolution === selected.evolution;
+    const matchesEvolution = selected.evolution === 'all' || row.dataset.evolution.split(' ').includes(selected.evolution);
     row.hidden = !(matchesScope && matchesEvolution);
   });
   const visible = rows.filter(row => !row.hidden).length;

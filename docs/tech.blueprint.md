@@ -1,6 +1,6 @@
 # AIDDbrain — Technical Blueprint
 
-Read this document with the [brief](brief.md) and [glossary](glossary.md).
+Read this document with the [brief](product.brief.md) and [glossary](glossary.md).
 
 ## Architecture
 
