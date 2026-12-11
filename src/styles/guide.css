@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --canvas: #040711;
+  --surface: #111a31;
+  --outline: #334166;
+  --text: #e8ecf8;
+  --muted: #9aa5c4;
+  --primary: #60a5fa;
+  --accent: #4ade80;
+  font: 100%/1.6 Roboto, system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+body { margin: 0; }
+a { color: var(--primary); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.wrap { width: min(68rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header, footer { border-block: 1px solid var(--outline); background: var(--surface); }
+nav, footer .wrap { padding-block: 1rem; }
+nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.5rem; }
+.wordmark, h1 { font-family: Audiowide, system-ui, sans-serif; }
+.wordmark { margin-inline-end: auto; font-weight: 700; }
+.intro { padding-block: clamp(3rem, 9vw, 7rem); border-bottom: 1px solid var(--outline); }
+h1 { max-width: 16ch; margin: 0; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -.04em; }
+h1::before { content: ''; display: block; width: 3rem; height: .25rem; margin-bottom: 1.5rem; background: var(--accent); }
+p { max-width: 65ch; color: var(--muted); }
+.intro p { font-size: 1.2rem; }
+.action { display: inline-block; margin-top: .5rem; padding: .65rem 1rem; border-radius: .25rem; background: var(--primary); color: var(--canvas); font-weight: 650; }
+main section + section { padding-block: 2.5rem; }
+h2 { margin: 0 0 .75rem; }
+h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+blockquote { margin: 1.25rem 0; padding: .5rem 1rem; border-inline-start: .2rem solid var(--accent); }
+code { font-family: 'Fira Code', ui-monospace, monospace; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; padding: 0; list-style-position: inside; }
+.steps li { padding: 1.25rem; border: 1px solid var(--outline); border-radius: .4rem; background: var(--surface); }
+.steps h3 { display: inline; }
+.steps p { margin-bottom: 0; }
+.references { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; }

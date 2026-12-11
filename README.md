@@ -2,7 +2,7 @@
 
 **Living knowledge for AI-driven software development.**
 
-[AIDDbrain repository on GitHub](https://github.com/AIDDlabs/AIDDbrain)
+[Read the public guide](https://aiddlabs.github.io/AIDDbrain/) · [AIDDbrain repository on GitHub](https://github.com/AIDDlabs/AIDDbrain)
 
 AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to answer questions with citations. People can read the wiki in any Markdown editor.
 
@@ -14,9 +14,25 @@ AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to 
 
 The roadmap describes planned work for wiki review, explainers, and the Explorer.
 
+## Run the public guide locally
+
+Use Bun 1.4.5 and Node.js 24 or later.
+
+1. Run `bun install --frozen-lockfile`.
+2. Run `bun run dev`.
+3. Open [the local guide](http://localhost:4321/AIDDbrain/). If Astro selects another port, use the address it shows.
+
 ## Verify changes
 
-Run `bun run verify` to check types and run the skill tests.
+Run `bun run verify` to check types, run the skill tests, build the guide in `dist/`, and check the home page and its links.
+
+## Publish the guide
+
+1. Run `bun run release`. The command runs verification locally and pushes the static files to `origin/gh-pages`.
+2. For the first deployment, open **Settings → Pages**, select **Deploy from a branch**, and select **gh-pages** and **/ (root)**.
+3. Open [the public guide](https://aiddlabs.github.io/AIDDbrain/) after GitHub Pages completes the deployment.
+
+Push source changes to `main` separately. Use the [Playbook](docs/process.playbook.md#releases) to publish a product tag and a GitHub Release. A guide release keeps the product and skill versions.
 
 ## Design principles
 

@@ -9,7 +9,7 @@
     "name": "Alberto Basalo",
     "url": "https://albertobasalo.dev"
   },
-  "homepage": "https://github.com/AIDDlabs/AIDDbrain#readme",
+  "homepage": "https://aiddlabs.github.io/AIDDbrain/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AIDDlabs/AIDDbrain.git"
@@ -26,10 +26,14 @@
   ],
   "scripts": {
     "typecheck": "bun ./node_modules/typescript/bin/tsc --noEmit",
-    "verify": "bun run typecheck && bun test skills"
+    "dev": "astro dev",
+    "build": "astro build",
+    "verify": "bun run typecheck && bun test skills && bun run build && bun scripts/verify-site.mjs",
+    "release": "bun run verify && bun scripts/release.mjs && git push origin gh-pages"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
+    "astro": "7.5.0",
     "typescript": "7.0.2"
   }
 }

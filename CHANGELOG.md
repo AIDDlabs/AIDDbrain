@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Add a public guide with a sample wiki workflow and a local release command for GitHub Pages.
+
 ### Documentation
 
 - Document the failed closure resolution for changes that end with unmet verification criteria.

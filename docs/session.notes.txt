@@ -8,15 +8,15 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se retiró docs/alfa después de comprobar su copia en AIDDbook. El README, AGENTS, Playbook y las referencias de la wiki enlazan al nuevo repositorio. Se cerraron las tres fuentes locales en el registro. AGENTS quedó como directorio y exige ASD-STE100. Brief, Blueprint y Playbook tienen una introducción breve seguida de listas. Pasó bun run verify con 21 pruebas.
+- Se completó S0004–I0007 en feat/s0004-i0007. AIDDbrain tiene una guía pública en Astro y el flujo web de AIDDbook con bun run release. Pasaron la comprobación de tipos, 21 pruebas, la compilación, la comprobación de enlaces y la navegación en Chrome. Un remoto Git local recibió gh-pages, reutilizó el commit al repetir la compilación y conservó sus referencias ante un fallo de verificación. main sigue en 351298a.
 
 NEXT
 ----
-- Definir el almacenamiento, la retención y el mantenimiento del Log.
+- Publicar la guía en gh-pages con la aprobación del propietario y comprobar https://aiddlabs.github.io/AIDDbrain/. Queda pendiente integrar la rama en main y definir el almacenamiento, la retención y el mantenimiento del Log.
 
 BLOCK
 -----
-- No hay bloqueos pendientes.
+- La integración en main queda pendiente de una solicitud del propietario.
 
 QUESTION
 --------
