@@ -4,23 +4,16 @@
   "description": "A living knowledge base for AI-driven software development.",
   "private": true,
   "packageManager": "bun@1.4.5",
-  "scripts": {
-    "typecheck": "bun ./node_modules/typescript/bin/tsc --noEmit"
-  },
-  "devDependencies": {
-    "@types/bun": "1.4.5",
-    "typescript": "7.0.2"
-  },
   "license": "MIT",
   "author": {
     "name": "Alberto Basalo",
-    "url": "https://albertobasalo.dev/"
+    "url": "https://albertobasalo.dev"
   },
+  "homepage": "https://github.com/AIDDlabs/AIDDbrain#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AIDDlabs/AIDDbrain.git"
   },
-  "homepage": "https://github.com/AIDDlabs/AIDDbrain#readme",
   "bugs": {
     "url": "https://github.com/AIDDlabs/AIDDbrain/issues"
   },
@@ -30,5 +23,13 @@
     "wiki",
     "agent-skills",
     "explainers"
-  ]
+  ],
+  "scripts": {
+    "typecheck": "bun ./node_modules/typescript/bin/tsc --noEmit",
+    "verify": "bun run typecheck && bun test skills"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
 }
