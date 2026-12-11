@@ -133,9 +133,9 @@ Entry points guide readers to project documents. They do not duplicate them.
 
 | Document | Perspective | Question | References |
 |---|---|---|---|
-| Brief | Product | What do we build, and why? | Domain models, business rules, Glossary, and Roadmap. |
-| Blueprint | Technology | Which architecture and technology do we use? | Data models, diagrams, ADRs, and implementation rules. |
-| Playbook | Process | How do we work on this project? | Selected SDLC, quality policies, procedures, integration, and releases. |
+| `product.brief.md` | Product | What do we build, and why? | Domain models, business rules, Glossary, and Roadmap. |
+| `tech.blueprint.md` | Technology | Which architecture and technology do we use? | Data models, diagrams, ADRs, and implementation rules. |
+| `process.playbook.md` | Process | How do we work on this project? | Selected SDLC, quality policies, procedures, integration, and releases. |
 
 Brief defines vision, objectives, scope, and product capabilities.
 Blueprint defines the main architecture, technology, and design decisions.
@@ -248,6 +248,7 @@ Verification applies across the model.
 | Automation | Check behavior through tests, evals, and linters. |
 | Change | Record results and exceptions for an intervention. |
 
+Each `.feature` file describes scenarios for one EARS requirement in a spec.
 The selected SDLC determines whether behavior scenarios use `.feature` files,
 their granularity, location, and relation to executable tests.
 In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated tests;

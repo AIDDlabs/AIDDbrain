@@ -101,8 +101,8 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 | View | Order and content |
 |---|---|
 | Overview | Framework → Foundation → Project. |
-| Framework | Session notes and Log. |
-| Foundation | README and AGENTS → Brief, Blueprint, Playbook. |
+| Framework | `session.notes.txt` and `yyyymmdd.log`. |
+| Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
 | Project | Knowledge and Change. |
 | Change | Shared Vibe / Intent and verified code. Align Spec-less, Spec-first, and Spec-anchored in three lanes. |
 | Verification | Spec and feature panels with matching selectors. Show Markdown and Gherkin examples together. |
@@ -111,7 +111,8 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 - Prefer diagrams, short labels, and one-line descriptions.
 - In the model overview, start with a compact title and the Framework diagram. Avoid a separate menu,
   overview, or introductory role summary that repeats the main sections.
-- Put additional detail behind selection controls.
+- Put additional detail behind selection controls. Reserve enough space for the
+  detail card so the layout stays steady when the selection changes.
 - Keep principles compact. Avoid introductory text cards with long paragraphs.
 - Highlight the link from Project to [Change management](AIDD-Change.html)
   with a blue border, a clear title, and an arrow. Show the three path names.
@@ -121,11 +122,12 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 - Group catalog entries by Foundation, Project, and Framework, in that order.
   List Project entries from Intent to Spec. Include filename extensions and
   show required or optional use in Condition. Use Living, Temporary, and
-  Cumulative for Evolution.
+  Cumulative for Evolution. Use one row per filename or pattern. Show both
+  evolution values when a document can be Temporary or Living.
 - Keep frontmatter in a second table: Attribute, Purpose, Applies to, Values / rule.
   Its rows are independent of the document-type filters. Distinguish status from
-  resolution. Show the allowed values of type, impact, status, and resolution
-  in cards below the table.
+  resolution. List enumerated values in the table and link each list to its
+  definitions below.
 - In Verification, show the filename in each panel. Use matching buttons
   for requirements and scenarios. Show the full requirement ID and local
   scenario ID in the trace. Keep execution and evidence procedures in the SDLC.

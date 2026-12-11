@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se actualizó el framework alfa y sus explainers: se retiró Memory, se adoptó session.notes.txt y se renombraron los tres documentos de Foundation.
+- Se alinearon el modelo, la guía visual y el explainer de verificación con el catálogo y se revisó su aplicación en el repositorio.
 
 NEXT
 ----
