@@ -7,4 +7,4 @@ topic: visual-design
 
 Use the draft [ABdesignSystem reference](../../../DESIGN.md) for visual identity in documents and diagrams. It defines dark and light color tokens, typography, and accessible status labels. Use its Mermaid guidance for portable diagrams in repository Markdown.
 
-Consult the [draft AIDDbot visual identity](../../../docs/alfa/DESIGN.md) for the colors, typography, and diagram conventions for the alpha explainers. Blue marks controls and links. Green highlights important context. The guide defines shared steps for Change, paired Spec and Feature examples for Verification, and visible filter buttons and frontmatter values for Catalog.
+Consult the [draft AIDDbot visual identity](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/framework/DESIGN.md) for the colors, typography, and diagram conventions for the alpha explainers. Blue marks controls and links. Green highlights important context. The guide defines shared steps for Change, paired Spec and Feature examples for Verification, and visible filter buttons and frontmatter values for Catalog.

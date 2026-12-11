@@ -14,6 +14,10 @@ AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to 
 
 The roadmap describes planned work for wiki review, explainers, and the Explorer.
 
+## Verify changes
+
+Run `bun run verify` to check types and run the skill tests.
+
 ## Design principles
 
 - **Local-first:** keep project data local and use your own AI harness.
@@ -35,9 +39,16 @@ The roadmap describes planned work for wiki review, explainers, and the Explorer
 | [Data model](docs/data-model.md) | Relationships, cardinality, and knowledge lifecycle. |
 | [Blueprint](docs/tech.blueprint.md) | Architecture and technology stack. |
 | [Playbook](docs/process.playbook.md) | Development process for this repository. |
+| [AIDDbook](https://github.com/AIDDlabs/AIDDbook) | AIDD framework, development process, and [interactive explainers](https://aiddlabs.github.io/AIDDbook/). |
 
 Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 
-## Author and license
+## License
 
-Created by [Alberto Basalo](https://albertobasalo.dev/). Released under the [MIT License](LICENSE).
+[MIT License](LICENSE)
+
+## Author
+
+Created by [Alberto Basalo](https://albertobasalo.dev).
+
+[AIDDbot.com](https://aiddbot.com) · [AIDDlabs on GitHub](https://github.com/AIDDlabs) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/)

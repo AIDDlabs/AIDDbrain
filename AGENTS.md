@@ -1,42 +1,19 @@
-# AIDDbrain — Agent Instructions
+# AIDDbrain — Agent instructions
 
-Develop and maintain AIDDbrain.
-Follow the [Playbook](docs/process.playbook.md) for the development process.
+Use this directory to find the documents that apply to your task.
 
-## Context
+## Document directory
 
-Read the relevant documents before making changes:
+- [Brief](docs/product.brief.md). Product purpose, scope, and success criteria.
+- [Blueprint](docs/tech.blueprint.md). Architecture, implementation limits, and safety.
+- [Playbook](docs/process.playbook.md). How to make, verify, and release changes.
+- [Glossary](docs/glossary.md) and [Data model](docs/data-model.md). Domain terms, entities, and relationships.
+- [README](README.md) and [Roadmap](ROADMAP.md). Product use and planned work.
+- [AIDDbook](https://github.com/AIDDlabs/AIDDbook). AIDD framework and Spec-anchored SDLC.
+- [Session notes](docs/session.notes.txt). Current work, next step, and open issues.
 
-- [Brief](docs/product.brief.md): product vision, scope, and behavior.
-- [Glossary](docs/glossary.md): domain terminology.
-- [Blueprint](docs/tech.blueprint.md): architecture and technical decisions.
-- [README](README.md): public product description.
+## General rules
 
-Follow the blueprint and use glossary terms. Keep the documents complementary.
-
-## Development
-
-- Work in small, complete, verifiable increments.
-- Keep cyclomatic complexity at 8 or less per function.
-- Assign each `if` condition to a named boolean before the check.
-- Use domain types for related values.
-- Use at most three parameters per function.
-- Resolve implementation details independently. Keep changes focused.
-- Consult the user before significant scope or architecture changes and before any contract or data format changes.
-- Record significant decisions in the relevant document or an ADR.
-
-## Quality and Safety
-
-- Run applicable tests, type checks, and builds. Cover observable behavior and failure cases.
-- Run skill evals in real harnesses when available.
-- Follow the safety constraints in the blueprint.
-- Preserve user data, sources, and unrelated changes.
-- Follow Conventional Commits and Semantic Versioning.
-- Do not commit, push, or publish without a user request.
-
-## Communication and Completion
-
-- Use Spanish for discussion and the session notes. Use English for other repository artifacts.
-- Follow ASD-STE100 for documentation and instructions.
-- Use the spec headings Problem, Solution, and Verification in that order.
-- Report changes, verification results, assumptions, and remaining issues.
+- Use ASD-STE100 (Simplified Technical English) for all project documentation and instructions. Write discussion and session notes in Spanish.
+- Follow the [Playbook](docs/process.playbook.md) for all changes. Use the terms in the [Glossary](docs/glossary.md).
+- Get the project owner's approval before a significant scope or architecture change, a contract or data format change, or a commit, push, or publication.

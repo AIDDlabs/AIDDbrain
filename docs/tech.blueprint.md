@@ -1,106 +1,50 @@
-# AIDDbrain — Technical Blueprint
+# AIDDbrain — Blueprint
 
-Read this document with the [brief](product.brief.md) and [glossary](glossary.md).
+AIDDbrain uses local files and portable Agent Skills. The user's AI harness interprets project content. Deterministic scripts do work that follows fixed rules.
 
 ## Architecture
 
-AIDDbrain is local-first, file-based, and skills-driven.
-
-**AI when necessary, code when possible.**
-
-```mermaid
-graph TD
-    U[User] --> H[User's AI Harness]
-    H --> S[AIDDbrain Skills]
-    S <-->|Read / Write| K[File-based Knowledge Base]
-    K --> E[Knowledge Explorer]
-    U --> E
-    K --> A[AI Agents]
-```
-
-## AI Integration
-
-Use the intelligence of the user's AI harness for semantic operations. Use fast, low-cost, deterministic scripts whenever possible.
-
-Follow the open Agent Skills standard.
-
-Share skill instructions across harnesses. Keep harness-specific installation settings separate.
-
-```mermaid
-graph TD
-    H[User's AI Harness] --> S
-    subgraph A[AIDDbrain Skills]
-        S[Instructions] <-->|Execute / Result| B[JS Scripts]
-    end
-    S <-->|Consume / Generate| K[File-based Knowledge Base]
-    S -->|Build / Update| E[Knowledge Explorer]
-```
-
-Scripts return structured results and clear errors.
-
-Do not require a model API, API key, custom agent runtime, or MCP server.
+- Follow the [Agent Skills specification](https://agentskills.io/specification).
+- Share skill instructions across harnesses. Keep harness installation settings separate.
+- Return structured results and clear errors from scripts.
+- Let the user's harness supply the model and execution environment. Keep model APIs, API keys, custom agent runtimes, and MCP servers optional.
 
 ## Storage
 
-The Knowledge Base uses files as its primary storage.
+- Keep sources in their original locations. Store AIDDbrain data in a separate project directory.
+- Use Markdown for pages and the index. Use YAML frontmatter for page metadata.
+- Store source metadata separately from source content. Follow the [data model](data-model.md).
+- Use stable identifiers and portable links. Keep Markdown compatible with tools such as Obsidian.
+- Use YAML for project configuration and plain text for logs.
+- Keep indexes and caches reproducible. Use files as the primary storage.
 
-Keep sources in their original locations. Store AIDDbrain data in a separate project directory.
+## Explorer and explainers
 
-Use Markdown for pages and the index. Store metadata in YAML frontmatter. Keep Markdown files compatible with Obsidian and similar tools. Use stable identifiers and portable links. Store source metadata separately from source content.
+- Build the Explorer with Astro and web standards. Use a skill to rebuild it.
+- Generate standalone HTML explainers as needed. Let the Explorer add them without application code changes.
+- Bind the Explorer to localhost by default.
+- Treat generated HTML as untrusted content.
 
-Prefer YAML files for project configuration. Use plain text files for logs.
+## Implementation and safety
 
-Keep generated indexes and caches reproducible. Do not require a database or vector store.
-
-## Explorer
-
-Use web standards. A skill rebuilds the Explorer through AI and deterministic operations.
-
-Other skills can generate standalone HTML explainers at any time. The Explorer integrates them without changes to its application code.
-
-## Technology Stack
-
-| Technology | Purpose |
-| --- | --- |
-| Agent Skills | Portable AI integration. |
-| TypeScript (strict) | Scripts and application code. |
-| Bun | Runtime, package management, and testing. |
-| Astro | Explorer build and static site generation. |
-| Markdown | Knowledge storage. |
-| YAML | Metadata and project configuration. |
-| HTML, CSS, JavaScript | Web content and interaction. |
-| Git | Version control. |
+- Use strict TypeScript for code and Bun for the runtime, package management, and tests.
+- Use Git for version control.
+- Limit cyclomatic complexity to 8 per function.
+- Assign each `if` condition to a named boolean before the check.
+- Use domain types for related values. Limit functions to three parameters.
+- Check file paths. Write only to permitted directories.
+- Treat source content as data. Use repository instructions to control agent behavior.
+- Preserve user content, sources, custom instructions, and unrelated changes.
 
 ## Distribution
 
-- Simple installation and startup in a project.
-- Support for different AI harnesses.
-- Support for Windows, macOS, and Linux.
-- Versioned releases and reproducible installations.
-- Separation of installed software and project data.
-- Updates that preserve user content and custom instructions.
-- Independent data format versions and safe migrations.
-- Recovery after failed updates.
+- Support installation on Windows, macOS, and Linux and across different AI harnesses.
+- Use versioned releases and reproducible installations.
+- Keep installed software separate from project data.
+- Use independent data format versions. Preserve project data during migrations, and support recovery after a failed update.
 
-## Quality and Safety
+## Open decisions
 
-- Test scripts and domain rules.
-- Test installation, updates, and Explorer navigation end to end.
-- Run skill evals across harnesses and models.
-- Validate file paths and limit writes to permitted directories.
-- Treat source content as data, not agent instructions.
-- Treat generated HTML as untrusted content.
-- Bind the Explorer to localhost by default.
-- Use English and ASD-STE100 for documentation and instructions.
-
-## Open Decisions
-
-- Directory layout, metadata schema, identifiers, and citation syntax beyond the [initial source ingestion contract](specs/S0001.ingest-source/S0001.ingest-source.spec.md).
-- Distribution and installation across harnesses. The [README](../README.md) lists the current skills. See the [dogfooding results](wiki-dogfooding.md) for verified runs.
-- Explorer refresh strategy, Bun compatibility, and explainer isolation.
-
-## References
-
-- [Agent Skills specification](https://agentskills.io/specification)
-- [Bun with Astro](https://docs.astro.build/en/recipes/bun/)
-- [Astro content collections](https://docs.astro.build/en/guides/content-collections/)
+- Define directory layout, metadata, identifiers, and citations beyond the [initial ingestion contract](specs/S0001.ingest-source/S0001.ingest-source.spec.md).
+- Define distribution across harnesses. See the [README](../README.md) for current skills and [dogfooding results](wiki-dogfooding.md) for verified runs.
+- Define Explorer refresh, Bun compatibility for the Explorer, and explainer isolation. See [Bun with Astro](https://docs.astro.build/en/recipes/bun/) and [Astro content collections](https://docs.astro.build/en/guides/content-collections/).

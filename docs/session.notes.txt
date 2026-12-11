@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se alinearon el modelo, la guía visual y el explainer de verificación con el catálogo y se revisó su aplicación en el repositorio.
+- Se retiró docs/alfa después de comprobar su copia en AIDDbook. El README, AGENTS, Playbook y las referencias de la wiki enlazan al nuevo repositorio. Se cerraron las tres fuentes locales en el registro. AGENTS quedó como directorio y exige ASD-STE100. Brief, Blueprint y Playbook tienen una introducción breve seguida de listas. Pasó bun run verify con 21 pruebas.
 
 NEXT
 ----
