@@ -1,54 +1,24 @@
 # AIDDbrain
 
-**Living knowledge for AI-driven software development.**
-
-[AIDDbrain repository on GitHub](https://github.com/AIDDlabs/AIDDbrain)
-
-AIDDbrain maintains a Markdown wiki from project documents. AI agents use it to answer questions with citations. People can read the wiki in any Markdown editor.
+AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in your AI harness to maintain the wiki and answer questions with citations. Read the wiki in any Markdown editor.
 
 ## Current workflow
 
-1. Use the ingest-source skill to add or update one project document.
-2. Use the scan-sources skill with a project folder and a Git reference. It ingests new documents and changes to active sources. It skips closed sources. Request a preview to list candidates without updating the wiki.
-3. Use the answer-from-wiki skill to ask a question and follow the citation to the original document.
+1. Use [ingest-source](skills/ingest-source/SKILL.md) to add or update one project document.
+2. Use [scan-sources](skills/scan-sources/SKILL.md) with a project folder and a Git reference to ingest new documents and changes to active sources. Request a preview to list candidates.
+3. Use [answer-from-wiki](skills/answer-from-wiki/SKILL.md) to ask a question and follow the citation to the original source.
 
-The roadmap describes planned work for wiki review, explainers, and the Explorer.
+## Project references
 
-## Verify changes
+- [Brief](docs/product.brief.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+- [Blueprint](docs/tech.blueprint.md) · [Glossary](docs/glossary.md) · [Data model](docs/data-model.md)
+- [Playbook](docs/process.playbook.md) · [Local verification](docs/process.playbook.md#set-up-local-verification)
+- [AIDDbook](https://github.com/AIDDlabs/AIDDbook) · [Interactive explainers](https://aiddlabs.github.io/AIDDbook/)
 
-Run `bun run verify` to check types and run the skill tests.
+## Links
 
-## Design principles
+[AIDDbrain on GitHub](https://github.com/AIDDlabs/AIDDbrain) · [AIDDlabs](https://github.com/AIDDlabs) · [AIDDbot](https://aiddbot.com)
 
-- **Local-first:** keep project data local and use your own AI harness.
-- **File-based:** store knowledge in open formats compatible with Git and Obsidian.
-- **Skills-driven:** extend your AI tools without a new AI platform.
-- **Methodology-agnostic:** work with your existing development process.
-
-> [!NOTE]
-> **AI when necessary, code when possible.**
-> Use AI for semantic operations and deterministic scripts for everything else where possible.
-
-## Documentation
-
-| Document | Purpose |
-| --- | --- |
-| [Brief](docs/product.brief.md) | Product vision and scope. |
-| [Roadmap](ROADMAP.md) | MVP and proposed milestones. |
-| [Glossary](docs/glossary.md) | Domain terminology. |
-| [Data model](docs/data-model.md) | Relationships, cardinality, and knowledge lifecycle. |
-| [Blueprint](docs/tech.blueprint.md) | Architecture and technology stack. |
-| [Playbook](docs/process.playbook.md) | Development process for this repository. |
-| [AIDDbook](https://github.com/AIDDlabs/AIDDbook) | AIDD framework, development process, and [interactive explainers](https://aiddlabs.github.io/AIDDbook/). |
+[Alberto Basalo](https://albertobasalo.dev) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/) · [MIT License](LICENSE)
 
 Inspired by Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
-
-## License
-
-[MIT License](LICENSE)
-
-## Author
-
-Created by [Alberto Basalo](https://albertobasalo.dev).
-
-[AIDDbot.com](https://aiddbot.com) · [AIDDlabs on GitHub](https://github.com/AIDDlabs) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/)

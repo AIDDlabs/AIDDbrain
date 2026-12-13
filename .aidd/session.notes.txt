@@ -1,0 +1,23 @@
+Session notes
+==============
+
+Lee este fichero al iniciar la sesión.
+Actualízalo después de cada trabajo importante, cuando el usuario lo pida y al cerrar la sesión.
+Escribe un solo punto por sección.
+Conserva los mensajes del usuario hasta que se resuelvan.
+
+LAST
+----
+- Se redujo el README de 54 a 24 líneas y se enlazaron las tres skills, la documentación del proyecto y la verificación local. Pasó `bun run verify`.
+
+NEXT
+----
+- Alinear el diseño y las comprobaciones en navegador con AIDDbook cuando se desarrolle el Explorer.
+
+BLOCK
+-----
+- Ninguno.
+
+QUESTION
+--------
+- No hay preguntas pendientes.

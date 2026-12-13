@@ -1,39 +1,33 @@
 # AIDDbrain — Playbook
 
-This Playbook defines how to change AIDDbrain. It uses the [Spec-anchored SDLC in AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/framework/SDLC-SDD.md). Projects that use AIDDbrain can select their own development process.
+This Playbook defines how to change AIDDbrain. Projects that use AIDDbrain can select their own development process.
 
 ## Changes
 
-- Start from a written purpose or refine it in discussion.
-- Work in small, complete increments that you can verify.
-- Follow the [Blueprint](tech.blueprint.md). Use the [AIDD document model](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/framework/foundation.md) to select project documents.
-- Resolve implementation decisions within the agreed scope. Record significant decisions in the relevant document or an ADR.
-- Use the SDLC to select the change documents and verification steps. Record the agreed purpose when the SDLC requires an Intent.
-- Write Spec sections in this order: Problem, Solution, and Verification.
-- Keep the Spec ID, local requirement ID, and full requirement ID stable.
-- Use the [EARS example](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/framework/SDLC-SDD.md#requisito-ears) for new or revised criteria.
-- Use one Gherkin feature file per affected requirement when the SDLC requires scenarios.
-- Use the full requirement ID in each feature filename and tags. Use local labels such as SC1 and SC2 for scenarios in the file.
+- Agree on the purpose and work in small increments that you can verify. Follow the [Blueprint](tech.blueprint.md) and record significant decisions in the relevant document or an ADR.
+- Follow the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/SDLC-SDD.md) when a change affects a living Spec. Use the Spec-less path for other changes and verify the result against the agreed purpose.
+- Keep active Intents in `docs/intents/` and Specs in `docs/specs/`. Move closed Intents to `docs/intents/archive/` and update their links.
+- Record changes that affect users under `Unreleased` in the [Changelog](../CHANGELOG.md).
+
+## Set up local verification
+
+1. Use the Bun version in [package.json](../package.json).
+2. Run `bun install --frozen-lockfile`.
+3. Run `bun run verify`.
 
 ## Verification and closure
 
-- Run `bun run verify` for the type check and skill tests.
-- Run applicable builds and checks. Cover observable behavior and failure cases.
+- `bun run verify` checks types, tests the skills, and checks internal links in the README, Playbook, and wiki. Run applicable builds and check success and failure cases for the affected behavior.
 - Run skill evals in the target harnesses when available. Check installation, updates, and Explorer navigation end to end when the change affects them.
-- Use the [SDLC closure procedure](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/framework/SDLC-SDD.md#9-cerrar-un-cambio-de-spec). Close the verified Spec cycle on its branch.
-- Use `completed` for work that passes verification. Keep the cycle active while you address a failed or unavailable mandatory check. Use `failed` when the work ends with unmet required criteria.
-- Archive the Intent at closure. Keep its ID in each affected Spec's history.
-- Record user-facing changes under `Unreleased` in the [changelog](../CHANGELOG.md).
-- Merge only when the project owner requests it.
+- Follow the [SDLC closure procedure](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/SDLC-SDD.md#9-cerrar-un-cambio-de-spec) to record results and close a Spec cycle. Merge only when the project owner requests it.
 
 ## Releases
 
-- Use Conventional Commits and Semantic Versioning.
-- Use [package.json](../package.json) as the source of the product version.
-- Follow the [release procedure](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/framework/SDLC-SDD.md#10-publicar-una-versión-del-producto).
-- Publish the annotated tag and GitHub release after verification and owner approval.
+- Use Conventional Commits and Semantic Versioning. Use [package.json](../package.json) as the source of the product version.
+- Follow the [release procedure](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/SDLC-SDD.md#10-publicar-una-versión-del-producto). Publish after verification and approval from the project owner.
 
 ## Sessions
 
-- Read the [session notes](session.notes.txt) at the start of the session. Update them at the end.
+- Read the [session notes](../.aidd/session.notes.txt) at the start of the session. At the end, update them in Spanish with one short entry each for LAST, NEXT, and BLOCK and at most two open questions under QUESTION. Use `Ninguno` when there is no blocker.
+- Append work and checks to `.aidd/logs/YYYY-MM-DD.log` and track the daily Log in Git. Follow the [AIDD Log format](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/foundation.md#continuity). Use `WARN` for release entries.
 - Report changes, verification results, assumptions, and remaining issues.

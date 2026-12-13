@@ -10,7 +10,7 @@ Use this directory to find the documents that apply to your task.
 - [Glossary](docs/glossary.md) and [Data model](docs/data-model.md). Domain terms, entities, and relationships.
 - [README](README.md) and [Roadmap](ROADMAP.md). Product use and planned work.
 - [AIDDbook](https://github.com/AIDDlabs/AIDDbook). AIDD framework and Spec-anchored SDLC.
-- [Session notes](docs/session.notes.txt). Current work, next step, and open issues.
+- [Session notes](.aidd/session.notes.txt). Current work, next step, and open issues.
 
 ## General rules
 

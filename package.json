@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "typecheck": "bun ./node_modules/typescript/bin/tsc --noEmit",
-    "verify": "bun run typecheck && bun test skills"
+    "verify": "bun run typecheck && bun test skills && bun scripts/verify-links.ts"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
