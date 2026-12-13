@@ -1,0 +1,33 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import '../styles/guide.css';
+
+---
+
+<GuideLayout title="AIDDbrain · Public guide" description="Build a project wiki and use citations to check answers from it." section="home">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">Build a wiki from project documents</h1>
+      <p class="intro">AIDDbrain maintains a Markdown wiki from your sources. Use the wiki to ask an AI agent a question, then open the cited source to check the answer.</p>
+      <a class="action" href={import.meta.env.BASE_URL + 'example/'}>Follow the example</a>
+    </div>
+    <aside class="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">From source to answer</h2>
+      <ol>
+        <li><strong>Ingest</strong><span>Add a source to the wiki.</span></li>
+        <li><strong>Scan</strong><span>Find changes and update the wiki.</span></li>
+        <li><strong>Query</strong><span>Ask a question and check its citation.</span></li>
+      </ol>
+    </aside>
+  </section>
+  <section id="example" aria-labelledby="example-title">
+    <h2 id="example-title">Example • A library app</h2>
+    <p>Follow a loan rule from its source to an answer you can verify.</p>
+    <a href={import.meta.env.BASE_URL + 'example/'}>Open the library example</a>
+  </section>
+  <section id="documentation" aria-labelledby="references">
+    <h2 id="references">Documentation</h2>
+    <p>Find the documents that explain the product, how the wiki works, and how to contribute.</p>
+    <a href={import.meta.env.BASE_URL + 'documentation/'}>Explore the documentation</a>
+  </section>
+</GuideLayout>

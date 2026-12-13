@@ -11,13 +11,15 @@ This Playbook defines how to change AIDDbrain. Projects that use AIDDbrain can s
 
 ## Set up local verification
 
-1. Use the Bun version in [package.json](../package.json).
+1. Use the Bun version in [package.json](../package.json) and Node.js 24 or later for Astro.
 2. Run `bun install --frozen-lockfile`.
 3. Run `bun run verify`.
 
+Run `bun run dev` to open the guide at [the local address](http://localhost:4321/AIDDbrain/). Use the address Astro shows if it selects another port.
+
 ## Verification and closure
 
-- `bun run verify` checks types, tests the skills, and checks internal links in the README, Playbook, and wiki. Run applicable builds and check success and failure cases for the affected behavior.
+- `bun run verify` checks types, tests the skills, checks Markdown links, and builds and checks the public guide. Check success and failure cases for the affected behavior.
 - Run skill evals in the target harnesses when available. Check installation, updates, and Explorer navigation end to end when the change affects them.
 - Follow the [SDLC closure procedure](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/SDLC-SDD.md#9-cerrar-un-cambio-de-spec) to record results and close a Spec cycle. Merge only when the project owner requests it.
 
@@ -25,6 +27,12 @@ This Playbook defines how to change AIDDbrain. Projects that use AIDDbrain can s
 
 - Use Conventional Commits and Semantic Versioning. Use [package.json](../package.json) as the source of the product version.
 - Follow the [release procedure](https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/SDLC-SDD.md#10-publicar-una-versión-del-producto). Publish after verification and approval from the project owner.
+
+### Publish the guide
+
+- Push source changes to `main` as usual. The source push does not build the site.
+- Run `bun run release` when the owner approves a web publication. The command verifies and builds the site locally, then pushes the generated files to `gh-pages`.
+- Check the [public guide](https://aiddlabs.github.io/AIDDbrain/) after GitHub Pages deploys the new revision.
 
 ## Sessions
 

@@ -1,0 +1,100 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--outline);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--surface), var(--primary) 8%));
+}
+
+h1 {
+  margin: 0 0 16px;
+  font: 400 clamp(1.75rem, 3.8vw, 3.25rem)/1.15 Audiowide, system-ui, sans-serif;
+}
+
+.intro {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.workflow {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--canvas);
+}
+
+.workflow h2 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.workflow ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow li {
+  position: relative;
+  padding: 8px 12px;
+  border: 1px solid var(--outline);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.workflow li + li::before {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  height: 12px;
+  border-inline-start: 2px solid var(--primary);
+  content: '';
+}
+
+.workflow li:last-child { border-inline-start-color: var(--accent); }
+.workflow strong, .workflow span { display: block; }
+.workflow span { color: var(--muted); font-size: .875rem; }
+
+main > section + section { margin-top: 32px; }
+h2 { margin: 0 0 12px; }
+p { max-width: 65ch; }
+code { font-family: 'Fira Code', ui-monospace, monospace; }
+blockquote { margin: 16px 0; padding: 8px 12px; border-inline-start: 3px solid var(--accent); }
+
+.steps, .directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  padding: 0;
+}
+
+.steps { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style-position: inside; }
+.steps li, .directory a { padding: 16px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface); }
+.steps h3 { display: inline; font-size: 1rem; overflow-wrap: anywhere; }
+.steps p { margin: 4px 0 0; color: var(--muted); }
+.directory { list-style: none; }
+.documentation-intro { grid-template-columns: 1fr; }
+.directory a { display: block; height: 100%; text-decoration: none; }
+.directory strong { display: flex; justify-content: space-between; gap: 12px; }
+.directory .summary { display: block; margin-top: 4px; color: var(--muted); }
+.directory a:hover { border-color: var(--primary); }
+.directory a:hover strong { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .hero, .steps { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  .directory { grid-template-columns: 1fr; }
+}

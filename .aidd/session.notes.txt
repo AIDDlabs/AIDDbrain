@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se redujo el README de 54 a 24 líneas y se enlazaron las tres skills, la documentación del proyecto y la verificación local. Pasó `bun run verify`.
+- Se integró la guía Astro en `main`. Pasó `bun run verify` con 21 pruebas. Los cinco archivos generados coinciden con la publicación `3b76a31` de `gh-pages`.
 
 NEXT
 ----

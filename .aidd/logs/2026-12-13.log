@@ -5,3 +5,4 @@
 13:20 INFO  Adopt the related field in three Specs. Verify the archived Intent references, cycle order, and project checks.
 13:28 INFO  Shorten the Playbook and refer to AIDDbook for the Spec cycle procedure. Verify types, tests, and internal links.
 13:29 INFO  Shorten the README and link the three skills and project references. Verify types, tests, and internal links.
+13:52 INFO  Integrate the public guide into main. Verify 21 tests and confirm that all five build files match the GitHub Pages deployment.

@@ -2,6 +2,8 @@
 
 AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in your AI harness to maintain the wiki and answer questions with citations. Read the wiki in any Markdown editor.
 
+[Read the public guide](https://aiddlabs.github.io/AIDDbrain/)
+
 ## Current workflow
 
 1. Use [ingest-source](skills/ingest-source/SKILL.md) to add or update one project document.
@@ -12,7 +14,7 @@ AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in yo
 
 - [Brief](docs/product.brief.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 - [Blueprint](docs/tech.blueprint.md) · [Glossary](docs/glossary.md) · [Data model](docs/data-model.md)
-- [Playbook](docs/process.playbook.md) · [Local verification](docs/process.playbook.md#set-up-local-verification)
+- [Playbook](docs/process.playbook.md) · [Local verification](docs/process.playbook.md#set-up-local-verification) · [Web publication](docs/process.playbook.md#publish-the-guide)
 - [AIDDbook](https://github.com/AIDDlabs/AIDDbook) · [Interactive explainers](https://aiddlabs.github.io/AIDDbook/)
 
 ## Links
