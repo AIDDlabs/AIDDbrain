@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se ajustaron la cabecera y el pie de la guía pública en la rama `feat/s0004-i0007`. Pasó `bun run verify`. Chrome comprobó las tres páginas, la navegación por teclado y el tema en anchos de 320 a 1280 píxeles. La versión publicada sigue en `gh-pages` (`8df9622`).
+- Se publicó la cabecera y el pie de la guía desde `654d52b` en `feat/s0004-i0007`. GitHub Pages desplegó `3b76a31`. La portada, Documentación, Example y el favicon devolvieron HTTP 200 y coinciden con la publicación. Pasaron `bun run verify` y las comprobaciones en Chrome.
 
 NEXT
 ----
-- Integrar la rama en `main` y publicar los cambios cuando lo pida el propietario.
+- Integrar la rama en `main` cuando lo pida el propietario.
 
 BLOCK
 -----
