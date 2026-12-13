@@ -10,6 +10,7 @@
 
 - Align the public guide with AIDDbook. Use the same navigation and footer layout, and let readers select a light or dark theme.
 - Add a Documentation explainer with a summary and source link for each reference. Link back to the home page from the menu and the brand.
+- Keep the public guide menu centered on wide screens and place the repository link in the footer. Let readers skip to the main content with the keyboard.
 
 ### Documentation
 

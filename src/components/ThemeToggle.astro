@@ -7,7 +7,6 @@
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       root.dataset.theme = theme;
-      button.textContent = isDark ? 'Light theme' : 'Dark theme';
       button.setAttribute('aria-pressed', String(isDark));
     }
 

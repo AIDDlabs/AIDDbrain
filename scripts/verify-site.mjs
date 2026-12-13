@@ -23,9 +23,9 @@ const references = [
   'docs/glossary.md',
   'docs/process.playbook.md',
 ];
-const header = [home.pathname, organization, home.pathname, documentation.pathname, example.pathname, repository];
+const header = ['#main-content', home.pathname, organization, home.pathname, documentation.pathname, example.pathname];
 const footer = [
-  'https://albertobasalo.dev', organization, 'https://www.linkedin.com/in/albertobasalo/',
+  'https://albertobasalo.dev', repository, organization, 'https://www.linkedin.com/in/albertobasalo/',
   'https://x.com/albertobasalo', 'https://aicode.academy', 'https://aiddbot.com',
 ];
 
@@ -34,6 +34,7 @@ async function readPage(file) {
   const links = [];
   const active = [];
   const icons = [];
+  const logos = [];
   const ids = new Set();
   const summaries = [];
 
@@ -41,6 +42,11 @@ async function readPage(file) {
     .on('link[rel="icon"][type="image/png"]', {
       element(element) {
         icons.push(element.getAttribute('href'));
+      },
+    })
+    .on('header .brand img', {
+      element(element) {
+        logos.push(element.getAttribute('src'));
       },
     })
     .on('[id]', {
@@ -77,6 +83,8 @@ async function readPage(file) {
   assert.match(html, /<html lang="en" data-theme="light">/);
   assert.match(html, /<button id="theme"[^>]*>Dark theme<\/button>/);
   assert.deepEqual(icons, [new URL('favicon.png', home).pathname]);
+  assert.deepEqual(logos, icons);
+  assert.ok(ids.has('main-content'), 'Missing skip link destination');
   return { html, links, active, ids, summaries };
 }
 
