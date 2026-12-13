@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import config from '../astro.config.mjs';
+import { documentationGroups } from '../src/documentation-catalog.ts';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -15,14 +16,7 @@ const skills = [
   'skills/scan-sources/SKILL.md',
   'skills/answer-from-wiki/SKILL.md',
 ];
-const references = [
-  'docs/product.brief.md',
-  'ROADMAP.md',
-  'docs/tech.blueprint.md',
-  'docs/data-model.md',
-  'docs/glossary.md',
-  'docs/process.playbook.md',
-];
+const references = documentationGroups.flatMap(({ documents }) => documents.map(({ path }) => path));
 const header = ['#main-content', home.pathname, organization, home.pathname, documentation.pathname, example.pathname];
 const footer = [
   'https://albertobasalo.dev', repository, organization, 'https://www.linkedin.com/in/albertobasalo/',
@@ -92,6 +86,8 @@ assert.equal(new URL(config.base, config.site).href, home.href);
 assert.ok(await Bun.file(new URL('.nojekyll', dist)).exists(), 'Missing .nojekyll');
 
 assert.ok(await Bun.file(new URL('favicon.png', dist)).exists(), 'Missing favicon');
+assert.ok(references.length > 0, 'Missing documentation references');
+assert.equal(new Set(references).size, references.length, 'Duplicate documentation references');
 
 const cover = await readPage('index.html');
 assert.match(cover.html, /<title>AIDDbrain · Public guide<\/title>/);

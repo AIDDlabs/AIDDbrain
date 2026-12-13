@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se integró la guía Astro en `main`. Pasó `bun run verify` con 21 pruebas. Los cinco archivos generados coinciden con la publicación `3b76a31` de `gh-pages`.
+- Se cerró la sesión con la preparación de `0.5.4`. Se unificó el catálogo de Documentation y se verificaron las 21 pruebas en cada copia de las skills. Los cinco archivos generados coinciden con `gh-pages`.
 
 NEXT
 ----
