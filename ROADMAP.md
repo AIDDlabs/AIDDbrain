@@ -9,4 +9,4 @@
 
 The MVP scope is agreed. Milestones 2 through 4 are proposed.
 
-The first intent for milestone 1 is [Add a source to the wiki](docs/intents/I0001.ingest-source.intent.md).
+The first Request for milestone 1 is [Add a source to the wiki](changes/requests/archive/R0001.ingest-source.request.md).

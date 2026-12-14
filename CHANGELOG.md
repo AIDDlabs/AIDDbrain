@@ -14,8 +14,9 @@
 
 ### Documentation
 
-- Document the failed closure resolution for changes that end with unmet verification criteria.
-- Add the `test` type for Intents and Specs that improve coverage of existing behavior.
+- Use the AIDDbook change model. Store Requests, Specs, and Features in `changes/`. Archive verification reports with their Requests.
+- Document the `failed` cycle status for changes that end with unmet verification criteria.
+- Add the `test` type for Requests and Specs that improve coverage of existing behavior.
 - Link to AIDDbook for the AIDD framework and explainers.
 
 ## 0.5.3 - 2026-12-05

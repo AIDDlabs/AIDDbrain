@@ -8,7 +8,7 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- Se publicó la cabecera y el pie de la guía desde `654d52b` en `feat/s0004-i0007`. GitHub Pages desplegó `3b76a31`. La portada, Documentación, Example y el favicon devolvieron HTTP 200 y coinciden con la publicación. Pasaron `bun run verify` y las comprobaciones en Chrome.
+- Se publicó la cabecera y el pie de la guía desde `654d52b` en `feat/s0004-i0007`. GitHub Pages desplegó `3b76a31`. La portada, Documentación, Example y el favicon devolvieron HTTP 200 y coinciden con la publicación. Pasaron `bun run verify` y las comprobaciones en Chrome. Se aplicó la migración aprobada a AIDDbook 0.3.0. Se archivaron R0001–R0007, se actualizaron los cuatro Specs y se verificaron los metadatos de los registros, el orden de los ciclos y 25 enlaces contra los repositorios locales. Pasó bun run verify con 21 pruebas, la compilación y la verificación de la guía pública. Se aplicó la adaptación aprobada a AIDDbook 0.4.2. Los siete Requests, cuatro Specs, cuatro Features y seis informes quedaron bajo changes/. Se conservaron los 20 requisitos, los 27 escenarios, el orden de los ciclos y la excepción de S0002R2. Pasaron 35 comprobaciones de enlaces y bun run verify con 21 pruebas, la compilación y la verificación de la guía.
 
 NEXT
 ----
@@ -16,7 +16,7 @@ NEXT
 
 BLOCK
 -----
-- La integración en main queda pendiente de una solicitud del propietario.
+- No hay bloqueos registrados.
 
 QUESTION
 --------
