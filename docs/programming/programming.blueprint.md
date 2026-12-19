@@ -29,6 +29,7 @@ See the [domain diagram](../product/domain.diagram.md) for the entities, busines
 - Responsibility: Let the user's harness interpret project content. Each skill has a `SKILL.md` and deterministic scripts in `skills/`.
 - Interface: The harness reads the instructions. Scripts take arguments and standard input, and return structured results and clear errors.
 - Share skill instructions across harnesses. Keep harness installation settings separate.
+- Keep a project-local copy in `.agents/skills/`, so that Codex can use the skills in this repository. Change only `skills/`, then run `bun run sync-skills`.
 - Let the user's harness supply the model and execution environment. Keep model APIs, API keys, custom agent runtimes, and MCP servers optional.
 
 ### Wiki storage
@@ -71,7 +72,7 @@ Use the [Specs](specs/) to define each function and its quality constraints. Fea
 
 ## Verification
 
-Run `bun run verify`. It checks types, tests the skills, checks the Markdown links, and builds and checks the public guide.
+Run `bun run verify`. It checks types, tests the skills, checks that the skill copy matches `skills/`, checks the Markdown links, and builds and checks the public guide.
 
 ## Deployment
 

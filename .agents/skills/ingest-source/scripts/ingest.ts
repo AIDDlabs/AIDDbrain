@@ -4,6 +4,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const citation = /(?<!!)\[(?:\\[^\r\n]|[^\\\]\r\n])*\]\(([^)\r\n]+)\)/g;
+const nonCitation = /^(?!file:)(?:[a-z][a-z0-9+.-]+:|\/\/|#)/i;
 
 type Decision = {
   topic: string;
@@ -11,7 +12,7 @@ type Decision = {
   text: string;
 };
 
-type PageRevision = { previousBody: string; body: string };
+type PageRevision = { previousBody: string; body: string; replaces?: string[] };
 type Ingestion = Decision & { revision?: PageRevision };
 type SourcedDecision = Ingestion & { source: string };
 
@@ -177,9 +178,24 @@ function updatePage({ page, bodyStart }: { page: string; bodyStart: number }, en
 }
 
 function citedSources(body: string, page: string) {
-  return new Set([...body.matchAll(citation)].map(([, target]) =>
-    resolveSource(relative(process.cwd(), resolve(dirname(page), decodeURIComponent(target)))).source
-  ));
+  const sources = new Set<string>();
+  const missing: string[] = [];
+  for (const [, target] of body.matchAll(citation)) {
+    const isNotCitation = nonCitation.test(target);
+    if (isNotCitation) continue;
+    const file = target.split("#")[0];
+    const path = relative(process.cwd(), resolve(dirname(page), decodeURIComponent(file)));
+    const isMissing = inside(process.cwd(), resolve(path)) && !exists(path);
+    if (isMissing) missing.push(path.split(sep).join("/"));
+    else sources.add(resolveSource(path).source);
+  }
+  return { sources, missing };
+}
+
+function rejectMissing(missing: string[], replaced: string[], message: string) {
+  const unreplaced = missing.filter(path => !replaced.includes(path));
+  const hasUnreplaced = unreplaced.length > 0;
+  if (hasUnreplaced) throw new Error(message + unreplaced.join(", "));
 }
 
 function revisePage(page: string, current: string, input: { revision: PageRevision; source: string }) {
@@ -189,8 +205,12 @@ function revisePage(page: string, current: string, input: { revision: PageRevisi
   if (isStale) throw new Error("The topic page has changed. Read it again before revising.");
 
   const body = input.revision.body.trim();
-  const sources = citedSources(body, page);
-  const required = citedSources(previousBody, page);
+  const replaced = input.revision.replaces ?? [];
+  const previous = citedSources(previousBody, page);
+  rejectMissing(previous.missing, replaced, "The page cites a missing source. List its old path in replaces: ");
+  const { sources, missing } = citedSources(body, page);
+  rejectMissing(missing, [], "The revision cites a missing source: ");
+  const required = previous.sources;
   required.add(input.source);
   const keepsSources = [...required].every(source => sources.has(source));
   if (!keepsSources) throw new Error("The revision must cite the selected source and preserve existing sources.");
@@ -236,13 +256,27 @@ function preparePage(
   return { page, content };
 }
 
-function prepareMetadata(metadata: string, root: string, source: string) {
+function replacedRecord(sources: Record<string, unknown>, root: string, replaces: string[]) {
+  let record: Record<string, unknown> | undefined;
+  for (const path of replaces) {
+    const target = resolve(root, path);
+    const isValid = !isAbsolute(path) && !/^[a-z]:/i.test(path) && inside(root, target) &&
+      !exists(target) && Object.hasOwn(sources, path);
+    if (!isValid) throw new Error("Use the old path of a moved source in replaces: " + path);
+    record ??= object(sources[path]);
+    delete sources[path];
+  }
+  return record;
+}
+
+function prepareMetadata(metadata: string, root: string, source: string, replaces: string[] = []) {
   const hasMetadata = Boolean(exists(metadata));
   const document = hasMetadata ? object(Bun.YAML.parse(read(metadata))) : { sources: {} };
   const sources = object(document.sources);
   const key = relative(root, source).split(sep).join("/");
+  const moved = replacedRecord(sources, root, replaces);
   const hasSourceRecord = Object.hasOwn(sources, key);
-  const record = hasSourceRecord ? object(sources[key]) : { status: "Draft" };
+  const record = hasSourceRecord ? object(sources[key]) : moved ?? { status: "Draft" };
   const hasValidStatus = ["Draft", "Active", "Closed"].includes(String(record.status));
   if (!hasValidStatus) throw new Error("Invalid source status: " + key);
 
@@ -318,7 +352,7 @@ export function ingest(sourcePath: string, decision: Ingestion, publish = replac
     const indexContent = "# Wiki index\n\n" + [...entries.keys()].sort().map(file =>
       "- [" + label(entries.get(file)!.title) + "](" + link(index, join(pages, file)) + ")\n"
     ).join("");
-    const sourceMetadata = prepareMetadata(metadata, root, source);
+    const sourceMetadata = prepareMetadata(metadata, root, source, decision.revision?.replaces);
     publishChanges([
       { path: page, next: content },
       { path: index, next: indexContent },
@@ -340,10 +374,11 @@ async function runCommand(args: string[]) {
 
   const canRevise = mode === "revise" && args.length === 4 && args.slice(1).every(Boolean);
   if (canRevise) {
-    const { previousBody, body } = object(JSON.parse(await Bun.stdin.text()));
+    const { previousBody, body, replaces = [] } = object(JSON.parse(await Bun.stdin.text()));
     const hasValidBody = typeof previousBody === "string" && typeof body === "string" && Boolean(body.trim());
-    if (!hasValidBody) throw new Error("Provide previousBody and body as JSON strings.");
-    return ingest(source, { topic, title, text: title, revision: { previousBody, body } });
+    const hasValidReplaces = Array.isArray(replaces) && replaces.every(path => typeof path === "string" && Boolean(path));
+    if (!hasValidBody || !hasValidReplaces) throw new Error("Provide previousBody and body as JSON strings, and replaces as a list of paths.");
+    return ingest(source, { topic, title, text: title, revision: { previousBody, body, replaces } });
   }
 
   throw new Error("Use inspect <source>, ingest <source> <topic> <title> <decision>, or revise <source> <topic> <title> with JSON on stdin.");

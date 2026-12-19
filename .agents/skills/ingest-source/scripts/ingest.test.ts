@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ingest, inspect } from "./ingest";
 
@@ -28,7 +28,7 @@ function record(text = decision) {
   return ingest(source, { ...billingDecision, text });
 }
 
-test("S0001R1 creates a page and updates one entry in place", () => {
+test("SC0001 creates a page and updates one entry in place", () => {
   record();
   const unrelated = "- Issue a receipt after payment. [Receipts](../../../docs/receipts.md)";
   writeFileSync(page, readFileSync(page, "utf8") + unrelated + "\n");
@@ -40,7 +40,7 @@ test("S0001R1 creates a page and updates one entry in place", () => {
   expect(readFileSync(source, "utf8")).toBe(decision);
 });
 
-test("S0001R2 resolves the encoded citation and rejects external paths", () => {
+test("SC0002 SC0003 S0001R7 resolves the encoded citation and rejects external paths", () => {
   expect(() => ingest("../README.md", billingDecision)).toThrow("relative");
   expect(Bun.file(page).size).toBe(0);
   record();
@@ -50,30 +50,30 @@ test("S0001R2 resolves the encoded citation and rejects external paths", () => {
   expect(resolve("aiddbrain/wiki/pages", decodeURIComponent(href))).toBe(resolve(source));
 });
 
-test("S0001R2 rejects a source that is no longer UTF-8 after inspection", () => {
+test("S0001R7 rejects a source that is no longer UTF-8 after inspection", () => {
   expect(inspect(source).content).toBe(decision);
   writeFileSync(source, new Uint8Array([0xff]));
   expect(() => record()).toThrow("UTF-8");
   expect(readFileSync(source)).toEqual(Buffer.from([0xff]));
 });
 
-test("S0001R2 rejects a source or destination redirected outside the project", () => {
+test("S0001R7 rejects a source or destination redirected outside the project", () => {
   mkdirSync("external-fixture");
   const target = resolve(originalDirectory, "docs");
   symlinkSync(target, "docs/redirect", "junction");
-  expect(() => ingest("docs/redirect/product.brief.md", billingDecision)).toThrow("in the project");
+  expect(() => ingest("docs/redirect/product/product.brief.md", billingDecision)).toThrow("in the project");
   symlinkSync(target, "aiddbrain", "junction");
   expect(() => record()).toThrow("redirected");
 });
 
-test("S0001R3 indexes all pages in file name order", () => {
+test("SC0004 indexes all pages in file name order", () => {
   mkdirSync("aiddbrain/wiki/pages", { recursive: true });
   writeFileSync("aiddbrain/wiki/pages/receipts.md", "---\ntitle: Receipts\ntopic: receipts\n---\n\n# Receipts\n");
   record();
   expect(readFileSync(index, "utf8")).toBe("# Wiki index\n\n- [Billing](pages/billing.md)\n- [Receipts](pages/receipts.md)\n");
 });
 
-test("S0001R4 activates Draft and preserves Closed records", () => {
+test("SC0005 activates Draft and preserves Closed records", () => {
   mkdirSync("aiddbrain");
   writeFileSync(metadata, 'sources:\n  "docs/Billing policy.md":\n    status: Draft\n  docs/other.md:\n    status: Closed\n');
   expect(record().status).toBe("Active");
@@ -84,7 +84,7 @@ test("S0001R4 activates Draft and preserves Closed records", () => {
   expect(record().status).toBe("Closed");
 });
 
-test("S0001R4 restores the page and preserves the Draft record when publishing the index fails", () => {
+test("SC0006 S0001R8 restores the page and preserves the Draft record when publishing the index fails", () => {
   record();
   const oldPage = readFileSync(page);
   const oldIndex = readFileSync(index);
@@ -98,4 +98,91 @@ test("S0001R4 restores the page and preserves the Draft record when publishing t
   expect(readFileSync(page)).toEqual(oldPage);
   expect(readFileSync(index)).toEqual(oldIndex);
   expect(readFileSync(metadata, "utf8")).toBe(oldMetadata);
+});
+
+const moved = "docs/policies/Billing policy.md";
+const oldLink = "../../../docs/Billing%20policy.md";
+const newLink = "../../../docs/policies/Billing%20policy.md";
+
+function pageBody() {
+  const content = readFileSync(page, "utf8");
+  return content.slice(/^---\r?\n[\s\S]*?\r?\n---\r?\n/.exec(content)![0].length);
+}
+
+function moveSource() {
+  record();
+  mkdirSync("docs/policies");
+  renameSync(source, moved);
+  const previousBody = pageBody();
+  return { previousBody, body: previousBody.replace(oldLink, newLink) };
+}
+
+function revise(path: string, revision: { previousBody: string; body: string; replaces?: string[] }) {
+  return ingest(path, { ...billingDecision, revision });
+}
+
+function snapshot() {
+  return [readFileSync(page, "utf8"), readFileSync(index, "utf8"), readFileSync(metadata, "utf8")];
+}
+
+test("SC0029 moves the citation and the register record to the new source path", () => {
+  const revision = moveSource();
+  const result = revise(moved, { ...revision, replaces: [source] });
+  expect(result.status).toBe("Active");
+  expect(readFileSync(page, "utf8")).toContain(newLink);
+  expect(readFileSync(page, "utf8")).not.toContain(oldLink);
+  expect(Bun.YAML.parse(readFileSync(metadata, "utf8"))).toEqual({ sources: { [moved]: { status: "Active" } } });
+});
+
+test("SC0030 S0001R6 rejects a missing cited source that the revision does not replace", () => {
+  const revision = moveSource();
+  const before = snapshot();
+  expect(() => revise(moved, revision)).toThrow(source);
+  expect(() => revise(moved, { ...revision, body: revision.previousBody })).toThrow(source);
+  expect(snapshot()).toEqual(before);
+});
+
+test("S0001R6 rejects a dropped existing source and a stale page", () => {
+  record();
+  writeFileSync("docs/receipts.md", "Issue a receipt after payment.");
+  ingest("docs/receipts.md", { ...billingDecision, text: "Issue a receipt after payment." });
+  const previousBody = pageBody();
+  const before = snapshot();
+  const withoutReceipts = previousBody.split("\n").filter(line => !line.includes("receipts.md")).join("\n");
+  expect(() => revise(source, { previousBody, body: withoutReceipts })).toThrow("preserve existing sources");
+  expect(() => revise(source, { previousBody: previousBody + "x", body: previousBody })).toThrow("has changed");
+  expect(snapshot()).toEqual(before);
+});
+
+test("S0001R9 rejects an existing, outside, or unregistered replaced path", () => {
+  const revision = moveSource();
+  writeFileSync("docs/other.md", "Other");
+  const before = snapshot();
+  expect(() => revise(moved, { ...revision, replaces: [source, "docs/other.md"] })).toThrow("replaces");
+  expect(() => revise(moved, { ...revision, replaces: [source, "../outside.md"] })).toThrow("replaces");
+  expect(() => revise(moved, { ...revision, replaces: [source, "docs/unknown.md"] })).toThrow("replaces");
+  expect(snapshot()).toEqual(before);
+});
+
+test("SC0031 keeps external links and anchors and cites a source with an anchor", () => {
+  record();
+  const previousBody = pageBody();
+  const links = "\nSee the [AIDDbook guide](https://aiddlabs.github.io/AIDDbook/), [mail](mailto:team@example.invalid), [shared](//example.invalid/x), and [the top](#billing).\n";
+  const withLinks = previousBody + links;
+  revise(source, { previousBody, body: withLinks });
+  const anchored = pageBody() + "\n- Cancel before payment. [Cancellation rule](../../../docs/Billing%20policy.md#cancel)\n";
+  revise(source, { previousBody: pageBody(), body: anchored });
+  expect(readFileSync(page, "utf8")).toContain("https://aiddlabs.github.io/AIDDbook/");
+  expect(readFileSync(page, "utf8")).toContain("Billing%20policy.md#cancel");
+  expect(Bun.YAML.parse(readFileSync(metadata, "utf8"))).toEqual({ sources: { [source]: { status: "Active" } } });
+});
+
+test("S0001R6 rejects a local file link that looks like an external link", () => {
+  record();
+  const previousBody = pageBody();
+  const before = snapshot();
+  for (const target of ["C:/outside.md", "file:///C:/outside.md", "FILE:///tmp/outside.md"]) {
+    expect(() => revise(source, { previousBody, body: previousBody + "\n[Outside](" + target + ")\n" })).toThrow();
+  }
+  expect(snapshot()).toEqual(before);
 });

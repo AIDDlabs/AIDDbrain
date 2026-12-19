@@ -22,12 +22,12 @@ beforeEach(() => {
 
 afterEach(() => rmSync(fixture, { recursive: true, force: true }));
 
-test("S0002R1 reads the index and its linked page", () => {
+test("SC0009 reads the index and its linked page", () => {
   expect(query(project, { command: "index" }).text).toContain(page);
   expect(query(project, { command: "page", link: page }).text).toContain(decision);
 });
 
-test("S0002R2 reads the original file with an encoded space", () => {
+test("SC0010 reads the original file with an encoded space", () => {
   expect(query(project, { command: "source", page, link: citation })).toEqual({
     path: join(project, "docs/decisions/Billing policy.md"),
     name: "Billing policy.md",
@@ -35,7 +35,7 @@ test("S0002R2 reads the original file with an encoded space", () => {
   });
 });
 
-test("S0002R2 decodes a link only once", () => {
+test("SC0010 decodes a link only once", () => {
   writeFileSync(join(project, "docs/decisions/Billing%20policy.md"), "Literal escape");
   expect(query(project, { command: "source", page, link: citation.replace("%20", "%2520") }).text)
     .toBe("Literal escape");
@@ -49,12 +49,12 @@ test.each([
   "../../../../outside.md",
   "../../../docs/decisions",
   "../../../docs/decisions/missing.md",
-])("S0002R4 rejects the citation %s", link => {
+])("SC0012 S0002R5 rejects the citation %s", link => {
   writeFileSync(join(fixture, "outside.md"), "Outside the project");
   expect(() => query(project, { command: "source", page, link })).toThrow();
 });
 
-test("S0002R4 rejects a citation through a link outside the project", () => {
+test("SC0013 S0002R5 rejects a citation through a link outside the project", () => {
   const outside = join(fixture, "outside");
   mkdirSync(outside);
   writeFileSync(join(outside, "private.md"), "Outside the project");
@@ -63,7 +63,7 @@ test("S0002R4 rejects a citation through a link outside the project", () => {
     .toThrow("resolves outside");
 });
 
-test("rejects wiki pages outside the wiki through traversal or a link", () => {
+test("S0002R5 rejects wiki pages outside the wiki through traversal or a link", () => {
   symlinkSync(join(project, "docs"), join(project, "aiddbrain/wiki/escape"), "junction");
   expect(() => query(project, { command: "page", link: "../../docs/decisions/Billing%20policy.md" }))
     .toThrow("outside");

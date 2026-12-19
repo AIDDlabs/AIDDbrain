@@ -15,26 +15,7 @@ Next ID: I0013
 
 | ID | Found | Type | Finding |
 |---|---|---|---|
-| I0008 | 2026-12-19 20:23 | implementation | [Skill copies differ](#i0008-skill-copies-differ) |
 | I0012 | 2026-12-19 21:08 | functional | [Deleted sources have no status](#i0012-deleted-sources-have-no-status) |
-
-## I0008 Skill copies differ
-
-- Found: 2026-12-19 20:23
-- Type: implementation
-- References: R0008, S0001
-
-### Finding
-
-Git tracks a copy of the skills in `.agents/skills/`. The copy differs from `skills/`. For example, `.agents/skills/ingest-source/scripts/ingest.test.ts` uses the path `docs/redirect/brief.md`.
-
-### Expected
-
-One source for each skill. An installed copy for a harness is generated from it, or is not tracked in Git.
-
-### Cause
-
-The copy is maintained by hand.
 
 ## I0012 Deleted sources have no status
 

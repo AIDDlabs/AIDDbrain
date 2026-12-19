@@ -29,7 +29,7 @@ beforeEach(() => {
 
 afterEach(() => rmSync(root, { force: true, recursive: true }));
 
-test("S0003R1 S0003R2 S0003R3 previews new, draft, changed, and active documents without a baseline", () => {
+test("SC0015 SC0016 SC0020 S0003R3 previews new, draft, changed, and active documents without a baseline", () => {
   const registry = JSON.stringify({ sources: {
     "docs/Active note.md": { status: "Active" },
     "docs/stable.txt": { status: "Active" },
@@ -52,13 +52,34 @@ test("S0003R1 S0003R2 S0003R3 previews new, draft, changed, and active documents
     newSources: ["docs/draft.md", "docs/new.markdown"],
     changedSources: ["docs/Active note.md"],
     withoutBaseline: ["docs/no-baseline.md"],
+    missingSources: [],
   });
   expect(git("status", "--porcelain")).toEqual(before);
   expect(readFileSync(join(root, "aiddbrain/sources.yaml"), "utf8")).toBe(registry);
   expect(readFileSync(join(root, "docs/Active note.md"), "utf8")).toBe("new\n");
 });
 
-test("S0003R4 rejects unsafe folders, invalid refs, and invalid source registers", () => {
+test("SC0028 S0003R3 reports registered Active sources that no longer exist", () => {
+  const registry = JSON.stringify({ sources: {
+    "docs/Moved Active.md": { status: "Active" },
+    "docs/moved-closed.md": { status: "Closed" },
+    "docs/stable.txt": { status: "Active" },
+    "docs/Further reading/nested.md": { status: "Active" },
+    "other/elsewhere.md": { status: "Active" },
+  } });
+  write("aiddbrain/sources.yaml", registry);
+  const before = git("status", "--porcelain");
+  expect(scan(root, { folder: "docs", baseline: "HEAD" })).toEqual({
+    newSources: ["docs/Active note.md", "docs/closed.md"],
+    changedSources: [],
+    withoutBaseline: [],
+    missingSources: ["docs/Moved Active.md"],
+  });
+  expect(git("status", "--porcelain")).toEqual(before);
+  expect(readFileSync(join(root, "aiddbrain/sources.yaml"), "utf8")).toBe(registry);
+});
+
+test("SC0018 rejects unsafe folders, invalid refs, and invalid source registers", () => {
   symlinkSync(tmpdir(), join(root, "outside"), "junction");
   expect(() => scan(root, { folder: "outside", baseline: "HEAD" })).toThrow("local project folder");
   expect(() => scan(root, { folder: "..", baseline: "HEAD" })).toThrow("relative to the project root");

@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Decidir el estado de las fuentes borradas (I0012) o arreglar las copias de las skills (I0008).
+- Decidir el modelo de las fuentes borradas (I0012): estado nuevo, borrar el registro u otra opción.
 
 BLOCK
 -----
@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- R0011 cerrado, integrado en main y publicado: revise conserva enlaces externos y anclas y sigue rechazando ficheros locales. I0011 resuelto. bun run verify pasa con 28 pruebas.
+- I0008 resuelto, integrado en main y publicado: bun run sync-skills copia skills/ a .agents/skills/ y bun run verify falla si difieren.
 
 QUESTION
 --------

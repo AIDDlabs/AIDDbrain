@@ -28,8 +28,9 @@
     "typecheck": "bun check --strict --target=ESNext --module=Preserve --skipLibCheck --types=bun skills scripts/verify-links.ts src/documentation-catalog.ts",
     "dev": "astro dev",
     "build": "astro build",
-    "verify": "bun run typecheck && bun test skills && bun scripts/verify-links.ts && bun run build && bun scripts/verify-site.mjs",
-    "release": "bun run verify && bun scripts/release.mjs && git push origin gh-pages"
+    "verify": "bun run typecheck && bun test skills && bun scripts/sync-skills.mjs --check && bun scripts/verify-links.ts && bun run build && bun scripts/verify-site.mjs",
+    "release": "bun run verify && bun scripts/release.mjs && git push origin gh-pages",
+    "sync-skills": "bun scripts/sync-skills.mjs"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",

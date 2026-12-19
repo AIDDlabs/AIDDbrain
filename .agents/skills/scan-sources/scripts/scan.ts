@@ -4,7 +4,8 @@ import { isAbsolute, relative, resolve, sep } from "node:path";
 
 type Status = "Draft" | "Active" | "Closed";
 type Request = { folder: string; baseline: string };
-type Report = { newSources: string[]; changedSources: string[]; withoutBaseline: string[] };
+type Report = { newSources: string[]; changedSources: string[]; withoutBaseline: string[]; missingSources: string[] };
+type Registration = { source: string; status: Status };
 
 function mapping(value: unknown): Record<string, unknown> {
   const valid = value !== null && typeof value === "object" && !Array.isArray(value);
@@ -16,8 +17,8 @@ function pathKey(path: string) {
   return sep === "\\" ? path.toLowerCase() : path;
 }
 
-function readStatuses(root: string) {
-  const statuses = new Map<string, Status>();
+function readRegister(root: string) {
+  const statuses = new Map<string, Registration>();
   const path = resolve(root, "aiddbrain", "sources.yaml");
   const file = lstatSync(path, { throwIfNoEntry: false });
   if (!file) return statuses;
@@ -31,7 +32,7 @@ function readStatuses(root: string) {
     const key = pathKey(source);
     const duplicate = statuses.has(key);
     if (duplicate) throw new Error("Duplicate path in the source register.");
-    statuses.set(key, status);
+    statuses.set(key, { source, status });
   }
   return statuses;
 }
@@ -79,6 +80,18 @@ function documentFiles(path: string) {
     .sort();
 }
 
+function missingSources(root: string, prefix: string, register: Map<string, Registration>) {
+  const missing: string[] = [];
+  for (const { source, status } of register.values()) {
+    const active = status === "Active";
+    const inFolder = pathKey(source).startsWith(pathKey(prefix)) && !source.slice(prefix.length).includes("/");
+    const exists = Boolean(lstatSync(resolve(root, source), { throwIfNoEntry: false }));
+    const isMissing = active && inFolder && !exists;
+    if (isMissing) missing.push(source);
+  }
+  return missing.sort();
+}
+
 function normalized(content: Buffer) {
   return content.toString("latin1").replace(/\r\n/g, "\n");
 }
@@ -97,11 +110,11 @@ export function scan(project: string, request: Request): Report {
   const correctRoot = pathKey(realpathSync(gitRoot)) === pathKey(root);
   if (!correctRoot) throw new Error("Run the scan from the Git project root.");
   const baseline = blobs(root, { baseline: request.baseline, folder: folder.prefix.slice(0, -1) });
-  const statuses = readStatuses(root);
-  const report: Report = { newSources: [], changedSources: [], withoutBaseline: [] };
+  const register = readRegister(root);
+  const report: Report = { newSources: [], changedSources: [], withoutBaseline: [], missingSources: [] };
   for (const name of documentFiles(folder.path)) {
     const source = folder.prefix + name;
-    const status = statuses.get(pathKey(source));
+    const status = register.get(pathKey(source))?.status;
     const closed = status === "Closed";
     if (closed) continue;
     const active = status === "Active";
@@ -114,6 +127,7 @@ export function scan(project: string, request: Request): Report {
       if (differs) report.changedSources.push(source);
     }
   }
+  report.missingSources = missingSources(root, folder.prefix, register);
   return report;
 }
 
