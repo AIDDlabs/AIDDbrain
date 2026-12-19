@@ -8,11 +8,11 @@ Conserva los mensajes del usuario hasta que se resuelvan.
 
 LAST
 ----
-- R0008 pasos 1 y 5: se movieron los documentos a la estructura de AIDDbook 0.10.0 y se actualizaron las citas de la wiki. Las skills no pudieron reparar las citas movidas (tres hallazgos en R0008). bun run verify pasa con 21 pruebas y enlaces en 36 documentos.
+- R0008 paso 2: AGENTS, README, Brief, Blueprint, Playbook y Roadmap siguen las plantillas de AIDDbook v0.10.0. bun run verify pasa.
 
 NEXT
 ----
-- R0008 paso 2: aplicar las plantillas de AIDDbook v0.10.0 a AGENTS, README, Brief, Blueprint, Playbook y Roadmap.
+- R0008 paso 3: formato de notas de sesión, ISSUELOG.md con los hallazgos de R0008. Después, paso 4 (Specs y Features) y nueva ingesta de la wiki.
 
 BLOCK
 -----
@@ -20,4 +20,5 @@ BLOCK
 
 QUESTION
 --------
-- No hay preguntas pendientes.
+- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas o borradas?
+- DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot.

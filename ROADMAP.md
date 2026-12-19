@@ -1,12 +1,25 @@
-# AIDDbrain — Roadmap
+# AIDDbrain roadmap
 
-| Milestone | Completion check |
-| --- | --- |
-| 1. Answer a question from one source | A user completes the [MVP workflow](docs/product/product.brief.md#minimum-viable-product) and verifies the answer against the original document. |
-| 2. Keep the wiki current | A scan finds a change to an active source. After ingestion, the wiki reflects the change. The scan skips closed sources. |
-| 3. Review the wiki | A review identifies conflicting statements and broken references and points the user to the affected pages. |
-| 4. Explain a topic | A user requests an explainer based on wiki knowledge and opens it from the Explorer. |
+> See which goals the team plans to meet for AIDDbrain.
 
-The MVP scope is agreed. Milestones 2 through 4 are proposed.
+Milestone 1, answer a question from one source, has verified Specs: [S0001](docs/programming/specs/S0001.ingest-source.spec.md) and [S0002](docs/programming/specs/S0002.answer-from-wiki.spec.md).
+A user completes the [MVP workflow](docs/product/product.brief.md#minimum-viable-product) and verifies the answer against the original document.
 
-The first Request for milestone 1 is [Add a source to the wiki](docs/process/requests/archive/R0001.ingest-source.request.md).
+## Now
+
+### Keep the wiki current
+
+- Capability: A scan finds new sources and changes to active sources and ingests them. The scan skips closed sources. See [S0003](docs/programming/specs/S0003.scan-sources.spec.md).
+- Success measure: A scan finds a change to an active source. After ingestion, the wiki reflects the change.
+
+## Next
+
+### Review the wiki
+
+Evaluate a review that identifies conflicting statements and broken references and points the user to the affected pages.
+
+## Later
+
+### Explain a topic
+
+Investigate explainers that use wiki knowledge and that a user opens from the Explorer.

@@ -1,5 +1,9 @@
 # AIDDbrain — Glossary
 
+> Use these definitions for the terms in AIDDbrain.
+
+Read the [Brief](product.brief.md) for the product context.
+
 ## Knowledge
 
 | Term | Definition |

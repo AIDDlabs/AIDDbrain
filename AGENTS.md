@@ -1,19 +1,24 @@
 # AIDDbrain — Agent instructions
 
-Use this directory to find the documents that apply to your task.
+> Follow these rules when you work on AIDDbrain.
 
-## Document directory
+## Before you start
 
-- [Brief](docs/product/product.brief.md). Product purpose, scope, and success criteria.
-- [Blueprint](docs/programming/programming.blueprint.md). Architecture, implementation limits, and safety.
-- [Playbook](docs/process/process.playbook.md). How to make, verify, and release changes.
-- [Glossary](docs/product/glossary.md) and [Data model](docs/product/domain.diagram.md). Domain terms, entities, and relationships.
-- [README](README.md) and [Roadmap](ROADMAP.md). Product use and planned work.
-- [AIDDbook](https://github.com/AIDDlabs/AIDDbook). AIDD framework and Spec-anchored SDLC.
-- [Session notes](docs/process/session.notes.txt). Current work, next step, and open issues.
+- Read the [session notes](docs/process/session.notes.txt). Add each next action to NEXT as soon as it is known. See the [Playbook](docs/process/process.playbook.md#session-records) for the other sections.
+- Check the [product scope](docs/product/product.brief.md#scope) in the Brief.
+- Review the [architecture](docs/programming/programming.blueprint.md#architecture) in the Blueprint.
+- Follow the user's instructions for the [change path](docs/process/process.playbook.md#change-paths).
 
-## General rules
+## Project rules
 
-- Use ASD-STE100 (Simplified Technical English) for all project documentation and instructions. Write discussion and session notes in Spanish.
-- Follow the [Playbook](docs/process/process.playbook.md) for all changes. Use the terms in the [Glossary](docs/product/glossary.md).
+- Write all documents and instructions in English ASD-STE100 (Simplified Technical English). Write discussions and session notes in Spanish.
+- Use the terms in the [Glossary](docs/product/glossary.md).
+- Keep changes within the scope in the Brief. Follow the system requirements in the [Blueprint](docs/programming/programming.blueprint.md#requirements).
 - Get the project owner's approval before a significant scope or architecture change, a contract or data format change, or a commit, push, or publication.
+
+<!-- Add a document only when a change needs it. See the catalog at https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html. -->
+<!-- Get its template from https://github.com/AIDDlabs/AIDDbook/tree/v0.10.0/examples/templates. Link the new document from the applicable foundation document. -->
+
+## Verification
+
+Run `bun run verify`. Report the changes, the verification results, the assumptions, and the open issues.

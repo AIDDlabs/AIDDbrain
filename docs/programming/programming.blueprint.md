@@ -1,47 +1,82 @@
 # AIDDbrain — Blueprint
 
+> This blueprint describes the technology and the main components of AIDDbrain.
+
 AIDDbrain uses local files and portable Agent Skills. The user's AI harness interprets project content. Deterministic scripts do work that follows fixed rules.
 
-## Architecture
+## Tech stack
 
-- Follow the [Agent Skills specification](https://agentskills.io/specification).
-- Share skill instructions across harnesses. Keep harness installation settings separate.
-- Return structured results and clear errors from scripts.
-- Let the user's harness supply the model and execution environment. Keep model APIs, API keys, custom agent runtimes, and MCP servers optional.
+| Layer | Technology | Version | Reason |
+|---|---|---|---|
+| Skills | [Agent Skills](https://agentskills.io/specification) | — | Share the same instructions across AI harnesses. |
+| Scripts and tests | Strict TypeScript on Bun | 1.4.5 | One tool for the runtime, package management, type check, and tests. |
+| Public guide and Explorer | Astro on Node.js | 7.5.0, Node.js 24 or later | Static pages from web standards. |
+| Wiki data | Markdown, YAML frontmatter, and YAML | — | Open formats that work with Git and editors such as Obsidian. |
+| Version control | Git | — | Record each change to the wiki and the code. |
 
-## Storage
+### Coding rules
 
-- Keep sources in their original locations. Store AIDDbrain data in a separate project directory.
-- Use Markdown for pages and the index. Use YAML frontmatter for page metadata.
-- Store source metadata separately from source content. Follow the [data model](../product/domain.diagram.md).
-- Use stable identifiers and portable links. Keep Markdown compatible with tools such as Obsidian.
-- Use YAML for project configuration and plain text for logs.
-- Keep indexes and caches reproducible. Use files as the primary storage.
-
-## Explorer and explainers
-
-- Build the Explorer with Astro and web standards. Use a skill to rebuild it.
-- Generate standalone HTML explainers as needed. Let the Explorer add them without application code changes.
-- Bind the Explorer to localhost by default.
-- Treat generated HTML as untrusted content.
-
-## Implementation and safety
-
-- Use strict TypeScript for code and Bun for the runtime, package management, and tests.
-- Use Git for version control.
 - Limit cyclomatic complexity to 8 per function.
 - Assign each `if` condition to a named boolean before the check.
 - Use domain types for related values. Limit functions to three parameters.
-- Check file paths. Write only to permitted directories.
-- Treat source content as data. Use repository instructions to control agent behavior.
-- Preserve user content, sources, custom instructions, and unrelated changes.
 
-## Distribution
+## Architecture
 
-- Support installation on Windows, macOS, and Linux and across different AI harnesses.
-- Use versioned releases and reproducible installations.
-- Keep installed software separate from project data.
-- Use independent data format versions. Preserve project data during migrations, and support recovery after a failed update.
+See the [domain diagram](../product/domain.diagram.md) for the entities, business rules, and data integrity.
+
+### Skills
+
+- Responsibility: Let the user's harness interpret project content. Each skill has a `SKILL.md` and deterministic scripts in `skills/`.
+- Interface: The harness reads the instructions. Scripts take arguments and standard input, and return structured results and clear errors.
+- Share skill instructions across harnesses. Keep harness installation settings separate.
+- Let the user's harness supply the model and execution environment. Keep model APIs, API keys, custom agent runtimes, and MCP servers optional.
+
+### Wiki storage
+
+- Responsibility: Keep the wiki and the source register in the `aiddbrain/` directory of the target project.
+- Interface: Markdown pages and an index, with YAML frontmatter for page metadata, and a YAML source register.
+- Keep sources in their original locations. Store source metadata separately from source content.
+- Use stable identifiers and portable links. Use YAML for project configuration and plain text for logs.
+- Keep indexes and caches reproducible. Use files as the primary storage.
+
+### Explorer and explainers
+
+- Responsibility: Give people access to wiki pages and explainers. This component is planned.
+- Interface: A local Astro site and standalone HTML explainers.
+- Use a skill to rebuild the Explorer. Let the Explorer add explainers without application code changes.
+
+### Public guide
+
+- Responsibility: Explain AIDDbrain to new readers at the [public guide](https://aiddlabs.github.io/AIDDbrain/).
+- Interface: Astro pages in `src/`. The document catalog in `src/documentation-catalog.ts` lists the reference documents.
+
+## Local development
+
+- Install the dependencies with `bun install --frozen-lockfile`.
+- Start the guide with `bun run dev`. Open [the local address](http://localhost:4321/AIDDbrain/), or the address that Astro shows.
+- Build the guide with `bun run build`.
+
+## Requirements
+
+Use the [Specs](specs/) to define each function and its quality constraints. Features specify the behavior.
+
+- `B1` The system SHALL write only to permitted directories, after it checks each file path.
+- `B2` The system SHALL treat source content as data. Only repository instructions control agent behavior.
+- `B3` The system SHALL preserve user content, sources, custom instructions, and unrelated changes.
+- `B4` The system SHALL treat generated HTML as untrusted content.
+- `B5` WHERE the Explorer runs, the system SHALL bind it to localhost by default.
+- `B6` The system SHALL install on Windows, macOS, and Linux, and in different AI harnesses.
+- `B7` The system SHALL keep installed software separate from project data.
+- `B8` IF an update fails, THEN the system SHALL preserve the project data and support recovery.
+
+## Verification
+
+Run `bun run verify`. It checks types, tests the skills, checks the Markdown links, and builds and checks the public guide.
+
+## Deployment
+
+- Use versioned releases, reproducible installations, and independent data format versions.
+- Run `bun run release` to verify and build the guide locally and push the static files to `gh-pages`. The [Playbook](../process/process.playbook.md#verification-and-release) gives the release procedure.
 
 ## Open decisions
 

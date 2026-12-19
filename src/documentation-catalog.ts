@@ -34,7 +34,7 @@ export const documentationGroups: readonly DocumentationGroup[] = [
         summary: 'Describes the architecture, local storage, and Agent Skills. It also states the implementation and distribution rules.',
       },
       {
-        title: 'Data model',
+        title: 'Domain',
         path: 'docs/product/domain.diagram.md',
         summary: 'Shows how sources, topics, pages, citations, the index, and explainers relate. It also lists the information that the wiki must preserve.',
       },

@@ -79,6 +79,10 @@ typography:
 
 # ABdesignSystem
 
+> Use these rules for the visual identity of AIDDbrain documents, diagrams, and explainers.
+
+Read the [Brief](product.brief.md) for the product context.
+
 ## Overview
 
 Use this visual identity for ABdesignSystem documents and diagrams. Use dark surfaces and clear labels. Blue marks what the reader can act on. Green marks what is important.

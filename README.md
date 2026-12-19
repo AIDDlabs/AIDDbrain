@@ -1,21 +1,33 @@
 # AIDDbrain
 
+> AIDDbrain helps AI agents and people to answer project questions from a living wiki, with citations to the original documents.
+
 AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in your AI harness to maintain the wiki and answer questions with citations. Read the wiki in any Markdown editor.
+The current skills ingest sources, scan for changes, and answer questions. Wiki review and explainers are planned in the [roadmap](ROADMAP.md).
 
 [Read the public guide](https://aiddlabs.github.io/AIDDbrain/)
 
-## Current workflow
+## Use the skills
 
 1. Use [ingest-source](skills/ingest-source/SKILL.md) to add or update one project document.
 2. Use [scan-sources](skills/scan-sources/SKILL.md) with a project folder and a Git reference to ingest new documents and changes to active sources. Request a preview to list candidates.
 3. Use [answer-from-wiki](skills/answer-from-wiki/SKILL.md) to ask a question and follow the citation to the original source.
 
-## Project references
+## Get started
 
-- [Brief](docs/product/product.brief.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
-- [Blueprint](docs/programming/programming.blueprint.md) · [Glossary](docs/product/glossary.md) · [Data model](docs/product/domain.diagram.md)
-- [Playbook](docs/process/process.playbook.md) · [Local verification](docs/process/process.playbook.md#set-up-local-verification) · [Web publication](docs/process/process.playbook.md#publish-the-guide)
-- [AIDDbook](https://github.com/AIDDlabs/AIDDbook) · [Interactive explainers](https://aiddlabs.github.io/AIDDbook/)
+1. Install Bun 1.4.5 and Node.js 24 or later.
+2. Run `bun install --frozen-lockfile`.
+3. Run `bun run dev`.
+4. Check that [the local guide](http://localhost:4321/AIDDbrain/) opens. If Astro selects another port, use the address it shows.
+
+## Project documents
+
+- Read the [Brief](docs/product/product.brief.md) for the product scope.
+- See the [Blueprint](docs/programming/programming.blueprint.md) for the system design.
+- Follow the [Playbook](docs/process/process.playbook.md) to make a change.
+- See [AGENTS.md](AGENTS.md) for agent instructions.
+- See the [Changelog](CHANGELOG.md) for released changes.
+- See [AIDDbook](https://github.com/AIDDlabs/AIDDbook) and its [interactive explainers](https://aiddlabs.github.io/AIDDbook/) for the AIDD framework.
 
 ## Links
 
