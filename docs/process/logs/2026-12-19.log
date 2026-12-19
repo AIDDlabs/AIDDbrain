@@ -25,3 +25,4 @@
 21:13 INFO  Use the skill directory in the answer-from-wiki commands. Document the skill copy in the Blueprint.
 21:13 WARN  Fast-forward main to 158e0e8 (I0008) and push to origin with owner approval. Delete the merged branch.
 21:15 INFO  Design session for I0012 with the owner. Record the decisions and two open questions in R0012 (draft).
+21:18 INFO  Second design session for R0012. Test older skills with a Removed record: the scan stops before it writes, the ingestion keeps the record. Record three decisions and close the open questions.

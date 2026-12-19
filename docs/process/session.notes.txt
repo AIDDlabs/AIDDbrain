@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Implementar R0012 (fuentes Removed) cuando el propietario lo pida. Antes, responder sus dos preguntas abiertas: versión del formato de sources.yaml y confirmación antes de quitar frases.
+- Implementar R0012 (fuentes Removed) cuando el propietario lo pida. Ya no tiene preguntas abiertas.
 
 BLOCK
 -----
@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- Sesión de diseño de I0012: decisiones guardadas en R0012 (draft). Estado Removed, campo removes en revise, Removed solo al quitar la última cita, Closed incluidas, Roadmap ampliado.
+- Segunda sesión de diseño de R0012: sin versión de formato (las skills antiguas no dañan datos), un plan y una confirmación por fuente retirada, el scan solo avisa.
 
 QUESTION
 --------
