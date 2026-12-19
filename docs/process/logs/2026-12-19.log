@@ -5,3 +5,4 @@
 20:31 INFO  R0008 step 5: update three wiki citations and three registry keys manually. Keep the Active status.
 20:31 INFO  Update the S0001R2 redirect test to the moved Brief path. Verify types, 21 tests, links in 36 documents, the build, and the guide.
 20:34 INFO  R0008 step 2: apply the AIDDbook v0.10.0 templates to AGENTS, README, Brief, Blueprint, Playbook, and Roadmap. Add purpose statements to the other product documents. Verify types, 21 tests, links in 36 documents, the build, and the guide.
+20:49 INFO  R0008 step 3: apply the session notes template. Create ISSUELOG.md with findings I0008 to I0011. Remove merge conflict markers from R0004, R0005, and R0006.

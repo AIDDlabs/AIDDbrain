@@ -1,24 +1,21 @@
 Session notes
-==============
+=============
 
-Lee este fichero al iniciar la sesión.
-Actualízalo después de cada trabajo importante, cuando el usuario lo pida y al cerrar la sesión.
-Escribe un solo punto por sección.
-Conserva los mensajes del usuario hasta que se resuelvan.
-
-LAST
-----
-- R0008 paso 2: AGENTS, README, Brief, Blueprint, Playbook y Roadmap siguen las plantillas de AIDDbook v0.10.0. bun run verify pasa.
+Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- R0008 paso 3: formato de notas de sesión, ISSUELOG.md con los hallazgos de R0008. Después, paso 4 (Specs y Features) y nueva ingesta de la wiki.
+- R0008 paso 4: adaptar S0001–S0004 y F0001–F0004 al contrato de Specs de AIDDbook 0.10.0. Después, nueva ingesta de la wiki y cierre de R0008.
 
 BLOCK
 -----
-- No hay bloqueos registrados.
+- Ninguno.
+
+LAST
+----
+- R0008 paso 3: notas con el formato de la plantilla e ISSUELOG.md con I0008–I0011. Se quitaron marcadores de conflicto que la fusión dejó en R0004–R0006 (también en origin/main).
 
 QUESTION
 --------
-- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas o borradas?
-- DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot.
+- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas o borradas (I0009, I0010)?
+- DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot. ¿Se adapta?

@@ -54,4 +54,4 @@ To release, after the owner approves:
   If nobody gave a next action, use unfinished work, an open finding, or the current goal in the [roadmap](../../ROADMAP.md).
   Before you stop, move completed work to LAST.
 - [Daily log](logs/): Record what you did and the evidence in `docs/process/logs/YYYY-MM-DD.log`. Use `INFO`, `WARN`, or `ERROR`.
-- Issue log: Record open problems in `ISSUELOG.md`. Remove each one after its fix passes verification.
+- [Issue log](../../ISSUELOG.md): Record open problems. Remove each one after its fix passes verification.
