@@ -1,6 +1,6 @@
 {
   "name": "aiddbrain",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "A living knowledge base for AI-driven software development.",
   "private": true,
   "packageManager": "bun@1.4.5",
@@ -25,10 +25,10 @@
     "explainers"
   ],
   "scripts": {
-    "typecheck": "bun check --strict --target=ESNext --module=Preserve --skipLibCheck --types=bun skills",
+    "typecheck": "bun check --strict --target=ESNext --module=Preserve --skipLibCheck --types=bun skills scripts/verify-links.ts src/documentation-catalog.ts",
     "dev": "astro dev",
     "build": "astro build",
-    "verify": "bun run typecheck && bun test skills && bun run build && bun scripts/verify-site.mjs",
+    "verify": "bun run typecheck && bun test skills && bun scripts/verify-links.ts && bun run build && bun scripts/verify-site.mjs",
     "release": "bun run verify && bun scripts/release.mjs && git push origin gh-pages"
   },
   "devDependencies": {

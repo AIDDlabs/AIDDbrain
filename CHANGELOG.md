@@ -2,15 +2,19 @@
 
 ## Unreleased
 
+## 0.5.4 - 2026-12-13
+
 ### Added
 
 - Add a public guide with a sample wiki workflow and a local release command for GitHub Pages.
+- Include project-local copies of the three skills so Codex can use them in this repository.
 
 ### Changed
 
 - Align the public guide with AIDDbook. Use the same navigation and footer layout, and let readers select a light or dark theme.
 - Add a Documentation explainer with a summary and source link for each reference. Link back to the home page from the menu and the brand.
 - Keep the public guide menu centered on wide screens and place the repository link in the footer. Let readers skip to the main content with the keyboard.
+- Use one catalog for the Documentation page and its link checks.
 
 ### Documentation
 
@@ -18,6 +22,7 @@
 - Document the `failed` cycle status for changes that end with unmet verification criteria.
 - Add the `test` type for Requests and Specs that improve coverage of existing behavior.
 - Link to AIDDbook for the AIDD framework and explainers.
+- Simplify the README and Playbook. Archive closed Intents and use `related` to record the cycle history in each Spec.
 
 ## 0.5.3 - 2026-12-05
 

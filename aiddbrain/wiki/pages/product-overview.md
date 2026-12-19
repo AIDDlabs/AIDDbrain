@@ -5,7 +5,7 @@ topic: product-overview
 
 # Product overview
 
-AIDDbrain uses skills to maintain a local Markdown wiki from project documents. People can read the wiki in a Markdown editor. Use the README to find the project documentation and read the design principles. [AIDDbrain README](../../../README.md)
+AIDDbrain uses skills to maintain a local Markdown wiki from project documents. People can read the wiki in a Markdown editor. Use the README to find the current workflow and project references. [AIDDbrain README](../../../README.md)
 
 ## Current workflow
 
