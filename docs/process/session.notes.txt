@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Integrar fix/r0009-report-missing-sources en main y hacer push, con aprobación del propietario. Después, I0010 (reparar citas a fuentes movidas).
+- Integrar fix/r0010-repair-moved-citations en main y hacer push, con aprobación del propietario. Después, I0011 (enlaces externos en revise), que sigue bloqueando dos páginas de la wiki.
 
 BLOCK
 -----
@@ -13,9 +13,9 @@ BLOCK
 
 LAST
 ----
-- R0009 cerrado: el scan informa en missingSources de las fuentes Active registradas que ya no existen. I0009 resuelto. bun run verify pasa con 22 pruebas.
+- R0010 cerrado: revise acepta replaces y mueve el registro de una fuente movida. I0010 resuelto; I0012 abierto para fuentes borradas. bun run verify pasa con 26 pruebas.
 
 QUESTION
 --------
-- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas o borradas (I0010)?
+- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas (ya resuelto) y borradas (I0012)?
 - DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot. ¿Se adapta?

@@ -13,4 +13,6 @@ Read the original documents behind the relevant citations. Write a short Markdow
 
 Publish the body with `bun "<script>" revise "<source>" "<topic>" "<title>"`. Send a UTF-8 JSON object on standard input with `previousBody` and `body` string fields. The previous body is the exact text after the closing frontmatter delimiter and its line ending. Use an empty string for a new page. Preserve line endings when capturing the previous body. The script validates citations, rejects stale revisions, and updates the page, index, and source registry. If the page changed, read it again before revising.
 
+When a cited source moved, select the source at its new path. Replace the old citations with citations to the new path, and add the field `replaces` with the list of old project-relative paths. The script accepts an old path only if it has no file and has a record in the source registry. It moves that record to the new path. If the page cites a missing source that is not in `replaces`, the script names it in its error. Ask the user for the new path when you cannot identify it.
+
 Report what the reader can now find, the page path, and the source status. Leave publication to the script.

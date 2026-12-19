@@ -9,15 +9,15 @@
 <!-- After the fix passes verification, record the fix and the checks in the daily log. -->
 <!-- Then remove the row and the section. -->
 
-Next ID: I0012
+Next ID: I0013
 
 ## Index
 
 | ID | Found | Type | Finding |
 |---|---|---|---|
 | I0008 | 2026-12-19 20:23 | implementation | [Skill copies differ](#i0008-skill-copies-differ) |
-| I0010 | 2026-12-19 20:31 | functional | [Revision fails on a moved source](#i0010-revision-fails-on-a-moved-source) |
 | I0011 | 2026-12-19 20:31 | functional | [Revision rejects external links](#i0011-revision-rejects-external-links) |
+| I0012 | 2026-12-19 21:08 | functional | [Deleted sources have no status](#i0012-deleted-sources-have-no-status) |
 
 ## I0008 Skill copies differ
 
@@ -37,24 +37,6 @@ One source for each skill. An installed copy for a harness is generated from it,
 
 The copy is maintained by hand.
 
-## I0010 Revision fails on a moved source
-
-- Found: 2026-12-19 20:31
-- Type: functional
-- References: R0008, S0001, F0001
-
-### Finding
-
-`ingest-source revise` failed with `ENOENT` when the previous page body cited a source that moved. The skill cannot repair the citation.
-
-### Expected
-
-The revision can replace a citation to a source that no longer exists with a citation to its new location.
-
-### Cause
-
-The script resolves every source in the previous body to check that the revision keeps them. A missing source makes the check fail.
-
 ## I0011 Revision rejects external links
 
 - Found: 2026-12-19 20:31
@@ -63,7 +45,7 @@ The script resolves every source in the previous body to check that the revision
 
 ### Finding
 
-`ingest-source revise` rejected the pages `repository-maintenance` and `visual-design`, because they contain `https://` links.
+`ingest-source revise` rejected the pages `repository-maintenance` and `visual-design`, because they contain `https://` links. Since R0010, the error reports the link as a missing source, for example `aiddbrain/wiki/pages/https:/github.com/...`.
 
 ### Expected
 
@@ -72,3 +54,21 @@ The revision keeps external links as links. Only project paths are sources.
 ### Cause
 
 The citation pattern in `ingest.ts` matches all Markdown links. The script resolves each link as a project path.
+
+## I0012 Deleted sources have no status
+
+- Found: 2026-12-19 21:08
+- Type: functional
+- References: R0010, S0001, S0003
+
+### Finding
+
+When the project deletes an Active source without a new path, the scan reports it as missing. No skill can remove its citations or its register record. `Closed` does not apply, because a closed source stays in its original location.
+
+### Expected
+
+The user can remove the citations to a deleted source and record the deletion in the source register.
+
+### Cause
+
+The source status model has no value for a source that no longer exists.

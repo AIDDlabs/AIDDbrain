@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ingest, inspect } from "./ingest";
 
@@ -98,4 +98,68 @@ test("SC0006 S0001R8 restores the page and preserves the Draft record when publi
   expect(readFileSync(page)).toEqual(oldPage);
   expect(readFileSync(index)).toEqual(oldIndex);
   expect(readFileSync(metadata, "utf8")).toBe(oldMetadata);
+});
+
+const moved = "docs/policies/Billing policy.md";
+const oldLink = "../../../docs/Billing%20policy.md";
+const newLink = "../../../docs/policies/Billing%20policy.md";
+
+function pageBody() {
+  const content = readFileSync(page, "utf8");
+  return content.slice(/^---\r?\n[\s\S]*?\r?\n---\r?\n/.exec(content)![0].length);
+}
+
+function moveSource() {
+  record();
+  mkdirSync("docs/policies");
+  renameSync(source, moved);
+  const previousBody = pageBody();
+  return { previousBody, body: previousBody.replace(oldLink, newLink) };
+}
+
+function revise(path: string, revision: { previousBody: string; body: string; replaces?: string[] }) {
+  return ingest(path, { ...billingDecision, revision });
+}
+
+function snapshot() {
+  return [readFileSync(page, "utf8"), readFileSync(index, "utf8"), readFileSync(metadata, "utf8")];
+}
+
+test("SC0029 moves the citation and the register record to the new source path", () => {
+  const revision = moveSource();
+  const result = revise(moved, { ...revision, replaces: [source] });
+  expect(result.status).toBe("Active");
+  expect(readFileSync(page, "utf8")).toContain(newLink);
+  expect(readFileSync(page, "utf8")).not.toContain(oldLink);
+  expect(Bun.YAML.parse(readFileSync(metadata, "utf8"))).toEqual({ sources: { [moved]: { status: "Active" } } });
+});
+
+test("SC0030 S0001R6 rejects a missing cited source that the revision does not replace", () => {
+  const revision = moveSource();
+  const before = snapshot();
+  expect(() => revise(moved, revision)).toThrow(source);
+  expect(() => revise(moved, { ...revision, body: revision.previousBody })).toThrow(source);
+  expect(snapshot()).toEqual(before);
+});
+
+test("S0001R6 rejects a dropped existing source and a stale page", () => {
+  record();
+  writeFileSync("docs/receipts.md", "Issue a receipt after payment.");
+  ingest("docs/receipts.md", { ...billingDecision, text: "Issue a receipt after payment." });
+  const previousBody = pageBody();
+  const before = snapshot();
+  const withoutReceipts = previousBody.split("\n").filter(line => !line.includes("receipts.md")).join("\n");
+  expect(() => revise(source, { previousBody, body: withoutReceipts })).toThrow("preserve existing sources");
+  expect(() => revise(source, { previousBody: previousBody + "x", body: previousBody })).toThrow("has changed");
+  expect(snapshot()).toEqual(before);
+});
+
+test("S0001R9 rejects an existing, outside, or unregistered replaced path", () => {
+  const revision = moveSource();
+  writeFileSync("docs/other.md", "Other");
+  const before = snapshot();
+  expect(() => revise(moved, { ...revision, replaces: [source, "docs/other.md"] })).toThrow("replaces");
+  expect(() => revise(moved, { ...revision, replaces: [source, "../outside.md"] })).toThrow("replaces");
+  expect(() => revise(moved, { ...revision, replaces: [source, "docs/unknown.md"] })).toThrow("replaces");
+  expect(snapshot()).toEqual(before);
 });

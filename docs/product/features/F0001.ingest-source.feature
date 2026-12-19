@@ -56,3 +56,18 @@ Feature: Source ingestion
       | omits an existing citation      |
       | cites a file outside the project |
       | uses an outdated previous body  |
+
+  @SC0029
+  Scenario: Repair a citation to a moved source
+    Given a topic page cites an Active source
+    And the source moved to a new path in the project
+    When a revision cites the new path and replaces the old path
+    Then the page cites the source at its new path
+    And the source register has an Active record for the new path only
+
+  @SC0030
+  Scenario: Reject a revision that keeps a citation to a missing source
+    Given a topic page cites a source that moved
+    When a revision cites the new path but does not replace the old path
+    Then ingestion rejects the revision and names the missing path
+    And the page and the source register stay unchanged
