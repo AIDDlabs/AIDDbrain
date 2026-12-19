@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Report registered Active sources that no longer exist in a scan, so that you can repair the wiki after a source moves or the project deletes it.
+
 ### Changed
 
 - Organize the project documents in the AIDDbook 0.10.0 layout: `docs/product/`, `docs/programming/`, and `docs/process/`. Replace Intents with Requests.

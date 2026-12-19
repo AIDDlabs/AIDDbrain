@@ -16,7 +16,6 @@ Next ID: I0012
 | ID | Found | Type | Finding |
 |---|---|---|---|
 | I0008 | 2026-12-19 20:23 | implementation | [Skill copies differ](#i0008-skill-copies-differ) |
-| I0009 | 2026-12-19 20:31 | functional | [Scan ignores moved and deleted sources](#i0009-scan-ignores-moved-and-deleted-sources) |
 | I0010 | 2026-12-19 20:31 | functional | [Revision fails on a moved source](#i0010-revision-fails-on-a-moved-source) |
 | I0011 | 2026-12-19 20:31 | functional | [Revision rejects external links](#i0011-revision-rejects-external-links) |
 
@@ -37,24 +36,6 @@ One source for each skill. An installed copy for a harness is generated from it,
 ### Cause
 
 The copy is maintained by hand.
-
-## I0009 Scan ignores moved and deleted sources
-
-- Found: 2026-12-19 20:31
-- Type: functional
-- References: R0008, S0003, F0003
-
-### Finding
-
-After three registered Active sources moved, `scan-sources` reported them as new sources. It did not report that the registered paths no longer exist.
-
-### Expected
-
-The scan reports each registered source that no longer exists, so that the user can update the wiki and the source register.
-
-### Cause
-
-The scan compares files in the folder with the baseline. It does not check the source register for missing files.
 
 ## I0010 Revision fails on a moved source
 

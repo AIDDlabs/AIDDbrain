@@ -43,3 +43,13 @@ Feature: Scan project sources
     When the user requests a scan preview
     Then the report lists each candidate in its scan group
     And the wiki and source register stay unchanged
+
+  @SC0028
+  Scenario: report a registered source that no longer exists
+    Given an active source and a closed source are registered in a folder
+    And both files were moved out of the folder
+    When the user scans the folder
+    Then the report lists the active source as missing
+    And the report does not list the closed source
+    And the scan does not ingest the missing source
+    And the wiki and source register stay unchanged

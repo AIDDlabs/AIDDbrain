@@ -9,3 +9,7 @@
 20:54 INFO  R0008 step 4: apply the 0.10.0 Spec contract to S0001 to S0004 and F0001 to F0004. Keep quality constraints S0001R6-R8, S0002R5-R6, S0003R3, and S0004R4-R5. Retire behavior requirements. Rename tests to Scenario and constraint IDs. Verify types, 21 tests, links in 37 documents, the build, and the guide.
 20:57 INFO  R0008 close: ingest 7 registered sources into the wiki. ingest-source revise updated 4 pages. Update 2 pages manually because of I0011. Resolve all 8 wiki citations. Restore the released 0.5.4 changelog entries.
 20:57 INFO  R0008 close: verify S0001R6 by direct CLI checks. Set S0001 to S0004 and R0008 to done. Archive R0008.
+20:59 WARN  Fast-forward main to 7fbb82c and push to origin (54ded07..7fbb82c) with owner approval.
+21:03 INFO  R0009: report registered Active sources that no longer exist in the scan group missingSources. Update S0003, F0003 (SC0028), the scan script, its test, and the skill instructions.
+21:03 INFO  R0009: verify types, 22 tests, links in 38 documents, the build, and the guide. Repeat the R0008 move in a temporary worktree: the scan reports the three moved sources as missing.
+21:03 INFO  Fix I0009 and remove it from the issue log. Set S0003 and R0009 to done and archive R0009.

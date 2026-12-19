@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Integrar chore/r0008-adopt-aiddbook-0-10 en main y hacer push, con aprobación del propietario. Después, elegir el siguiente hallazgo del ISSUELOG (I0009–I0011 afectan a la meta actual del Roadmap).
+- Integrar fix/r0009-report-missing-sources en main y hacer push, con aprobación del propietario. Después, I0010 (reparar citas a fuentes movidas).
 
 BLOCK
 -----
@@ -13,9 +13,9 @@ BLOCK
 
 LAST
 ----
-- R0008 cerrado y archivado: AIDDbrain sigue AIDDbook 0.10.0. Wiki actualizada (4 páginas con la skill, 2 a mano por I0011). bun run verify pasa.
+- R0009 cerrado: el scan informa en missingSources de las fuentes Active registradas que ya no existen. I0009 resuelto. bun run verify pasa con 22 pruebas.
 
 QUESTION
 --------
-- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas o borradas (I0009, I0010)?
+- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas o borradas (I0010)?
 - DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot. ¿Se adapta?
