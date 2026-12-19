@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Decidir el modelo de las fuentes borradas (I0012): estado nuevo, borrar el registro u otra opción.
+- Implementar R0012 (fuentes Removed) cuando el propietario lo pida. Antes, responder sus dos preguntas abiertas: versión del formato de sources.yaml y confirmación antes de quitar frases.
 
 BLOCK
 -----
@@ -13,9 +13,8 @@ BLOCK
 
 LAST
 ----
-- I0008 resuelto, integrado en main y publicado: bun run sync-skills copia skills/ a .agents/skills/ y bun run verify falla si difieren.
+- Sesión de diseño de I0012: decisiones guardadas en R0012 (draft). Estado Removed, campo removes en revise, Removed solo al quitar la última cita, Closed incluidas, Roadmap ampliado.
 
 QUESTION
 --------
-- ¿Añadir al Roadmap que "Keep the wiki current" cubra fuentes movidas (ya resuelto) y borradas (I0012)?
 - DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot. ¿Se adapta?

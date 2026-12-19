@@ -23,3 +23,5 @@
 21:12 WARN  Fast-forward main to eed41a5 (R0011) and push to origin (8fe9e59..eed41a5) with owner approval. Delete the merged branch.
 21:13 INFO  Fix I0008 on the Spec-less path. Add bun run sync-skills and a copy check in bun run verify. The check reported 8 different files before the sync and none after it.
 21:13 INFO  Use the skill directory in the answer-from-wiki commands. Document the skill copy in the Blueprint.
+21:13 WARN  Fast-forward main to 158e0e8 (I0008) and push to origin with owner approval. Delete the merged branch.
+21:15 INFO  Design session for I0012 with the owner. Record the decisions and two open questions in R0012 (draft).
