@@ -15,4 +15,4 @@ AIDDbrain uses skills to maintain a local Markdown wiki from project documents. 
 
 See the [AIDDbrain README](../../../README.md) for the current workflow and the [product roadmap](../../../ROADMAP.md) for planned wiki review, explainers, and the Explorer.
 
-Use the README documentation table to find the Playbook for development in this repository.
+Use the project documents list in the README to find the Brief, the Blueprint, and the Playbook.

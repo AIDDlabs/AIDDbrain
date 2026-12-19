@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Cierre de R0008: nueva ingesta de la wiki (repository-maintenance sigue con las reglas antiguas), CHANGELOG, marcar restricciones verificadas, estados done y archivar R0008.
+- Integrar chore/r0008-adopt-aiddbook-0-10 en main y hacer push, con aprobación del propietario. Después, elegir el siguiente hallazgo del ISSUELOG (I0009–I0011 afectan a la meta actual del Roadmap).
 
 BLOCK
 -----
@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- R0008 paso 4: Specs y Features con el contrato de AIDDbook 0.10.0. Requisitos de comportamiento retirados; restricciones de calidad conservadas. Pruebas renombradas a IDs de Scenario. bun run verify pasa.
+- R0008 cerrado y archivado: AIDDbrain sigue AIDDbook 0.10.0. Wiki actualizada (4 páginas con la skill, 2 a mano por I0011). bun run verify pasa.
 
 QUESTION
 --------

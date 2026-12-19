@@ -5,4 +5,4 @@ topic: product-roadmap
 
 # Product roadmap
 
-Use the roadmap to check each milestone against its completion criteria. The agreed MVP covers answering a question from one source and verifying the answer. The proposed milestones cover keeping the wiki current, reviewing it for conflicts and broken links, and opening an explainer from the Explorer. [Milestones and completion checks](../../../ROADMAP.md)
+Use the roadmap to see the current goals and their success measures. Milestone 1, answering a question from one source and verifying the answer, has verified Specs. The current goal is to keep the wiki current with scans of new and changed sources. Next, a review finds conflicting statements and broken references. Later, a user opens an explainer from the Explorer. [Goals and success measures](../../../ROADMAP.md)

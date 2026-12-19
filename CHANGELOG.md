@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Changed
+
+- Organize the project documents in the AIDDbook 0.10.0 layout: `docs/product/`, `docs/programming/`, and `docs/process/`. Replace Intents with Requests.
+- Check the links in all project Markdown documents during verification.
+
+### Documentation
+
+- Use the AIDDbook 0.10.0 change model. Use Scenarios as the behavior contract and EARS requirements only for quality constraints. Record system constraints `B1` to `B8` in the Blueprint.
+- Apply the AIDDbook templates to the foundation documents. Track open findings in the issue log.
+
 ## 0.5.4 - 2026-12-13
 
 ### Added
@@ -18,9 +28,8 @@
 
 ### Documentation
 
-- Use the AIDDbook change model. Store Requests, Specs, and Features in the AIDDbook 0.10.0 folders under `docs/`. Archive verification reports with their Requests.
-- Document the `failed` cycle status for changes that end with unmet verification criteria.
-- Add the `test` type for Requests and Specs that improve coverage of existing behavior.
+- Document the failed closure resolution for changes that end with unmet verification criteria.
+- Add the `test` type for Intents and Specs that improve coverage of existing behavior.
 - Link to AIDDbook for the AIDD framework and explainers.
 - Simplify the README and Playbook. Archive closed Intents and use `related` to record the cycle history in each Spec.
 
