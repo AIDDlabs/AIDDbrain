@@ -1,0 +1,6 @@
+20:24 INFO  Merge origin/main into feat/s0004-i0007. Keep the Request structure in changes/ and the session notes in .aidd/. Verify types, 21 tests, links in 9 documents, the build, and the guide.
+20:26 WARN  Push main to origin (5843d3e..54ded07) with owner approval.
+20:31 INFO  R0008 step 1: move 12 paths to the AIDDbook 0.10.0 layout and rewrite 43 relative links. Fix 5 links that were already broken. Extend verify-links to all Markdown in docs/ and the root documents.
+20:31 ERROR R0008 step 5: scan-sources reports the three moved sources as new and does not report the missing registered sources. ingest-source revise fails on a citation to a moved source and on external links.
+20:31 INFO  R0008 step 5: update three wiki citations and three registry keys manually. Keep the Active status.
+20:31 INFO  Update the S0001R2 redirect test to the moved Brief path. Verify types, 21 tests, links in 36 documents, the build, and the guide.

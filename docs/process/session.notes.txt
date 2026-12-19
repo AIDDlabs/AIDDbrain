@@ -1,0 +1,23 @@
+Session notes
+==============
+
+Lee este fichero al iniciar la sesión.
+Actualízalo después de cada trabajo importante, cuando el usuario lo pida y al cerrar la sesión.
+Escribe un solo punto por sección.
+Conserva los mensajes del usuario hasta que se resuelvan.
+
+LAST
+----
+- R0008 pasos 1 y 5: se movieron los documentos a la estructura de AIDDbook 0.10.0 y se actualizaron las citas de la wiki. Las skills no pudieron reparar las citas movidas (tres hallazgos en R0008). bun run verify pasa con 21 pruebas y enlaces en 36 documentos.
+
+NEXT
+----
+- R0008 paso 2: aplicar las plantillas de AIDDbook v0.10.0 a AGENTS, README, Brief, Blueprint, Playbook y Roadmap.
+
+BLOCK
+-----
+- No hay bloqueos registrados.
+
+QUESTION
+--------
+- No hay preguntas pendientes.

@@ -33,6 +33,6 @@ AIDDbrain keeps project knowledge current. AI agents use it to answer questions 
 
 ## Project principles
 
-- Use [domain terms and relationships](data-model.md) for knowledge, sources, and explainers.
+- Use [domain terms and relationships](domain.diagram.md) for knowledge, sources, and explainers.
 - Use open formats and Git to record changes.
 - Keep the system simple. Use only the infrastructure that the project needs.

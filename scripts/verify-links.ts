@@ -50,9 +50,11 @@ async function verifyLink(root: string, document: string, href: string) {
 }
 
 const root = realpathSync(process.cwd());
-const documents = ["README.md", "docs/process.playbook.md", "aiddbrain/wiki/index.md"];
-for (const page of new Bun.Glob("aiddbrain/wiki/pages/**/*.md").scanSync({ cwd: root })) {
-  documents.push(page);
+const documents = ["AGENTS.md", "CHANGELOG.md", "README.md", "ROADMAP.md", "aiddbrain/wiki/index.md"];
+for (const pattern of ["docs/**/*.md", "aiddbrain/wiki/pages/**/*.md"]) {
+  for (const page of new Bun.Glob(pattern).scanSync({ cwd: root })) {
+    documents.push(page);
+  }
 }
 
 const errors: string[] = [];

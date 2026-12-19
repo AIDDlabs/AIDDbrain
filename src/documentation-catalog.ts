@@ -15,7 +15,7 @@ export const documentationGroups: readonly DocumentationGroup[] = [
     documents: [
       {
         title: 'Brief',
-        path: 'docs/product.brief.md',
+        path: 'docs/product/product.brief.md',
         summary: 'Defines the purpose and scope of AIDDbrain. It describes the minimum workflow from source ingestion to an answer that a reader can verify.',
       },
       {
@@ -30,17 +30,17 @@ export const documentationGroups: readonly DocumentationGroup[] = [
     documents: [
       {
         title: 'Blueprint',
-        path: 'docs/tech.blueprint.md',
+        path: 'docs/programming/programming.blueprint.md',
         summary: 'Describes the architecture, local storage, and Agent Skills. It also states the implementation and distribution rules.',
       },
       {
         title: 'Data model',
-        path: 'docs/data-model.md',
+        path: 'docs/product/domain.diagram.md',
         summary: 'Shows how sources, topics, pages, citations, the index, and explainers relate. It also lists the information that the wiki must preserve.',
       },
       {
         title: 'Glossary',
-        path: 'docs/glossary.md',
+        path: 'docs/product/glossary.md',
         summary: 'Defines the terms used in the wiki and its operations. It explains when a source is Draft, Active, or Closed.',
       },
     ],
@@ -50,7 +50,7 @@ export const documentationGroups: readonly DocumentationGroup[] = [
     documents: [
       {
         title: 'Playbook',
-        path: 'docs/process.playbook.md',
+        path: 'docs/process/process.playbook.md',
         summary: 'Describes how contributors plan, verify, and release a change. It explains how to track changes with Requests, Specs, Features, and verification reports.',
       },
     ],

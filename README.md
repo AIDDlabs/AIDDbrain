@@ -12,9 +12,9 @@ AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in yo
 
 ## Project references
 
-- [Brief](docs/product.brief.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
-- [Blueprint](docs/tech.blueprint.md) · [Glossary](docs/glossary.md) · [Data model](docs/data-model.md)
-- [Playbook](docs/process.playbook.md) · [Local verification](docs/process.playbook.md#set-up-local-verification) · [Web publication](docs/process.playbook.md#publish-the-guide)
+- [Brief](docs/product/product.brief.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+- [Blueprint](docs/programming/programming.blueprint.md) · [Glossary](docs/product/glossary.md) · [Data model](docs/product/domain.diagram.md)
+- [Playbook](docs/process/process.playbook.md) · [Local verification](docs/process/process.playbook.md#set-up-local-verification) · [Web publication](docs/process/process.playbook.md#publish-the-guide)
 - [AIDDbook](https://github.com/AIDDlabs/AIDDbook) · [Interactive explainers](https://aiddlabs.github.io/AIDDbook/)
 
 ## Links

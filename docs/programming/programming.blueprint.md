@@ -13,7 +13,7 @@ AIDDbrain uses local files and portable Agent Skills. The user's AI harness inte
 
 - Keep sources in their original locations. Store AIDDbrain data in a separate project directory.
 - Use Markdown for pages and the index. Use YAML frontmatter for page metadata.
-- Store source metadata separately from source content. Follow the [data model](data-model.md).
+- Store source metadata separately from source content. Follow the [data model](../product/domain.diagram.md).
 - Use stable identifiers and portable links. Keep Markdown compatible with tools such as Obsidian.
 - Use YAML for project configuration and plain text for logs.
 - Keep indexes and caches reproducible. Use files as the primary storage.
@@ -45,6 +45,6 @@ AIDDbrain uses local files and portable Agent Skills. The user's AI harness inte
 
 ## Open decisions
 
-- Define directory layout, metadata, identifiers, and citations beyond the [initial ingestion contract](specs/S0001.ingest-source/S0001.ingest-source.spec.md).
-- Define distribution across harnesses. See the [README](../README.md) for current skills and [dogfooding results](wiki-dogfooding.md) for verified runs.
+- Define directory layout, metadata, identifiers, and citations beyond the [initial ingestion contract](specs/S0001.ingest-source.spec.md).
+- Define distribution across harnesses. See the [README](../../README.md) for current skills and [dogfooding results](../product/wiki-dogfooding.md) for verified runs.
 - Define Explorer refresh, Bun compatibility for the Explorer, and explainer isolation. See [Bun with Astro](https://docs.astro.build/en/recipes/bun/) and [Astro content collections](https://docs.astro.build/en/guides/content-collections/).
