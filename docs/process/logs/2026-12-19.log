@@ -6,3 +6,4 @@
 20:31 INFO  Update the S0001R2 redirect test to the moved Brief path. Verify types, 21 tests, links in 36 documents, the build, and the guide.
 20:34 INFO  R0008 step 2: apply the AIDDbook v0.10.0 templates to AGENTS, README, Brief, Blueprint, Playbook, and Roadmap. Add purpose statements to the other product documents. Verify types, 21 tests, links in 36 documents, the build, and the guide.
 20:49 INFO  R0008 step 3: apply the session notes template. Create ISSUELOG.md with findings I0008 to I0011. Remove merge conflict markers from R0004, R0005, and R0006.
+20:54 INFO  R0008 step 4: apply the 0.10.0 Spec contract to S0001 to S0004 and F0001 to F0004. Keep quality constraints S0001R6-R8, S0002R5-R6, S0003R3, and S0004R4-R5. Retire behavior requirements. Rename tests to Scenario and constraint IDs. Verify types, 21 tests, links in 37 documents, the build, and the guide.

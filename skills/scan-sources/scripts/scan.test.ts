@@ -29,7 +29,7 @@ beforeEach(() => {
 
 afterEach(() => rmSync(root, { force: true, recursive: true }));
 
-test("S0003R1 S0003R2 S0003R3 previews new, draft, changed, and active documents without a baseline", () => {
+test("SC0015 SC0016 SC0020 S0003R3 previews new, draft, changed, and active documents without a baseline", () => {
   const registry = JSON.stringify({ sources: {
     "docs/Active note.md": { status: "Active" },
     "docs/stable.txt": { status: "Active" },
@@ -58,7 +58,7 @@ test("S0003R1 S0003R2 S0003R3 previews new, draft, changed, and active documents
   expect(readFileSync(join(root, "docs/Active note.md"), "utf8")).toBe("new\n");
 });
 
-test("S0003R4 rejects unsafe folders, invalid refs, and invalid source registers", () => {
+test("SC0018 rejects unsafe folders, invalid refs, and invalid source registers", () => {
   symlinkSync(tmpdir(), join(root, "outside"), "junction");
   expect(() => scan(root, { folder: "outside", baseline: "HEAD" })).toThrow("local project folder");
   expect(() => scan(root, { folder: "..", baseline: "HEAD" })).toThrow("relative to the project root");

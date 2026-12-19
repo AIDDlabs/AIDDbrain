@@ -28,7 +28,7 @@ function record(text = decision) {
   return ingest(source, { ...billingDecision, text });
 }
 
-test("S0001R1 creates a page and updates one entry in place", () => {
+test("SC0001 creates a page and updates one entry in place", () => {
   record();
   const unrelated = "- Issue a receipt after payment. [Receipts](../../../docs/receipts.md)";
   writeFileSync(page, readFileSync(page, "utf8") + unrelated + "\n");
@@ -40,7 +40,7 @@ test("S0001R1 creates a page and updates one entry in place", () => {
   expect(readFileSync(source, "utf8")).toBe(decision);
 });
 
-test("S0001R2 resolves the encoded citation and rejects external paths", () => {
+test("SC0002 SC0003 S0001R7 resolves the encoded citation and rejects external paths", () => {
   expect(() => ingest("../README.md", billingDecision)).toThrow("relative");
   expect(Bun.file(page).size).toBe(0);
   record();
@@ -50,14 +50,14 @@ test("S0001R2 resolves the encoded citation and rejects external paths", () => {
   expect(resolve("aiddbrain/wiki/pages", decodeURIComponent(href))).toBe(resolve(source));
 });
 
-test("S0001R2 rejects a source that is no longer UTF-8 after inspection", () => {
+test("S0001R7 rejects a source that is no longer UTF-8 after inspection", () => {
   expect(inspect(source).content).toBe(decision);
   writeFileSync(source, new Uint8Array([0xff]));
   expect(() => record()).toThrow("UTF-8");
   expect(readFileSync(source)).toEqual(Buffer.from([0xff]));
 });
 
-test("S0001R2 rejects a source or destination redirected outside the project", () => {
+test("S0001R7 rejects a source or destination redirected outside the project", () => {
   mkdirSync("external-fixture");
   const target = resolve(originalDirectory, "docs");
   symlinkSync(target, "docs/redirect", "junction");
@@ -66,14 +66,14 @@ test("S0001R2 rejects a source or destination redirected outside the project", (
   expect(() => record()).toThrow("redirected");
 });
 
-test("S0001R3 indexes all pages in file name order", () => {
+test("SC0004 indexes all pages in file name order", () => {
   mkdirSync("aiddbrain/wiki/pages", { recursive: true });
   writeFileSync("aiddbrain/wiki/pages/receipts.md", "---\ntitle: Receipts\ntopic: receipts\n---\n\n# Receipts\n");
   record();
   expect(readFileSync(index, "utf8")).toBe("# Wiki index\n\n- [Billing](pages/billing.md)\n- [Receipts](pages/receipts.md)\n");
 });
 
-test("S0001R4 activates Draft and preserves Closed records", () => {
+test("SC0005 activates Draft and preserves Closed records", () => {
   mkdirSync("aiddbrain");
   writeFileSync(metadata, 'sources:\n  "docs/Billing policy.md":\n    status: Draft\n  docs/other.md:\n    status: Closed\n');
   expect(record().status).toBe("Active");
@@ -84,7 +84,7 @@ test("S0001R4 activates Draft and preserves Closed records", () => {
   expect(record().status).toBe("Closed");
 });
 
-test("S0001R4 restores the page and preserves the Draft record when publishing the index fails", () => {
+test("SC0006 S0001R8 restores the page and preserves the Draft record when publishing the index fails", () => {
   record();
   const oldPage = readFileSync(page);
   const oldIndex = readFileSync(index);
