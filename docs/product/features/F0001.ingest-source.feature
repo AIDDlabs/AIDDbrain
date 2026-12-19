@@ -79,3 +79,21 @@ Feature: Source ingestion
     When a revision keeps these links and adds a citation with an anchor in the source
     Then ingestion publishes the revision
     And the external link and the anchor link are not sources in the register
+
+  @SC0033
+  Scenario: Retire a deleted source that two pages cite
+    Given two topic pages cite an Active source
+    And the project deleted the source without a new path
+    And the user approved the removal plan for the source
+    When a revision of the first page removes the citations and lists the source in removes
+    Then the source stays Active and the result names the second page
+    When a revision of the second page removes the citations and lists the source in removes
+    Then the source register shows the source as Removed
+    And no page cites the source
+
+  @SC0034
+  Scenario: Ingest a removed source that returns
+    Given a removed source is registered
+    And its file appears again at the same path
+    When the skill ingests the source
+    Then the source status is Active

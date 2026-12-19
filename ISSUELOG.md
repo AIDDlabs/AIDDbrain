@@ -15,22 +15,3 @@ Next ID: I0013
 
 | ID | Found | Type | Finding |
 |---|---|---|---|
-| I0012 | 2026-12-19 21:08 | functional | [Deleted sources have no status](#i0012-deleted-sources-have-no-status) |
-
-## I0012 Deleted sources have no status
-
-- Found: 2026-12-19 21:08
-- Type: functional
-- References: R0010, S0001, S0003
-
-### Finding
-
-When the project deletes an Active source without a new path, the scan reports it as missing. No skill can remove its citations or its register record. `Closed` does not apply, because a closed source stays in its original location.
-
-### Expected
-
-The user can remove the citations to a deleted source and record the deletion in the source register.
-
-### Cause
-
-The source status model has no value for a source that no longer exists.

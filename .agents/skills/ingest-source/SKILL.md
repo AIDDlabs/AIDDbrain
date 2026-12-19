@@ -15,4 +15,6 @@ Publish the body with `bun "<script>" revise "<source>" "<topic>" "<title>"`. Se
 
 When a cited source moved, select the source at its new path. Replace the old citations with citations to the new path, and add the field `replaces` with the list of old project-relative paths. The script accepts an old path only if it has no file and has a record in the source registry. It moves that record to the new path. If the page cites a missing source that is not in `replaces`, the script names it in its error. Ask the user for the new path when you cannot identify it.
 
+Retire a deleted source only when the user asks for it for that path. First propose one plan for the source: list each statement that cites it in the wiki, and for each one, another project source that supports it or its removal. Do not continue until the user approves the plan. Then revise each affected page with the deleted path as the source, remove or replace its citations, and add the field `removes` with the deleted path. The script accepts a path in `removes` only if it has no file and has a record in the source registry. The result lists in `citedBy` the pages that still cite the path. When no page cites it, the script sets its status to `Removed`.
+
 Report what the reader can now find, the page path, and the source status. Leave publication to the script.

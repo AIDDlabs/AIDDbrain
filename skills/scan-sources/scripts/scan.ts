@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 
-type Status = "Draft" | "Active" | "Closed";
+type Status = "Draft" | "Active" | "Closed" | "Removed";
 type Request = { folder: string; baseline: string };
 type Report = { newSources: string[]; changedSources: string[]; withoutBaseline: string[]; missingSources: string[] };
 type Registration = { source: string; status: Status };
@@ -27,7 +27,7 @@ function readRegister(root: string) {
   const { sources } = mapping(Bun.YAML.parse(readFileSync(path, "utf8")));
   for (const [source, entry] of Object.entries(mapping(sources))) {
     const { status } = mapping(entry);
-    const validStatus = status === "Draft" || status === "Active" || status === "Closed";
+    const validStatus = status === "Draft" || status === "Active" || status === "Closed" || status === "Removed";
     if (!validStatus) throw new Error("Invalid status in the source register.");
     const key = pathKey(source);
     const duplicate = statuses.has(key);
@@ -83,10 +83,10 @@ function documentFiles(path: string) {
 function missingSources(root: string, prefix: string, register: Map<string, Registration>) {
   const missing: string[] = [];
   for (const { source, status } of register.values()) {
-    const active = status === "Active";
+    const tracked = status === "Active" || status === "Closed";
     const inFolder = pathKey(source).startsWith(pathKey(prefix)) && !source.slice(prefix.length).includes("/");
     const exists = Boolean(lstatSync(resolve(root, source), { throwIfNoEntry: false }));
-    const isMissing = active && inFolder && !exists;
+    const isMissing = tracked && inFolder && !exists;
     if (isMissing) missing.push(source);
   }
   return missing.sort();

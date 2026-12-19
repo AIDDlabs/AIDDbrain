@@ -23,7 +23,8 @@ A source is a document, not a code file. Code analysis can also provide knowledg
 | --- | --- |
 | Draft | A source that needs its first ingestion. |
 | Active | A source that AIDDbrain processed and checks for changes. |
-| Closed | A source that AIDDbrain no longer checks for changes. |
+| Closed | A source that AIDDbrain no longer checks for changes. Its file stays in its original location. |
+| Removed | A source that the project deleted. AIDDbrain keeps its record, and no page cites it. |
 
 Source status controls ingestion, not the validity of knowledge.
 

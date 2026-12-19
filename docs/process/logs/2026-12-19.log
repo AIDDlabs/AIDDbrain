@@ -26,3 +26,5 @@
 21:13 WARN  Fast-forward main to 158e0e8 (I0008) and push to origin with owner approval. Delete the merged branch.
 21:15 INFO  Design session for I0012 with the owner. Record the decisions and two open questions in R0012 (draft).
 21:18 INFO  Second design session for R0012. Test older skills with a Removed record: the scan stops before it writes, the ingestion keeps the record. Record three decisions and close the open questions.
+21:26 INFO  Implement R0012 on feat/r0012-record-removed-sources. The scan reports missing Active and Closed sources and skips Removed sources. A revision with removes retires a deleted source. Tests SC0028, SC0032, SC0033, SC0034, S0001R6 S0001R9 pass, and a command-line test repeats the full flow.
+21:26 INFO  Remove I0012 from the issue log. Revise the wiki pages product-roadmap and release-history with the skill.

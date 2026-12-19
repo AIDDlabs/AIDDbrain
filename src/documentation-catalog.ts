@@ -41,7 +41,7 @@ export const documentationGroups: readonly DocumentationGroup[] = [
       {
         title: 'Glossary',
         path: 'docs/product/glossary.md',
-        summary: 'Defines the terms used in the wiki and its operations. It explains when a source is Draft, Active, or Closed.',
+        summary: 'Defines the terms used in the wiki and its operations. It explains when a source is Draft, Active, Closed, or Removed.',
       },
     ],
   },

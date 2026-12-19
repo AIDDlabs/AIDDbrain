@@ -2,13 +2,17 @@
 
 ## Unreleased
 
+### Added
+
+- Retire a deleted source on request. The agent proposes a plan for the statements that cite it, and a page revision lists the path in `removes`. When no page cites the path, the source register keeps its record with the status `Removed`. A file that returns at the same path is a new source.
+
 ### Fixed
 
 - Update the project-local Codex skills in `.agents/skills/` with the current fixes. Run `bun run sync-skills` after a skill change. Verification fails if the copy differs.
 - Use the skill directory in the answer-from-wiki commands, so that the skill works in any harness.
 - Keep external links and anchors on a wiki page when you revise it. Only links to project paths are citations.
 - Repair wiki citations to a moved source. A page revision can replace the old path, and the source register keeps the status at the new path.
-- Report registered Active sources that no longer exist in a scan, so that you can repair the wiki after a source moves or the project deletes it.
+- Report registered Active and Closed sources that no longer exist in a scan, so that you can repair the wiki after a source moves or the project deletes it.
 
 ### Changed
 

@@ -186,3 +186,54 @@ test("S0001R6 rejects a local file link that looks like an external link", () =>
   }
   expect(snapshot()).toEqual(before);
 });
+
+const refunds = { topic: "refunds", title: "Refunds", text: "Refund a cancelled invoice." };
+const refundsPage = "aiddbrain/wiki/pages/refunds.md";
+
+function bodyOf(path: string) {
+  const content = readFileSync(path, "utf8");
+  return content.slice(/^---\r?\n[\s\S]*?\r?\n---\r?\n/.exec(content)![0].length);
+}
+
+function withoutCitations(body: string) {
+  return body.split("\n").filter(line => !line.includes("Billing%20policy.md")).join("\n");
+}
+
+function deleteCitedSource() {
+  record();
+  ingest(source, refunds);
+  rmSync(source);
+}
+
+test("SC0033 sets Removed only after the last page drops the deleted source", () => {
+  deleteCitedSource();
+  const first = bodyOf(page);
+  const firstResult = ingest(source, { ...billingDecision, revision: { previousBody: first, body: withoutCitations(first), removes: [source] } });
+  expect(firstResult.status).toBe("Active");
+  expect(firstResult.citedBy).toEqual([refundsPage]);
+  const second = bodyOf(refundsPage);
+  const secondResult = ingest(source, { ...refunds, revision: { previousBody: second, body: withoutCitations(second), removes: [source] } });
+  expect(secondResult.status).toBe("Removed");
+  expect(secondResult.citedBy).toEqual([]);
+  expect(Bun.YAML.parse(readFileSync(metadata, "utf8"))).toEqual({ sources: { [source]: { status: "Removed" } } });
+  expect(readFileSync(page, "utf8") + readFileSync(refundsPage, "utf8")).not.toContain("Billing%20policy.md");
+});
+
+test("SC0034 activates a removed source when its file returns", () => {
+  mkdirSync("aiddbrain");
+  writeFileSync(metadata, JSON.stringify({ sources: { [source]: { status: "Removed" } } }));
+  expect(record().status).toBe("Active");
+});
+
+test("S0001R6 S0001R9 rejects invalid removals without file changes", () => {
+  deleteCitedSource();
+  writeFileSync("docs/other.md", "Other");
+  const previousBody = bodyOf(page);
+  const before = snapshot();
+  const removal = (body: string, removes: string[]) => ingest(source, { ...billingDecision, revision: { previousBody, body, removes } });
+  expect(() => removal(previousBody, [source])).toThrow("missing source");
+  expect(() => removal(withoutCitations(previousBody), [source, "docs/other.md"])).toThrow("removes");
+  expect(() => removal(withoutCitations(previousBody), [source, "docs/unknown.md"])).toThrow("removes");
+  expect(() => removal(withoutCitations(previousBody), [])).toThrow();
+  expect(snapshot()).toEqual(before);
+});

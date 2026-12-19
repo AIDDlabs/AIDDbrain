@@ -49,7 +49,14 @@ Feature: Scan project sources
     Given an active source and a closed source are registered in a folder
     And both files were moved out of the folder
     When the user scans the folder
-    Then the report lists the active source as missing
-    And the report does not list the closed source
-    And the scan does not ingest the missing source
+    Then the report lists the active source and the closed source as missing
+    And the scan does not ingest the missing sources
     And the wiki and source register stay unchanged
+
+  @SC0032
+  Scenario: skip a removed source and find it again when it returns
+    Given a removed source is registered in a folder and has no file
+    When the user scans the folder
+    Then the report does not list the removed source
+    When the file appears again at the same path and the user scans the folder
+    Then the report lists the source as new

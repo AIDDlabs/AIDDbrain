@@ -59,7 +59,7 @@ test("SC0015 SC0016 SC0020 S0003R3 previews new, draft, changed, and active docu
   expect(readFileSync(join(root, "docs/Active note.md"), "utf8")).toBe("new\n");
 });
 
-test("SC0028 S0003R3 reports registered Active sources that no longer exist", () => {
+test("SC0028 S0003R3 reports registered Active and Closed sources that no longer exist", () => {
   const registry = JSON.stringify({ sources: {
     "docs/Moved Active.md": { status: "Active" },
     "docs/moved-closed.md": { status: "Closed" },
@@ -73,10 +73,18 @@ test("SC0028 S0003R3 reports registered Active sources that no longer exist", ()
     newSources: ["docs/Active note.md", "docs/closed.md"],
     changedSources: [],
     withoutBaseline: [],
-    missingSources: ["docs/Moved Active.md"],
+    missingSources: ["docs/Moved Active.md", "docs/moved-closed.md"],
   });
   expect(git("status", "--porcelain")).toEqual(before);
   expect(readFileSync(join(root, "aiddbrain/sources.yaml"), "utf8")).toBe(registry);
+});
+
+test("SC0032 skips a removed source and lists it as new when its file returns", () => {
+  write("aiddbrain/sources.yaml", JSON.stringify({ sources: { "docs/gone.md": { status: "Removed" } } }));
+  const empty = { newSources: ["docs/Active note.md", "docs/closed.md", "docs/stable.txt"], changedSources: [], withoutBaseline: [], missingSources: [] };
+  expect(scan(root, { folder: "docs", baseline: "HEAD" })).toEqual(empty);
+  write("docs/gone.md", "back\n");
+  expect(scan(root, { folder: "docs", baseline: "HEAD" }).newSources).toEqual(["docs/Active note.md", "docs/closed.md", "docs/gone.md", "docs/stable.txt"]);
 });
 
 test("SC0018 rejects unsafe folders, invalid refs, and invalid source registers", () => {

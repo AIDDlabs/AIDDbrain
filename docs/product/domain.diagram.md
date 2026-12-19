@@ -39,7 +39,7 @@ erDiagram
 | Attribute | Meaning |
 | --- | --- |
 | Location | Where to find the original document. |
-| Ingestion status | How AIDDbrain tracks the source. Values are `Draft`, `Active`, and `Closed`. |
+| Ingestion status | How AIDDbrain tracks the source. Values are `Draft`, `Active`, `Closed`, and `Removed`. |
 
 ### Topic
 

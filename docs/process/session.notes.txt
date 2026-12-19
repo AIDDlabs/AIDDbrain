@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Implementar R0012 (fuentes Removed) cuando el propietario lo pida. Ya no tiene preguntas abiertas.
+- Pedir aprobación para commit de R0012 en feat/r0012-record-removed-sources, y después integrar en main y hacer push.
 
 BLOCK
 -----
@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- Segunda sesión de diseño de R0012: sin versión de formato (las skills antiguas no dañan datos), un plan y una confirmación por fuente retirada, el scan solo avisa.
+- R0012 implementado y verificado: estado Removed, campo removes en revise, scan con Closed. I0012 cerrado; el ISSUELOG no tiene hallazgos abiertos.
 
 QUESTION
 --------
