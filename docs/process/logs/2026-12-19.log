@@ -17,3 +17,6 @@
 21:09 INFO  R0010: add replaces to ingest-source revise. Move the register record of a replaced path to the new source. Update S0001 (R6, R9), F0001 (SC0029, SC0030), the script, its tests, and both skill instructions.
 21:09 INFO  R0010: verify types, 26 tests, links in 39 documents, the build, and the guide. Repeat the R0008 move in a temporary worktree and repair the Blueprint citation with replaces.
 21:09 INFO  Fix I0010 and remove it from the issue log. Record I0012 for deleted sources. Set S0001 and R0010 to done and archive R0010.
+21:10 WARN  Fast-forward main to 8fe9e59 (R0010) and push to origin (0c94230..8fe9e59) with owner approval. Delete the merged branch.
+21:11 INFO  R0011: treat only project paths as citations in ingest-source revise. Keep external links and anchors. Reject drive letters and file: links. Update S0001, F0001 (SC0031), the script, its tests, and the skill instructions.
+21:11 INFO  R0011: revise the wiki pages visual-design and repository-maintenance through the skill without file changes. Fix I0011, set S0001 and R0011 to done, and archive R0011.

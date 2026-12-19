@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Keep external links and anchors on a wiki page when you revise it. Only links to project paths are citations.
 - Repair wiki citations to a moved source. A page revision can replace the old path, and the source register keeps the status at the new path.
 - Report registered Active sources that no longer exist in a scan, so that you can repair the wiki after a source moves or the project deletes it.
 

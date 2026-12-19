@@ -4,6 +4,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const citation = /(?<!!)\[(?:\\[^\r\n]|[^\\\]\r\n])*\]\(([^)\r\n]+)\)/g;
+const nonCitation = /^(?!file:)(?:[a-z][a-z0-9+.-]+:|\/\/|#)/i;
 
 type Decision = {
   topic: string;
@@ -180,7 +181,10 @@ function citedSources(body: string, page: string) {
   const sources = new Set<string>();
   const missing: string[] = [];
   for (const [, target] of body.matchAll(citation)) {
-    const path = relative(process.cwd(), resolve(dirname(page), decodeURIComponent(target)));
+    const isNotCitation = nonCitation.test(target);
+    if (isNotCitation) continue;
+    const file = target.split("#")[0];
+    const path = relative(process.cwd(), resolve(dirname(page), decodeURIComponent(file)));
     const isMissing = inside(process.cwd(), resolve(path)) && !exists(path);
     if (isMissing) missing.push(path.split(sep).join("/"));
     else sources.add(resolveSource(path).source);

@@ -163,3 +163,26 @@ test("S0001R9 rejects an existing, outside, or unregistered replaced path", () =
   expect(() => revise(moved, { ...revision, replaces: [source, "docs/unknown.md"] })).toThrow("replaces");
   expect(snapshot()).toEqual(before);
 });
+
+test("SC0031 keeps external links and anchors and cites a source with an anchor", () => {
+  record();
+  const previousBody = pageBody();
+  const links = "\nSee the [AIDDbook guide](https://aiddlabs.github.io/AIDDbook/), [mail](mailto:team@example.invalid), [shared](//example.invalid/x), and [the top](#billing).\n";
+  const withLinks = previousBody + links;
+  revise(source, { previousBody, body: withLinks });
+  const anchored = pageBody() + "\n- Cancel before payment. [Cancellation rule](../../../docs/Billing%20policy.md#cancel)\n";
+  revise(source, { previousBody: pageBody(), body: anchored });
+  expect(readFileSync(page, "utf8")).toContain("https://aiddlabs.github.io/AIDDbook/");
+  expect(readFileSync(page, "utf8")).toContain("Billing%20policy.md#cancel");
+  expect(Bun.YAML.parse(readFileSync(metadata, "utf8"))).toEqual({ sources: { [source]: { status: "Active" } } });
+});
+
+test("S0001R6 rejects a local file link that looks like an external link", () => {
+  record();
+  const previousBody = pageBody();
+  const before = snapshot();
+  for (const target of ["C:/outside.md", "file:///C:/outside.md", "FILE:///tmp/outside.md"]) {
+    expect(() => revise(source, { previousBody, body: previousBody + "\n[Outside](" + target + ")\n" })).toThrow();
+  }
+  expect(snapshot()).toEqual(before);
+});

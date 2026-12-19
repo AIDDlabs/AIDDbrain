@@ -71,3 +71,11 @@ Feature: Source ingestion
     When a revision cites the new path but does not replace the old path
     Then ingestion rejects the revision and names the missing path
     And the page and the source register stay unchanged
+
+  @SC0031
+  Scenario: Keep external links and anchors in a revision
+    Given a topic page cites a source
+    And the page has an external link and a link to an anchor in the page
+    When a revision keeps these links and adds a citation with an anchor in the source
+    Then ingestion publishes the revision
+    And the external link and the anchor link are not sources in the register

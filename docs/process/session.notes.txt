@@ -5,7 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Integrar fix/r0010-repair-moved-citations en main y hacer push, con aprobación del propietario. Después, I0011 (enlaces externos en revise), que sigue bloqueando dos páginas de la wiki.
+- Decidir el estado de las fuentes borradas (I0012) o arreglar las copias de las skills (I0008).
 
 BLOCK
 -----
@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- R0010 cerrado: revise acepta replaces y mueve el registro de una fuente movida. I0010 resuelto; I0012 abierto para fuentes borradas. bun run verify pasa con 26 pruebas.
+- R0011 cerrado, integrado en main y publicado: revise conserva enlaces externos y anclas y sigue rechazando ficheros locales. I0011 resuelto. bun run verify pasa con 28 pruebas.
 
 QUESTION
 --------
