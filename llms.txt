@@ -16,15 +16,17 @@ Never overwrite an existing file. Show the plan to the user and install only aft
 - [ingest-source script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/ingest-source/scripts/ingest.ts): Validates the source and publishes the page, the index, and the source register.
 - [scan-sources](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/scan-sources/SKILL.md): Find new, changed, and missing sources in a folder against a Git baseline, and ingest them.
 - [scan-sources script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/scan-sources/scripts/scan.ts): Reports the scan groups as JSON.
-- [review-wiki](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/review-wiki/SKILL.md): Find broken references, conflicting statements, obsolete statements, and gaps in the wiki or in one topic. Report only.
-- [review-wiki script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/review-wiki/scripts/review.ts): Reports broken references, the groups of pages to compare, the pages that cite a changed source, and the active sources without pages.
+- [review-wiki](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/review-wiki/SKILL.md): Find broken references, conflicting statements, obsolete statements, gaps, and outdated explainers in the wiki or in one topic. Report only.
+- [review-wiki script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/review-wiki/scripts/review.ts): Reports broken references, the groups of pages to compare, the pages that cite a changed source, the active sources without pages, and the explainers that use a changed page.
+- [explain-topic](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/explain-topic/SKILL.md): Create a standalone HTML explainer from wiki pages, for example the Overview of the project.
+- [explain-topic script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/explain-topic/scripts/explain.ts): Checks that the explainer is standalone and links only to existing wiki pages, and saves it in `aiddbrain/explainers/`.
 - [answer-from-wiki](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/answer-from-wiki/SKILL.md): Answer a question from the wiki and verify the citation.
 - [answer-from-wiki script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/answer-from-wiki/scripts/query.ts): Reads the index, a page, or a cited source inside the project.
 
 ## Concepts
 
 - [Glossary](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/docs/product/glossary.md): Sources, pages, citations, source statuses, and wiki operations.
-- [Domain](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/docs/product/domain.diagram.md): How sources, topics, pages, citations, and the index relate.
+- [Domain](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/docs/product/domain.diagram.md): How sources, topics, pages, citations, the index, and explainers relate.
 - [README](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/README.md): The current workflow and the project documents.
 
 ## Optional
