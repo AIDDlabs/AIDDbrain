@@ -15,3 +15,5 @@
 12:59 INFO  R0014 check: verify passes. Headless Chrome screenshots at 1280 and 600 pixels. Remove the status arrows and the nested skill cards. The Chrome extension was not connected. Set R0014 to done and archive it.
 12:59 WARN  Commit R0014, fast-forward main, and push to origin with owner approval (delegated). Delete the merged branch.
 13:02 WARN  Run bun run release with owner approval: gh-pages 4539c2c..29ba5e4. The public guide serves How it works, the Review step, and the review-wiki example step.
+13:52 INFO  Adopt AIDDbook 0.10.2 on the Spec-less path (chore/adopt-aiddbook-0-10-2). Add badges and a tip to the README. Rank the Roadmap goals and add status and confidence badges. Pin AGENTS and the Playbook to v0.10.2. Fix the Roadmap anchor in R0013. Revise repository-maintenance and visual-design with ingest-source.
+14:01 WARN  Commit the AIDDbook 0.10.2 adoption, fast-forward main, and push to origin with owner approval. Delete the merged branch.

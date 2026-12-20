@@ -16,15 +16,15 @@ Projects that use AIDDbrain can select their own development process.
 ## Change paths
 
 Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.
-This project follows the [AIDDbook 0.10.0 change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.0/docs/aiddbot/change-model.md) for storage, IDs, metadata, and tracing.
+This project follows the [AIDDbook 0.10.2 change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md) for storage, IDs, metadata, and tracing.
 
 - Spec-less: The change does not alter a living Spec. A chore that changes no behavior and no constraint uses this path.
 - Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.
-- Spec-anchored: The change alters the Scenarios or the constraints of a living Spec. Open one Request and update the living Specs. Follow the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.0/docs/aiddbot/SDLC-SDD.md).
+- Spec-anchored: The change alters the Scenarios or the constraints of a living Spec. Open one Request and update the living Specs. Follow the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/SDLC-SDD.md).
 
 Keep the Features that still apply on all paths.
 Keep [Requests](requests/) in `docs/process/requests/`, [Specs](../programming/specs/) in `docs/programming/specs/`, and [Features](../product/features/) in `docs/product/features/`.
-Use the [AIDDbook templates](https://github.com/AIDDlabs/AIDDbook/tree/v0.10.0/examples/templates) for their format.
+Use the [AIDDbook templates](https://github.com/AIDDlabs/AIDDbook/tree/v0.10.2/examples/templates) for their format.
 
 - Scenarios are the behavior contract. Use EARS requirements only for quality constraints. Tag each Scenario with the Spec IDs that it covers.
 - Record the verification evidence of a Request in its Result section, or in a Report next to it. Archive the Request with its Reports.

@@ -23,6 +23,7 @@
 
 ### Documentation
 
+- Use the AIDDbook 0.10.2 templates: badges and a tip in the README, and ranked goals with status and confidence badges in the Roadmap.
 - Use the AIDDbook 0.10.0 change model. Use Scenarios as the behavior contract and EARS requirements only for quality constraints. Record system constraints `B1` to `B8` in the Blueprint.
 - Apply the AIDDbook templates to the foundation documents. Track open findings in the issue log.
 

@@ -2,6 +2,10 @@
 
 > AIDDbrain helps AI agents and people to answer project questions from a living wiki, with citations to the original documents.
 
+[![Version](https://img.shields.io/github/v/tag/AIDDlabs/AIDDbrain?sort=semver&label=version)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/github/license/AIDDlabs/AIDDbrain)](LICENSE)
+[![Public guide](https://img.shields.io/badge/guide-online-60A5FA)](https://aiddlabs.github.io/AIDDbrain/)
+
 AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in your AI harness to maintain the wiki and answer questions with citations. Read the wiki in any Markdown editor.
 The current skills ingest sources, scan for changes, review the wiki, and answer questions. Explainers are planned in the [roadmap](ROADMAP.md).
 
@@ -29,6 +33,9 @@ The current skills ingest sources, scan for changes, review the wiki, and answer
 - See [AGENTS.md](AGENTS.md) for agent instructions.
 - See the [Changelog](CHANGELOG.md) for released changes.
 - See [AIDDbook](https://github.com/AIDDlabs/AIDDbook) and its [interactive explainers](https://aiddlabs.github.io/AIDDbook/) for the AIDD framework.
+
+> [!TIP]
+> See the planned goals in the [Roadmap](ROADMAP.md) and the open problems in the [Issue log](ISSUELOG.md).
 
 ## Links
 

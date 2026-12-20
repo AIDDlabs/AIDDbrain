@@ -17,7 +17,7 @@
 - Get the project owner's approval before a significant scope or architecture change, a contract or data format change, or a commit, push, or publication.
 
 <!-- Add a document only when a change needs it. See the catalog at https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html. -->
-<!-- Get its template from https://github.com/AIDDlabs/AIDDbook/tree/v0.10.0/examples/templates. Link the new document from the applicable foundation document. -->
+<!-- Get its template from https://github.com/AIDDlabs/AIDDbook/tree/v0.10.2/examples/templates. Link the new document from the applicable foundation document. -->
 
 ## Verification
 
