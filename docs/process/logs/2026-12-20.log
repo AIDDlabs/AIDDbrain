@@ -23,3 +23,4 @@
 19:30 INFO  R0016 on feat/r0016-review-obsolete-and-gaps: extend review-wiki with obsolete statements (Git: source changed after the last commit of the page) and gaps (Active source without a citing page). Update S0005, F0005 (SC0043 to SC0045), the script and tests, the eval, Glossary, README, guide, llms.txt, Roadmap, and Changelog. Verify passes with 39 tests.
 19:31 INFO  R0016 eval: Claude Code 2.1.353 and Codex CLI 0.179.0 found all planted findings, skipped the control change, and changed no file. AIDDbrain trial: 2 obsolete statements caused by R0016, repaired with ingest-source. Set R0016 to done and archive it.
 19:40 WARN  Commit R0016, fast-forward main, and push to origin with owner approval. Delete the merged branch.
+19:45 WARN  Run bun run release with owner approval. Release check: gh-pages 39babce..8de3e6e. The home page and llms.txt describe the review with obsolete statements and gaps.
