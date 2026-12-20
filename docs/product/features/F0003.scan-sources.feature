@@ -60,3 +60,10 @@ Feature: Scan project sources
     Then the report does not list the removed source
     When the file appears again at the same path and the user scans the folder
     Then the report lists the source as new
+
+  @SC0040 @S0005
+  Scenario: suggest a review after a scan with changes
+    Given a scan finds a changed source or a missing source
+    When the scan ends
+    Then the agent suggests a review of the wiki
+    And the agent does not run the review

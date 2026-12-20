@@ -1,0 +1,9 @@
+sources:
+  docs/pricing.md:
+    status: Active
+  docs/support.md:
+    status: Active
+  docs/onboarding.md:
+    status: Active
+  docs/old-terms.md:
+    status: Active

@@ -5,7 +5,8 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Implementar R0013 (skill review-wiki, S0005, F0005). Pasarlo a active al empezar.
+- Pedir aprobación para commit de R0013 en feat/r0013-review-wiki, integrar en main y hacer push.
+- R0012 está done pero sigue en requests/, sin archivar. Archivarlo.
 
 BLOCK
 -----
@@ -14,7 +15,7 @@ BLOCK
 LAST
 ----
 - DESIGN.md adaptado a la plantilla de AIDDbook 0.10.0: nombre AIDDbrain, clave aiddbot, 100 líneas. Página wiki visual-design revisada con la skill. Integrado en main (1b0d32e) y publicado. Con esto termina la adaptación a AIDDbook 0.10.0.
-- R0013 en draft con todas las decisiones cerradas: grupos por fuente y por par enlazado, sin límite; un tema cubre los grupos de su página.
+- R0013 implementado y verificado: skill review-wiki, S0005, F0005. Eval en Claude Code y Codex: 4 referencias rotas y 3 conflictos. Prueba en la wiki de AIDDbrain: un conflicto causado por el cambio, ya reparado.
 
 QUESTION
 --------

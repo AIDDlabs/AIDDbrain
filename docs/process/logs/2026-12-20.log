@@ -4,3 +4,7 @@
 11:52 INFO  Design session for the goal Review the wiki with the owner. Record 14 decisions and two open questions in R0013 (draft).
 11:55 WARN  Commit R0013 draft on main and push to origin (1b0d32e..f97e06a) with owner approval.
 11:56 INFO  Second design session for R0013. Groups by source and by linked pair, without a size limit. A topic review covers the groups of its page. Close the open questions.
+11:58 WARN  Commit the R0013 decisions on main and push to origin with owner approval.
+12:20 INFO  Implement R0013 on feat/r0013-review-wiki. Add the review-wiki skill, its script and tests, S0005, F0005 (SC0035 to SC0039), and SC0040 in F0003. Add the example wiki in evals/review-wiki/. Update S0003, scan-sources, README, Roadmap, Blueprint, Glossary, and Changelog.
+12:20 INFO  R0013 eval: Claude Code 2.1.353 and Codex CLI 0.179.0 report 4 broken references and 3 conflicts in the example wiki, and the topic review of plans. No file changed. The first Codex run missed an ambiguous planted conflict; clarify the example and the skill.
+12:20 INFO  R0013 trial on the AIDDbrain wiki: no broken references, 7 groups, one conflict caused by the change (product-overview). Revise product-overview and release-history with ingest-source. Set S0005 and R0013 to done and archive R0013.

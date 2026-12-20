@@ -36,6 +36,8 @@ Source status controls ingestion, not the validity of knowledge.
 | Scan | The examination of project documents to find new sources and changes to active sources. |
 | Query | A request for information from the wiki. |
 | Review | The examination of the wiki for conflicts, obsolete knowledge, missing information, and broken references. |
+| Broken reference | A link in the wiki to a source, page, or heading that does not exist, or a page that the index does not list. |
+| Conflict | Two statements in the wiki, or in a page and its source, that cannot both be true. |
 
 ## Human Understanding
 

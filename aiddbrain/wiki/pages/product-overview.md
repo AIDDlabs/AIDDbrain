@@ -11,8 +11,9 @@ AIDDbrain uses skills to maintain a local Markdown wiki from project documents. 
 
 1. Use `ingest-source` to add or update one project document.
 2. Use `scan-sources` with a project folder and a Git reference. By default, the scan ingests new documents and changes to active sources. It skips closed sources. Request a preview to list candidates without updating the wiki.
-3. Use `answer-from-wiki` to ask a question. Follow the citation to verify the answer in the original document.
+3. Use `review-wiki` to find broken references and conflicting statements in the whole wiki or in one topic. The review only reports. Repair each finding with `ingest-source`.
+4. Use `answer-from-wiki` to ask a question. Follow the citation to verify the answer in the original document.
 
-See the [AIDDbrain README](../../../README.md) for the current workflow and the [product roadmap](../../../ROADMAP.md) for planned wiki review, explainers, and the Explorer.
+See the [AIDDbrain README](../../../README.md) for the current workflow and the [product roadmap](../../../ROADMAP.md) for planned explainers and the Explorer.
 
 Use the project documents list in the README to find the Brief, the Blueprint, and the Playbook.

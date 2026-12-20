@@ -30,6 +30,7 @@ See the [domain diagram](../product/domain.diagram.md) for the entities, busines
 - Interface: The harness reads the instructions. Scripts take arguments and standard input, and return structured results and clear errors.
 - Share skill instructions across harnesses. Keep harness installation settings separate.
 - Keep a project-local copy in `.agents/skills/`, so that Codex can use the skills in this repository. Change only `skills/`, then run `bun run sync-skills`.
+- Keep skill evals that need an example project in `evals/<skill>/`. The skill copy does not include them.
 - Let the user's harness supply the model and execution environment. Keep model APIs, API keys, custom agent runtimes, and MCP servers optional.
 
 ### Wiki storage
