@@ -1,21 +1,12 @@
 ---
 version: alpha
-name: ABdesignSystem
-description: Visual identity for ABdesignSystem documents and diagrams.
-ABdesignSystem:
+name: AIDDbrain
+description: Visual identity for AIDDbrain documents and diagrams.
+aiddbot:
   id: design-system
   type: design-system
-  title: ABdesignSystem
+  title: AIDDbrain Design System
   status: draft
-  created: "2026-11-24"
-  updated: "2026-11-25"
-  links:
-    sources:
-      - https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md
-      - https://albertobasalo.dev/logo_2.png
-      - https://www.w3.org/TR/WCAG22/
-    related: []
-    supersedes: []
 colors:
   canvas: "#040711"
   surface: "#111A31"
@@ -44,40 +35,15 @@ colors:
   light-warning: "#B45309"
   light-danger: "#B91C1C"
 typography:
-  display:
-    fontFamily: Audiowide
-    fontSize: 2rem
-    fontWeight: 400
-    lineHeight: 1.2
-  headline-md:
-    fontFamily: Roboto
-    fontSize: 1.5rem
-    fontWeight: 500
-    lineHeight: 1.3
-  headline-sm:
-    fontFamily: Roboto
-    fontSize: 1.25rem
-    fontWeight: 500
-    lineHeight: 1.4
-  body-md:
-    fontFamily: Roboto
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.6
-  label-sm:
-    fontFamily: Roboto
-    fontSize: 0.875rem
-    fontWeight: 500
-    lineHeight: 1.4
-  code:
-    fontFamily: Fira Code
-    fontSize: 0.9375rem
-    fontWeight: 400
-    lineHeight: 1.6
-    fontFeature: '"liga" 0, "calt" 0'
+  display: { fontFamily: Audiowide, fontSize: 2rem, fontWeight: 400, lineHeight: 1.2 }
+  headline-md: { fontFamily: Roboto, fontSize: 1.5rem, fontWeight: 500, lineHeight: 1.3 }
+  headline-sm: { fontFamily: Roboto, fontSize: 1.25rem, fontWeight: 500, lineHeight: 1.4 }
+  body-md: { fontFamily: Roboto, fontSize: 1rem, fontWeight: 400, lineHeight: 1.6 }
+  label-sm: { fontFamily: Roboto, fontSize: 0.875rem, fontWeight: 500, lineHeight: 1.4 }
+  code: { fontFamily: Fira Code, fontSize: 0.9375rem, fontWeight: 400, lineHeight: 1.6, fontFeature: '"liga" 0, "calt" 0' }
 ---
 
-# ABdesignSystem
+# AIDDbrain — Design system
 
 > Use these rules for the visual identity of AIDDbrain documents, diagrams, and explainers.
 
@@ -85,15 +51,15 @@ Read the [Brief](product.brief.md) for the product context.
 
 ## Overview
 
-Use this visual identity for ABdesignSystem documents and diagrams. Use dark surfaces and clear labels. Blue marks what the reader can act on. Green marks what is important.
+Use this visual identity for AIDDbrain documents and diagrams. It follows the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md). Use dark surfaces and clear labels. Blue marks what the reader can act on. Green marks what is important.
 
 ### Brand mark
 
 <img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="80" height="80">
 
-Use the original icon beside the text `ABdesignSystem`. Keep its proportions and colors. [Original PNG](https://albertobasalo.dev/logo_2.png)
+Use the original icon beside the text `AIDDbrain`. Keep its proportions and colors. [Original PNG](https://albertobasalo.dev/logo_2.png)
 
-ABdesignSystem uses the author's icon for now. Decide later if ABdesignSystem needs its own logo.
+AIDDbrain uses the author's icon for now. Decide later if AIDDbrain needs its own logo.
 
 ## Colors
 
@@ -120,7 +86,9 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
 - Fallback fonts: `system-ui, sans-serif` after Audiowide and Roboto; `ui-monospace, Consolas, monospace` after Fira Code.
 - All three fonts use the SIL Open Font License. Host them with the artifact or embed them in exported files.
 
-## Mermaid diagrams
+## Components
+
+### Mermaid diagrams
 
 In repository Markdown, use only the portable subset. It renders in GitHub, VS Code, and older Mermaid versions:
 

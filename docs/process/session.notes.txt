@@ -5,7 +5,8 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Pedir aprobación para commit de R0012 en feat/r0012-record-removed-sources, y después integrar en main y hacer push.
+- Pedir aprobación para commit de chore/design-aiddbook-0-10, integrar en main y hacer push.
+- Después: siguiente objetivo del Roadmap (revisión de la wiki).
 
 BLOCK
 -----
@@ -13,8 +14,8 @@ BLOCK
 
 LAST
 ----
-- R0012 implementado y verificado: estado Removed, campo removes en revise, scan con Closed. I0012 cerrado; el ISSUELOG no tiene hallazgos abiertos.
+- DESIGN.md adaptado a la plantilla de AIDDbook 0.10.0: nombre AIDDbrain, clave aiddbot, 100 líneas. Página wiki visual-design revisada con la skill. Con esto termina la adaptación a AIDDbook 0.10.0.
 
 QUESTION
 --------
-- DESIGN.md tiene 132 líneas y usa la clave ABdesignSystem en lugar de aiddbot. ¿Se adapta?
+- Ninguna.
