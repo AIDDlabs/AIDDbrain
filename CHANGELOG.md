@@ -4,6 +4,7 @@
 
 ### Added
 
+- Point an agent to [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt). It lists each skill and its scripts as raw links, and tells the agent how to install them in its harness.
 - Update the public guide. The home page shows four steps with the review. The library example moves the source, finds it with a review and a scan, and repairs the citation. A new "How it works" page explains the data in `aiddbrain/`, the source statuses, and each skill.
 - Review the wiki with the new `review-wiki` skill. It reports broken references and conflicting statements, with the affected pages, for the whole wiki or one topic. It does not change the wiki. After a scan with changed or missing sources, the agent suggests a review.
 - Retire a deleted source on request. The agent proposes a plan for the statements that cite it, and a page revision lists the path in `removes`. When no page cites the path, the source register keeps its record with the status `Removed`. A file that returns at the same path is a new source.

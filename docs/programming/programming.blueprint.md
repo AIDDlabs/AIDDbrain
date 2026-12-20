@@ -73,7 +73,7 @@ Use the [Specs](specs/) to define each function and its quality constraints. Fea
 
 ## Verification
 
-Run `bun run verify`. It checks types, tests the skills, checks that the skill copy matches `skills/`, checks the Markdown links, and builds and checks the public guide.
+Run `bun run verify`. It checks types, tests the skills, checks that the skill copy matches `skills/`, checks the Markdown links, and builds and checks the public guide and its `llms.txt`.
 
 ## Deployment
 
@@ -83,5 +83,5 @@ Run `bun run verify`. It checks types, tests the skills, checks that the skill c
 ## Open decisions
 
 - Define directory layout, metadata, identifiers, and citations beyond the [initial ingestion contract](specs/S0001.ingest-source.spec.md).
-- Define distribution across harnesses. See the [README](../../README.md) for current skills and [dogfooding results](../product/wiki-dogfooding.md) for verified runs.
+- Define distribution across harnesses. Until then, `public/llms.txt` tells an agent to copy each skill folder to the skill folder of its harness. See the [README](../../README.md) for current skills and [dogfooding results](../product/wiki-dogfooding.md) for verified runs.
 - Define Explorer refresh, Bun compatibility for the Explorer, and explainer isolation. See [Bun with Astro](https://docs.astro.build/en/recipes/bun/) and [Astro content collections](https://docs.astro.build/en/guides/content-collections/).

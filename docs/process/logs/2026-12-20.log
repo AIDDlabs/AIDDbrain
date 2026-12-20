@@ -17,3 +17,5 @@
 13:02 WARN  Run bun run release with owner approval: gh-pages 4539c2c..29ba5e4. The public guide serves How it works, the Review step, and the review-wiki example step.
 13:52 INFO  Adopt AIDDbook 0.10.2 on the Spec-less path (chore/adopt-aiddbook-0-10-2). Add badges and a tip to the README. Rank the Roadmap goals and add status and confidence badges. Pin AGENTS and the Playbook to v0.10.2. Fix the Roadmap anchor in R0013. Revise repository-maintenance and visual-design with ingest-source.
 14:01 WARN  Commit the AIDDbook 0.10.2 adoption, fast-forward main, and push to origin with owner approval. Delete the merged branch.
+14:02 INFO  R0015 on feat/r0015-llms-txt: publish public/llms.txt with the 4 skills, their scripts, and minimal installation steps. Add scripts/check-llms.mjs to verify. Update S0004, F0004 (SC0042), Blueprint, README, and Changelog. Verify passes. A copy without one script link fails the check. Set R0015 to done and archive it.
+14:05 WARN  Commit R0015, fast-forward main, push to origin, and run bun run release with owner approval.

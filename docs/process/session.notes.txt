@@ -7,7 +7,8 @@ NEXT
 ----
 - Revisar tú la guía en el navegador: menú estrecho y tema oscuro (no se pudo con la extensión de Chrome).
 - Después: explainers o ampliar la revisión (obsoleto y huecos).
-- Idea: publicar un llms.txt en la guía, como AIDDbook 0.10.2, para que los agentes encuentren las skills.
+- Publicar la guía con bun run release para servir llms.txt.
+- Idea: llms.txt por proyecto que apunte a la wiki (con explainers y Explorer).
 
 BLOCK
 -----
@@ -20,6 +21,7 @@ LAST
 - R0012 archivado.
 - R0014: guía pública actualizada (portada con 4 pasos, ejemplo con fuente movida, página How it works). Integrado en main y publicado en gh-pages (29ba5e4).
 - Adaptado a AIDDbook 0.10.2: insignias y TIP en README, objetivos numerados con insignias en ROADMAP, enlaces fijados a v0.10.2. Páginas wiki repository-maintenance y visual-design revisadas con la skill.
+- R0015: llms.txt con las 4 skills, sus scripts e instalación mínima. Comprobación en verify.
 
 QUESTION
 --------

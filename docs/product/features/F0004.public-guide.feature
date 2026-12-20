@@ -17,6 +17,13 @@ Feature: Publish the public guide
     Then the page explains the data in aiddbrain/ and the source statuses with their changes
     And the page lists each skill with what it changes and a link to its instructions
 
+  @SC0042
+  Scenario: An agent finds the skills in llms.txt
+    Given the static guide is available at /AIDDbrain/
+    When an agent opens llms.txt under the base path
+    Then the file has a title, a summary, and installation steps
+    And it links to each skill instructions and each skill script as raw files
+
   @SC0022
   Scenario: Use the menu and save a theme
     Given a reader opens the guide on a narrow screen

@@ -18,6 +18,8 @@ The current skills ingest sources, scan for changes, review the wiki, and answer
 3. Use [review-wiki](skills/review-wiki/SKILL.md) to find broken references and conflicting statements in the wiki, or in one topic.
 4. Use [answer-from-wiki](skills/answer-from-wiki/SKILL.md) to ask a question and follow the citation to the original source.
 
+An agent can install the skills from [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt).
+
 ## Get started
 
 1. Install Bun 1.4.5 and Node.js 24 or later.

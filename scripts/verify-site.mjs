@@ -88,6 +88,7 @@ assert.equal(new URL(config.base, config.site).href, home.href);
 assert.ok(await Bun.file(new URL('.nojekyll', dist)).exists(), 'Missing .nojekyll');
 
 assert.ok(await Bun.file(new URL('favicon.png', dist)).exists(), 'Missing favicon');
+assert.ok(await Bun.file(new URL('llms.txt', dist)).exists(), 'Missing llms.txt');
 assert.ok(references.length > 0, 'Missing documentation references');
 assert.equal(new Set(references).size, references.length, 'Duplicate documentation references');
 
