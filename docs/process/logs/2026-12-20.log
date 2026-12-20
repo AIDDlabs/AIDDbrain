@@ -11,3 +11,6 @@
 12:32 WARN  Fast-forward main to 6f7917f (R0013) and push to origin (5278c79..6f7917f) with owner approval. Delete the merged branch.
 12:53 INFO  Archive R0012, which was done but still in requests/. Fix its two relative links.
 12:54 WARN  Commit the R0012 archive and the session records on main and push to origin with owner approval. Close the session.
+12:59 INFO  R0014 on feat/r0014-update-public-guide: update the home page (four steps), the library example (moved source, review, repair with replaces), and add the How it works page. Update S0004, F0004 (SC0021, new SC0041), verify-site, and the Changelog. The owner delegated the decisions, the integration, and the push.
+12:59 INFO  R0014 check: verify passes. Headless Chrome screenshots at 1280 and 600 pixels. Remove the status arrows and the nested skill cards. The Chrome extension was not connected. Set R0014 to done and archive it.
+12:59 WARN  Commit R0014, fast-forward main, and push to origin with owner approval (delegated). Delete the merged branch.

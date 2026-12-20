@@ -7,8 +7,15 @@ Feature: Publish the public guide
   Scenario: Open the example and the references
     Given the static guide is available at /AIDDbrain/
     When a reader opens the example and documentation sections
-    Then the example shows the three skills and the citation check
+    Then the example shows the four skills, the citation check, and the repair of a moved source
     And the reference links point to the existing documents and AIDDbook
+
+  @SC0041
+  Scenario: Learn how AIDDbrain works
+    Given the reader opens the home page
+    When the reader selects How it works
+    Then the page explains the data in aiddbrain/ and the source statuses with their changes
+    And the page lists each skill with what it changes and a link to its instructions
 
   @SC0022
   Scenario: Use the menu and save a theme

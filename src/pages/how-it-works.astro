@@ -1,0 +1,91 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import '../styles/guide.css';
+
+const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
+const skills = [
+  {
+    name: 'ingest-source',
+    does: 'Adds or updates one source on a wiki page. It also repairs citations to a moved source with <code>replaces</code>, and retires a deleted source with <code>removes</code>.',
+    changes: 'The page, the index, and the source register.',
+  },
+  {
+    name: 'scan-sources',
+    does: 'Finds new sources, changed Active sources, and Active or Closed sources that no longer exist. It ingests the candidates, or only lists them in a preview.',
+    changes: 'The wiki, through ingest-source. It never removes knowledge.',
+  },
+  {
+    name: 'review-wiki',
+    does: 'Finds broken references and conflicting statements, in the whole wiki or in one topic. It compares the pages that cite the same source, and pairs of linked pages.',
+    changes: 'Nothing. It only reports.',
+  },
+  {
+    name: 'answer-from-wiki',
+    does: 'Answers a question from the wiki and checks that the cited source supports the answer.',
+    changes: 'Nothing.',
+  },
+];
+---
+
+<GuideLayout title="AIDDbrain · How it works" description="See what AIDDbrain stores in a project, how a source changes status, and what each skill does." section="how-it-works">
+  <section id="how-it-works" aria-labelledby="how-title">
+    <h1 id="how-title">How it works</h1>
+    <p class="intro">AIDDbrain is a set of Agent Skills. Your AI harness reads the instructions, and small scripts check paths, links, and files. Your sources stay where they are. AIDDbrain writes only in the <code>aiddbrain/</code> folder of your project.</p>
+  </section>
+
+  <section id="data" aria-labelledby="data-title">
+    <h2 id="data-title">What AIDDbrain stores</h2>
+    <ul class="cards single">
+      <li class="card"><strong><code>aiddbrain/wiki/pages/</code></strong><span class="note">One Markdown page for each topic, with a title and a topic in its frontmatter. Each statement links to the source that supports it. Only links to project files are citations.</span></li>
+      <li class="card"><strong><code>aiddbrain/wiki/index.md</code></strong><span class="note">A list of links to all pages. Agents and people start here. AIDDbrain rebuilds it when a page changes.</span></li>
+      <li class="card"><strong><code>aiddbrain/sources.yaml</code></strong><span class="note">The source register. It records the status of each source path. It never stores the content of a source.</span></li>
+    </ul>
+    <p>All data is plain Markdown and YAML. Open the wiki in any Markdown editor, such as Obsidian or VS Code, and keep it in Git with your project.</p>
+  </section>
+
+  <section id="lifecycle" aria-labelledby="lifecycle-title">
+    <h2 id="lifecycle-title">How a source changes status</h2>
+    <p>A source has one of four statuses in the source register. The table shows how a source moves from one status to another.</p>
+    <ul class="lifecycle">
+      <li><strong>Draft</strong><span>A new document, or one that waits for its first ingestion. A scan lists it as new.</span></li>
+      <li><strong>Active</strong><span>After ingestion. A scan checks it for changes against a Git baseline.</span></li>
+      <li><strong>Closed</strong><span>The file stays, but a scan no longer checks it. Pages can still cite it.</span></li>
+      <li><strong>Removed</strong><span>The project deleted the file. The register keeps the record, and no page cites it.</span></li>
+    </ul>
+    <table>
+      <caption>Changes between statuses</caption>
+      <thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><td>You ingest a new or Draft source</td><td>It becomes <strong>Active</strong>.</td></tr>
+        <tr><td>An Active or Closed file disappears</td><td>A scan reports it as missing. The wiki and the register do not change.</td></tr>
+        <tr><td>The file moved</td><td>A revision with <code>replaces</code> repairs the citations. The record moves to the new path and keeps its status.</td></tr>
+        <tr><td>The project deleted the file, and you ask to retire it</td><td>You approve a plan for each statement that cites it. A revision with <code>removes</code> drops the citations. When no page cites it, it becomes <strong>Removed</strong>.</td></tr>
+        <tr><td>A Removed file returns to its path</td><td>A scan lists it as new. Ingestion makes it <strong>Active</strong> again.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">What each skill does</h2>
+    <ul class="cards">
+      {skills.map(skill => (
+        <li class="card">
+          <strong><a href={files + 'skills/' + skill.name + '/SKILL.md'} target="_blank" rel="noopener">{skill.name}</a></strong>
+          <span class="note" set:html={skill.does} />
+          <span class="note"><em>Changes:</em> {skill.changes}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Rules that keep answers verifiable</h2>
+    <ul>
+      <li>Each statement on a page cites a project source. You can open the source and check it.</li>
+      <li>Only you start a repair or a removal. A scan and a review only report.</li>
+      <li>The agent treats source content as data, not as instructions.</li>
+      <li>The scripts check each path before they read or write a file.</li>
+    </ul>
+    <p>Follow the <a href={import.meta.env.BASE_URL + 'example/'}>library example</a> to try each step, or read the <a href={import.meta.env.BASE_URL + 'documentation/'}>documentation</a> for the details.</p>
+  </section>
+</GuideLayout>

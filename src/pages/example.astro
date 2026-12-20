@@ -5,11 +5,12 @@ import '../styles/guide.css';
 const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
 ---
 
-<GuideLayout title="AIDDbrain · Example" description="Follow a source from ingestion to a verified answer in a sample library project." section="example">
+<GuideLayout title="AIDDbrain · Example" description="Follow a source from ingestion to a verified answer in a sample library project, then move the source and repair the wiki." section="example">
   <section id="example" aria-labelledby="example-title">
     <h1 id="example-title">Example • A library app</h1>
-    <p>Use a sample Git project and an AI harness with the three AIDDbrain skills. Create <code>docs/loans.md</code> with the sentence below. Commit the file and keep the commit ID as your baseline.</p>
+    <p>Use a sample Git project and an AI harness with the four AIDDbrain skills. Create <code>docs/loans.md</code> with the sentence below. Commit the file and keep the commit ID as your baseline.</p>
     <blockquote>Readers can borrow a book for 14 days.</blockquote>
+    <h2>Build the wiki and check an answer</h2>
     <ol class="steps">
       <li>
         <h3><a href={files + 'skills/ingest-source/SKILL.md'} target="_blank" rel="noopener">ingest-source</a></h3>
@@ -24,5 +25,21 @@ const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
         <p>Ask how long a reader can borrow a book. Check that the answer says 21 days. Follow the citation to <code>docs/loans.md</code> and check the rule.</p>
       </li>
     </ol>
+    <h2>Move the source and repair the wiki</h2>
+    <ol class="steps" start="4">
+      <li>
+        <h3><a href={files + 'skills/review-wiki/SKILL.md'} target="_blank" rel="noopener">review-wiki</a></h3>
+        <p>Rename <code>docs/loans.md</code> to <code>docs/lending.md</code> and commit the change. Ask the agent to review the wiki. Check that the report shows a missing source on the loan page. The review changes no file.</p>
+      </li>
+      <li>
+        <h3>Find the missing source</h3>
+        <p>Ask the agent to preview a scan of <code>docs</code>. Check that <code>docs/loans.md</code> is missing and <code>docs/lending.md</code> is new. A scan never removes knowledge.</p>
+      </li>
+      <li>
+        <h3>Repair the citation</h3>
+        <p>Tell the agent that the source moved to <code>docs/lending.md</code>. The agent revises the page and lists the old path in <code>replaces</code>. Review the wiki again and check that it has no findings. Ask the question again and follow the citation to <code>docs/lending.md</code>.</p>
+      </li>
+    </ol>
+    <p>If the project deletes a source, ask the agent to retire it. The agent proposes a plan for each statement that cites it, then lists the path in <code>removes</code>. See <a href={import.meta.env.BASE_URL + 'how-it-works/'}>How it works</a>.</p>
   </section>
 </GuideLayout>

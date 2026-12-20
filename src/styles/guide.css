@@ -91,10 +91,41 @@ blockquote { margin: 16px 0; padding: 8px 12px; border-inline-start: 3px solid v
 .directory a:hover { border-color: var(--primary); }
 .directory a:hover strong { text-decoration: underline; }
 
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+.cards.single { grid-template-columns: 1fr; }
+.cards .card { padding: 16px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface); }
+.cards .card strong { display: block; overflow-wrap: anywhere; }
+.cards .note { display: block; margin-top: 4px; color: var(--muted); }
+
+.lifecycle {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lifecycle li {
+  position: relative;
+  padding: 12px;
+  border: 1px solid var(--outline);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.lifecycle strong, .lifecycle span { display: block; }
+.lifecycle span { margin-top: 4px; color: var(--muted); font-size: .875rem; }
+
+table { width: 100%; max-width: 900px; border-collapse: collapse; border: 1px solid var(--outline); background: var(--surface); }
+caption { margin-bottom: 8px; color: var(--muted); font-weight: 600; text-align: start; }
+th, td { padding: 8px 12px; border: 1px solid var(--outline); text-align: start; vertical-align: top; }
+
 @media (max-width: 700px) {
-  .hero, .steps { grid-template-columns: 1fr; }
+  .hero, .steps, .lifecycle { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 500px) {
-  .directory { grid-template-columns: 1fr; }
+  .directory, .cards { grid-template-columns: 1fr; }
 }

@@ -5,7 +5,7 @@ import '../styles/base.css';
 interface Props {
   title: string;
   description: string;
-  section: 'home' | 'documentation' | 'example';
+  section: 'home' | 'documentation' | 'example' | 'how-it-works';
 }
 
 const { title, description, section } = Astro.props;
@@ -46,6 +46,7 @@ const organization = 'https://github.com/AIDDlabs';
       <nav class="guide-nav" aria-label="Main navigation">
         <a href={base} aria-current={section === 'home' ? 'page' : undefined}>Home</a>
         <a href={base + 'documentation/'} aria-current={section === 'documentation' ? 'page' : undefined}>Documentation</a>
+        <a href={base + 'how-it-works/'} aria-current={section === 'how-it-works' ? 'page' : undefined}>How it works</a>
         <a href={base + 'example/'} aria-current={section === 'example' ? 'page' : undefined}>Example</a>
       </nav>
       <ThemeToggle />

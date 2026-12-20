@@ -7,6 +7,7 @@ const dist = new URL('dist/', root);
 const home = new URL('/AIDDbrain/', 'https://aiddlabs.github.io');
 const example = new URL('example/', home);
 const documentation = new URL('documentation/', home);
+const howItWorks = new URL('how-it-works/', home);
 const repository = 'https://github.com/AIDDlabs/AIDDbrain';
 const filePrefix = repository + '/blob/main/';
 const aiddbook = 'https://aiddlabs.github.io/AIDDbook/';
@@ -15,9 +16,10 @@ const skills = [
   'skills/ingest-source/SKILL.md',
   'skills/scan-sources/SKILL.md',
   'skills/answer-from-wiki/SKILL.md',
+  'skills/review-wiki/SKILL.md',
 ];
 const references = documentationGroups.flatMap(({ documents }) => documents.map(({ path }) => path));
-const header = ['#main-content', home.pathname, organization, home.pathname, documentation.pathname, example.pathname];
+const header = ['#main-content', home.pathname, organization, home.pathname, documentation.pathname, howItWorks.pathname, example.pathname];
 const footer = [
   'https://albertobasalo.dev', repository, organization, 'https://www.linkedin.com/in/albertobasalo/',
   'https://x.com/albertobasalo', 'https://aicode.academy', 'https://aiddbot.com',
@@ -93,16 +95,26 @@ const cover = await readPage('index.html');
 assert.match(cover.html, /<title>AIDDbrain · Public guide<\/title>/);
 assert.match(cover.html, /Build a wiki from project documents/);
 assert.ok(cover.ids.has('example'), 'Missing example on the home page');
+assert.match(cover.html, /<strong>Review<\/strong>/);
 assert.deepEqual(cover.active, [home.pathname]);
 assert.deepEqual(cover.links, [
-  ...header, example.pathname, example.pathname, documentation.pathname, ...footer,
+  ...header, example.pathname, example.pathname, howItWorks.pathname, documentation.pathname, ...footer,
 ]);
 
 const walkthrough = await readPage('example/index.html');
 assert.match(walkthrough.html, /<title>AIDDbrain · Example<\/title>/);
 assert.match(walkthrough.html, /21 days/);
+assert.match(walkthrough.html, /<code>replaces<\/code>/);
 assert.deepEqual(walkthrough.active, [example.pathname]);
-assert.deepEqual(walkthrough.links, [...header, ...skills.map(path => filePrefix + path), ...footer]);
+assert.deepEqual(walkthrough.links, [...header, ...skills.map(path => filePrefix + path), howItWorks.pathname, ...footer]);
+
+const model = await readPage('how-it-works/index.html');
+assert.match(model.html, /<title>AIDDbrain · How it works<\/title>/);
+assert.deepEqual(model.active, [howItWorks.pathname]);
+for (const id of ['data', 'lifecycle', 'skills', 'rules']) assert.ok(model.ids.has(id), `Missing section ${id}`);
+for (const status of ['Draft', 'Active', 'Closed', 'Removed']) assert.match(model.html, new RegExp(`<strong>${status}</strong>`));
+const skillOrder = ['ingest-source', 'scan-sources', 'review-wiki', 'answer-from-wiki'].map(name => filePrefix + 'skills/' + name + '/SKILL.md');
+assert.deepEqual(model.links, [...header, ...skillOrder, example.pathname, documentation.pathname, ...footer]);
 
 const documents = await readPage('documentation/index.html');
 assert.match(documents.html, /<title>AIDDbrain · Documentation<\/title>/);
@@ -116,4 +128,4 @@ for (const path of [...skills, ...references]) {
   assert.ok(await Bun.file(new URL(path, root)).exists(), `Missing document ${path}`);
 }
 
-console.log('Verified the home, example, and documentation pages, navigation, summaries, links, and .nojekyll.');
+console.log('Verified the home, example, how it works, and documentation pages, navigation, summaries, links, and .nojekyll.');
