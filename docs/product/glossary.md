@@ -45,7 +45,7 @@ Source status controls ingestion, not the validity of knowledge.
 
 | Term | Definition |
 | --- | --- |
-| Explainer | A page that uses wiki knowledge to help humans understand a subject or process. |
+| Explainer | A standalone HTML document that uses wiki knowledge to help humans understand a subject or process. |
 | Overview | An explainer that describes the business, technology, processes, and documentation of a project. |
 | Explorer | A web interface that displays wiki pages and explainers. |
 

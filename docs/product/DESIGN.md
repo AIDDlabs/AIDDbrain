@@ -98,3 +98,15 @@ In repository Markdown, use only the portable subset. It renders in GitHub, VS C
 - Do not use styles, classes, themes, `init` directives, icons, HTML, or new diagram types. Put counts and other details in a table next to the diagram.
 - Do not set a theme. GitHub adapts the diagram to the reader's theme.
 - Label nodes and connections. Give each diagram a text equivalent.
+
+### Explainers
+
+An explainer is one standalone HTML file. See the [explainer Spec](../programming/specs/S0006.explain-topic.spec.md).
+
+- Embed all CSS, JavaScript, and SVG. Load no external resource. Use the fallback fonts, or embed the fonts as `data:` URLs. Show the brand as the text `AIDDbrain` in the `display` style, without the icon.
+- Use the dark theme by default. Use the `light-` tokens with `prefers-color-scheme: light`.
+- Start with the title and one short summary paragraph. Keep each section to five sentences or fewer. End with the list of wiki pages that the explainer uses.
+- Draw diagrams as inline SVG. Draw each part as a box with a `surface` fill and a 1px `outline` border. Draw connections with `muted` lines and labels.
+- A part that the reader can select is a control. Give it a `primary` border on hover and on keyboard focus. Let Enter and Space select it.
+- Show the explanation of the selected part in a detail panel next to the diagram, or below it on narrow screens. Give the selected part an `accent` border. End the panel with a link to the wiki page.
+- Give each diagram a text equivalent: a list of the parts with the same explanations and links.

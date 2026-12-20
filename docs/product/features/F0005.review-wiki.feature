@@ -68,3 +68,13 @@ Feature: Review the wiki
     Then the review skips the obsolete check for it
     And the report gives a warning
     And the review reports the other findings
+
+  @SC0050 @S0006
+  Scenario: report outdated explainers
+    Given a wiki page changed after the last commit of an explainer that uses it
+    And another explainer uses a page that does not exist
+    When the user requests a review of the wiki
+    Then the review compares the explainer with the change of the page
+    And the report lists the explainer that the change makes untrue or incomplete
+    And the report lists the missing page as a broken reference of the other explainer
+    And a review of one topic does not report explainers

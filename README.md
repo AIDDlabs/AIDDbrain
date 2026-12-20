@@ -7,7 +7,7 @@
 [![Public guide](https://img.shields.io/badge/guide-online-60A5FA)](https://aiddlabs.github.io/AIDDbrain/)
 
 AIDDbrain keeps project knowledge in a local Markdown wiki. Use the skills in your AI harness to maintain the wiki and answer questions with citations. Read the wiki in any Markdown editor.
-The current skills ingest sources, scan for changes, review the wiki, and answer questions. Explainers are planned in the [roadmap](ROADMAP.md).
+The current skills ingest sources, scan for changes, review the wiki, explain a topic, and answer questions. The Explorer is planned in the [roadmap](ROADMAP.md).
 
 [Read the public guide](https://aiddlabs.github.io/AIDDbrain/)
 
@@ -15,8 +15,9 @@ The current skills ingest sources, scan for changes, review the wiki, and answer
 
 1. Use [ingest-source](skills/ingest-source/SKILL.md) to add or update one project document.
 2. Use [scan-sources](skills/scan-sources/SKILL.md) with a project folder and a Git reference to ingest new documents and changes to active sources. Request a preview to list candidates.
-3. Use [review-wiki](skills/review-wiki/SKILL.md) to find broken references, conflicting statements, obsolete statements, and gaps in the wiki, or in one topic.
-4. Use [answer-from-wiki](skills/answer-from-wiki/SKILL.md) to ask a question and follow the citation to the original source.
+3. Use [review-wiki](skills/review-wiki/SKILL.md) to find broken references, conflicting statements, obsolete statements, gaps, and outdated explainers in the wiki, or in one topic.
+4. Use [explain-topic](skills/explain-topic/SKILL.md) to create a standalone HTML explainer from the wiki, for example the Overview of the project.
+5. Use [answer-from-wiki](skills/answer-from-wiki/SKILL.md) to ask a question and follow the citation to the original source.
 
 An agent can install the skills from [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt).
 

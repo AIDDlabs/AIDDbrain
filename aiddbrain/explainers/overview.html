@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDDbrain Overview</title>
+<style>
+  :root {
+    --canvas: #040711; --surface: #111A31; --outline: #334166; --text: #E8ECF8; --muted: #9AA5C4;
+    --primary: #60A5FA; --on-primary: #040711; --accent: #4ADE80;
+    --display: Audiowide, system-ui, sans-serif; --body: Roboto, system-ui, sans-serif; --code: "Fira Code", ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --canvas: #F8FAFC; --surface: #FFFFFF; --outline: #CBD5E1; --text: #0F172A; --muted: #475569;
+      --primary: #1D4ED8; --on-primary: #FFFFFF; --accent: #15803D;
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--text); font: 400 1rem/1.6 var(--body); }
+  main { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .brand { font: 400 1.25rem/1.2 var(--display); color: var(--muted); margin: 0 0 .5rem; }
+  h1 { font: 400 2rem/1.2 var(--display); margin: 0 0 1rem; }
+  h2 { font: 500 1.5rem/1.3 var(--body); margin: 2.5rem 0 .75rem; }
+  h3 { font: 500 1.25rem/1.4 var(--body); margin: 0 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  .summary { font-size: 1.125rem; max-width: 70ch; }
+  code { font: 400 .9375rem/1.6 var(--code); font-variant-ligatures: none; }
+  a { color: var(--primary); }
+  a:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  .explore { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 1.25rem; align-items: start; }
+  @media (max-width: 860px) { .explore { grid-template-columns: 1fr; } }
+  .figure, .panel, .card { background: var(--surface); border: 1px solid var(--outline); border-radius: 12px; }
+  .figure { padding: .75rem; }
+  .panel { padding: 1.25rem; position: sticky; top: 1rem; min-height: 12rem; }
+  .panel .hint { color: var(--muted); }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: var(--text); font: 500 15px var(--body); }
+  svg text.sub { fill: var(--muted); font: 400 12.5px var(--body); }
+  svg text.label { fill: var(--muted); font: 400 12px var(--body); }
+  svg .line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  svg .arrowhead { fill: var(--muted); }
+  svg .group { fill: none; stroke: var(--outline); stroke-dasharray: 6 5; }
+  svg .group-label { fill: var(--muted); font: 400 13px var(--code); }
+  [role="button"] { cursor: pointer; outline: none; }
+  [role="button"] rect { fill: var(--canvas); stroke: var(--outline); stroke-width: 1.5; }
+  [role="button"]:hover rect, [role="button"]:focus-visible rect { stroke: var(--primary); stroke-width: 2.5; }
+  [role="button"][aria-pressed="true"] rect { stroke: var(--accent); stroke-width: 3; }
+  .text-list { margin-top: 1rem; }
+  .text-list summary { cursor: pointer; color: var(--primary); }
+  .text-list li { margin: .5rem 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+  .card { padding: 1rem 1.25rem; }
+  .card strong { display: block; margin-bottom: .25rem; }
+  .note { color: var(--muted); }
+  footer { margin-top: 3rem; border-top: 1px solid var(--outline); padding-top: 1rem; color: var(--muted); }
+  footer ul { columns: 2; padding-left: 1.25rem; }
+  @media (max-width: 600px) { footer ul { columns: 1; } }
+</style>
+<script type="application/json" id="aiddbrain-explainer">
+{"title": "AIDDbrain Overview", "subject": "What AIDDbrain is, who uses it, its parts, how they fit together, and where the project goes", "pages": ["aiddbrain/wiki/pages/product-scope.md", "aiddbrain/wiki/pages/source-storage.md", "aiddbrain/wiki/pages/system-architecture.md", "aiddbrain/wiki/pages/domain-model.md", "aiddbrain/wiki/pages/domain-terms.md", "aiddbrain/wiki/pages/product-overview.md", "aiddbrain/wiki/pages/product-roadmap.md", "aiddbrain/wiki/pages/repository-maintenance.md"]}
+</script>
+</head>
+<body>
+<main>
+  <p class="brand">AIDDbrain</p>
+  <h1>AIDDbrain Overview</h1>
+  <p class="summary">AIDDbrain keeps project knowledge current. Agent Skills maintain a Markdown wiki from the documents of a project. Each statement cites its original document. AI agents use the wiki to answer questions with citations, and people use it to understand the product, its technology, and its processes.</p>
+
+  <h2 id="parts-title">The parts and how they fit together</h2>
+  <p>Select a part of the diagram to see what it does and the wiki page behind it.</p>
+  <div class="explore">
+    <div class="figure">
+      <svg viewBox="0 0 860 500" role="group" aria-labelledby="parts-title">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path class="arrowhead" d="M0,0 L10,5 L0,10 z"></path>
+          </marker>
+        </defs>
+        <rect class="group" x="440" y="22" width="200" height="318" rx="12"></rect>
+        <text class="group-label" x="456" y="44">aiddbrain/</text>
+
+        <path class="line" marker-end="url(#arrow)" d="M170,187 L258,187"></path>
+        <text class="label" x="180" y="177">ingest, scan</text>
+        <path class="line" marker-end="url(#arrow)" d="M410,187 L452,187"></path>
+        <text class="label" x="414" y="177">write</text>
+        <path class="line" marker-end="url(#arrow)" d="M410,175 C425,140 430,100 452,92"></path>
+        <path class="line" marker-end="url(#arrow)" d="M628,187 L698,187"></path>
+        <text class="label" x="640" y="177">answers</text>
+        <path class="line" marker-end="url(#arrow)" d="M628,287 C675,287 680,215 698,205"></path>
+        <text class="label" x="652" y="300">explains</text>
+        <path class="line" marker-end="url(#arrow)" d="M540,219 L540,252"></path>
+        <text class="label" x="546" y="241">draws from</text>
+        <path class="line" marker-end="url(#arrow)" d="M770,220 C770,400 95,400 95,222"></path>
+        <text class="label" x="320" y="378">open the cited document to verify</text>
+
+        <g role="button" tabindex="0" data-part="sources" aria-pressed="false">
+          <rect x="20" y="152" width="150" height="70" rx="10"></rect>
+          <text x="38" y="182">Sources</text><text class="sub" x="38" y="203">project documents</text>
+        </g>
+        <g role="button" tabindex="0" data-part="skills" aria-pressed="false">
+          <rect x="260" y="152" width="150" height="70" rx="10"></rect>
+          <text x="278" y="182">Skills</text><text class="sub" x="278" y="203">instructions + scripts</text>
+        </g>
+        <g role="button" tabindex="0" data-part="register" aria-pressed="false">
+          <rect x="455" y="60" width="170" height="64" rx="10"></rect>
+          <text x="473" y="88">Source register</text><text class="sub" x="473" y="108">sources.yaml</text>
+        </g>
+        <g role="button" tabindex="0" data-part="wiki" aria-pressed="false">
+          <rect x="455" y="155" width="170" height="64" rx="10"></rect>
+          <text x="473" y="183">Wiki</text><text class="sub" x="473" y="203">pages + index</text>
+        </g>
+        <g role="button" tabindex="0" data-part="explainers" aria-pressed="false">
+          <rect x="455" y="255" width="170" height="64" rx="10"></rect>
+          <text x="473" y="283">Explainers</text><text class="sub" x="473" y="303">standalone HTML</text>
+        </g>
+        <g role="button" tabindex="0" data-part="users" aria-pressed="false">
+          <rect x="700" y="152" width="140" height="70" rx="10"></rect>
+          <text x="716" y="182">Agents</text><text class="sub" x="716" y="203">and people</text>
+        </g>
+
+        <text class="label" x="20" y="412">Around the product</text>
+        <g role="button" tabindex="0" data-part="guide" aria-pressed="false">
+          <rect x="20" y="422" width="250" height="60" rx="10"></rect>
+          <text x="38" y="448">Public guide</text><text class="sub" x="38" y="468">Astro site + llms.txt</text>
+        </g>
+        <g role="button" tabindex="0" data-part="verify" aria-pressed="false">
+          <rect x="305" y="422" width="250" height="60" rx="10"></rect>
+          <text x="323" y="448">Evals and verification</text><text class="sub" x="323" y="468">bun run verify</text>
+        </g>
+        <g role="button" tabindex="0" data-part="process" aria-pressed="false">
+          <rect x="590" y="422" width="250" height="60" rx="10"></rect>
+          <text x="608" y="448">Change process</text><text class="sub" x="608" y="468">Requests, Specs, Features</text>
+        </g>
+      </svg>
+    </div>
+    <aside class="panel" aria-live="polite" id="parts-panel">
+      <h3>Select a part</h3>
+      <p class="hint">Use the mouse, or Tab to a part and press Enter or Space.</p>
+    </aside>
+  </div>
+  <details class="text-list">
+    <summary>Read the parts as text</summary>
+    <ul id="parts-list"></ul>
+  </details>
+
+  <h2 id="flow-title">The workflow</h2>
+  <p>Five skills do the work. Your AI harness reads their instructions, and their scripts do the work that follows fixed rules.</p>
+  <div class="explore">
+    <div class="figure">
+      <svg viewBox="0 0 860 150" role="group" aria-labelledby="flow-title">
+        <path class="line" marker-end="url(#arrow)" d="M162,75 L182,75"></path>
+        <path class="line" marker-end="url(#arrow)" d="M332,75 L352,75"></path>
+        <path class="line" marker-end="url(#arrow)" d="M502,75 L522,75"></path>
+        <path class="line" marker-end="url(#arrow)" d="M672,75 L692,75"></path>
+        <g role="button" tabindex="0" data-part="ingest" aria-pressed="false">
+          <rect x="12" y="35" width="150" height="80" rx="10"></rect>
+          <text x="28" y="68">1. Ingest</text><text class="sub" x="28" y="90">ingest-source</text>
+        </g>
+        <g role="button" tabindex="0" data-part="scan" aria-pressed="false">
+          <rect x="184" y="35" width="148" height="80" rx="10"></rect>
+          <text x="200" y="68">2. Scan</text><text class="sub" x="200" y="90">scan-sources</text>
+        </g>
+        <g role="button" tabindex="0" data-part="review" aria-pressed="false">
+          <rect x="354" y="35" width="148" height="80" rx="10"></rect>
+          <text x="370" y="68">3. Review</text><text class="sub" x="370" y="90">review-wiki</text>
+        </g>
+        <g role="button" tabindex="0" data-part="explain" aria-pressed="false">
+          <rect x="524" y="35" width="148" height="80" rx="10"></rect>
+          <text x="540" y="68">4. Explain</text><text class="sub" x="540" y="90">explain-topic</text>
+        </g>
+        <g role="button" tabindex="0" data-part="answer" aria-pressed="false">
+          <rect x="694" y="35" width="154" height="80" rx="10"></rect>
+          <text x="710" y="68">5. Answer</text><text class="sub" x="710" y="90">answer-from-wiki</text>
+        </g>
+      </svg>
+    </div>
+    <aside class="panel" aria-live="polite" id="flow-panel">
+      <h3>Select a step</h3>
+      <p class="hint">Each step shows what it does and what it changes.</p>
+    </aside>
+  </div>
+  <details class="text-list">
+    <summary>Read the steps as text</summary>
+    <ul id="flow-list"></ul>
+  </details>
+
+  <h2>Key rules</h2>
+  <ul class="cards">
+    <li class="card"><strong>Sources stay in place</strong><span class="note">AIDDbrain keeps sources in their original locations and stores its data in a separate project directory. <a href="../wiki/pages/source-storage.md">Source storage</a></span></li>
+    <li class="card"><strong>Status controls ingestion</strong><span class="note"><code>Draft</code>, <code>Active</code>, <code>Closed</code>, and <code>Removed</code> control what a scan checks, not the validity of knowledge. <a href="../wiki/pages/domain-terms.md">Domain terms</a></span></li>
+    <li class="card"><strong>Each statement has a citation</strong><span class="note">A citation in a page points to one source. A page describes one primary topic, and the index is derived from the pages. <a href="../wiki/pages/domain-model.md">Domain model</a></span></li>
+    <li class="card"><strong>The review only reports</strong><span class="note">The user starts each repair with <code>ingest-source</code>. <a href="../wiki/pages/product-overview.md">Product overview</a></span></li>
+  </ul>
+
+  <h2>Where the project goes</h2>
+  <ul class="cards">
+    <li class="card"><strong>Now</strong><span class="note">Keep the wiki current with scans of new and changed sources. Explain a topic: the project owner understands the whole project from the Overview.</span></li>
+    <li class="card"><strong>Next</strong><span class="note">A review finds conflicting statements, broken references, obsolete statements, and gaps.</span></li>
+    <li class="card"><strong>Later</strong><span class="note">An Explorer shows the wiki pages and the explainers.</span></li>
+  </ul>
+  <p><a href="../wiki/pages/product-roadmap.md">Read the product roadmap page</a></p>
+
+  <footer>
+    <p>This explainer uses only these wiki pages. Follow a page to its cited documents to verify a statement.</p>
+    <ul>
+      <li><a href="../wiki/pages/product-scope.md">Product scope</a></li>
+      <li><a href="../wiki/pages/system-architecture.md">System architecture</a></li>
+      <li><a href="../wiki/pages/product-overview.md">Product overview</a></li>
+      <li><a href="../wiki/pages/domain-model.md">Domain model</a></li>
+      <li><a href="../wiki/pages/domain-terms.md">Domain terms</a></li>
+      <li><a href="../wiki/pages/source-storage.md">Source storage</a></li>
+      <li><a href="../wiki/pages/product-roadmap.md">Product roadmap</a></li>
+      <li><a href="../wiki/pages/repository-maintenance.md">Repository maintenance</a></li>
+    </ul>
+  </footer>
+</main>
+<script>
+  const page = (topic, title) => ({ href: "../wiki/pages/" + topic + ".md", title });
+  const parts = {
+    sources: { title: "Sources", text: "Project documents that provide knowledge for the wiki. They stay in their original locations. People and agents cannot easily find the current answer in many changing documents, so AIDDbrain keeps the knowledge in one wiki.", page: page("product-scope", "Product scope") },
+    skills: { title: "Skills", text: "Each skill has a SKILL.md and deterministic scripts in skills/. The user's AI harness reads the instructions and supplies the model. The scripts take arguments and standard input, and return structured results and clear errors.", page: page("system-architecture", "System architecture") },
+    wiki: { title: "Wiki", text: "Linked Markdown pages with current project knowledge, and an index that lists them. Each page describes one primary topic. Each citation points to one source. People can read the wiki in a Markdown editor such as Obsidian.", page: page("domain-model", "Domain model") },
+    register: { title: "Source register", text: "aiddbrain/sources.yaml records the status of each source: Draft, Active, Closed, or Removed. The status controls ingestion, not the validity of knowledge. A Removed source keeps its record, and no page cites it.", page: page("domain-terms", "Domain terms") },
+    explainers: { title: "Explainers", text: "Standalone HTML documents in aiddbrain/explainers/, like this one. An explainer draws knowledge from wiki pages, links each part to its page, and lists the pages that it uses. The Overview is the explainer of the whole project.", page: page("domain-model", "Domain model") },
+    users: { title: "Agents and people", text: "AI agents work in the user's harness and need current knowledge with a source for each statement. People build, learn, or explain a project. Success: a user asks a question, gets an answer from the wiki, and opens the cited document to verify it.", page: page("product-scope", "Product scope") },
+    guide: { title: "Public guide", text: "Astro pages in src/ explain AIDDbrain to new readers. public/llms.txt tells an agent how to install the skills. bun run release builds the guide and pushes it to gh-pages.", page: page("system-architecture", "System architecture") },
+    verify: { title: "Evals and verification", text: "Skill evals with an example project are in evals/<skill>/. bun run verify checks types, tests the skills, checks that the skill copy matches skills/, checks the Markdown links, and builds and checks the public guide.", page: page("system-architecture", "System architecture") },
+    process: { title: "Change process", text: "Start with the Playbook. Use the lightest change path that keeps the change traceable: Spec-less, Spec-first, or Spec-anchored with one Request. Scenarios in Features are the behavior contract. The daily log records each action and check.", page: page("repository-maintenance", "Repository maintenance") },
+    ingest: { title: "1. Ingest", text: "ingest-source adds or updates one project document on a wiki page. It changes the page, the index, and the source register.", page: page("product-overview", "Product overview") },
+    scan: { title: "2. Scan", text: "scan-sources takes a project folder and a Git reference. By default, it ingests new documents and changes to active sources, and skips closed sources. Ask for a preview to only list the candidates.", page: page("product-overview", "Product overview") },
+    review: { title: "3. Review", text: "review-wiki finds broken references, conflicting statements, obsolete statements, gaps, and outdated explainers, in the whole wiki or in one topic. It only reports. Repair each finding with ingest-source.", page: page("product-overview", "Product overview") },
+    explain: { title: "4. Explain", text: "explain-topic creates a standalone HTML explainer from the wiki, for example this Overview of the project.", page: page("product-overview", "Product overview") },
+    answer: { title: "5. Answer", text: "answer-from-wiki answers a question from the wiki. Follow the citation to verify the answer in the original document.", page: page("product-overview", "Product overview") },
+  };
+
+  function link(item) {
+    const a = document.createElement("a");
+    a.href = item.page.href;
+    a.textContent = "Read the wiki page: " + item.page.title;
+    return a;
+  }
+
+  function show(panel, key) {
+    const item = parts[key];
+    panel.replaceChildren();
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    const text = document.createElement("p");
+    text.textContent = item.text;
+    panel.append(title, text, link(item));
+  }
+
+  function connect(svg, panel, list) {
+    const buttons = [...svg.querySelectorAll('[role="button"]')];
+    for (const button of buttons) {
+      const key = button.dataset.part;
+      const select = () => {
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        show(panel, key);
+      };
+      button.setAttribute("aria-label", parts[key].title);
+      button.addEventListener("click", select);
+      button.addEventListener("keydown", event => {
+        const activates = event.key === "Enter" || event.key === " ";
+        if (activates) { event.preventDefault(); select(); }
+      });
+      const entry = document.createElement("li");
+      const name = document.createElement("strong");
+      name.textContent = parts[key].title + ": ";
+      entry.append(name, parts[key].text + " ", link(parts[key]));
+      list.append(entry);
+    }
+  }
+
+  const figures = document.querySelectorAll(".figure svg");
+  connect(figures[0], document.getElementById("parts-panel"), document.getElementById("parts-list"));
+  connect(figures[1], document.getElementById("flow-panel"), document.getElementById("flow-list"));
+</script>
+</body>
+</html>

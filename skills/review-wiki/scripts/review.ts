@@ -5,6 +5,7 @@ type FindingType = "missingSource" | "missingPage" | "missingAnchor" | "indexWit
 type BrokenReference = { type: FindingType; page: string; target: string };
 type Group = { source: string; pages: string[] } | { link: string[]; pages: string[] };
 type Obsolete = { page: string; source: string; since: string };
+type Outdated = { explainer: string; page: string; since: string };
 type Report = {
   topic?: string;
   pages: string[];
@@ -12,6 +13,7 @@ type Report = {
   groups: Group[];
   obsolete: Obsolete[];
   gaps?: string[];
+  outdatedExplainers?: Outdated[];
   warnings: string[];
 };
 type Page = { path: string; topic: string; body: string; anchors: Set<string> };
@@ -155,6 +157,29 @@ function activeSources(project: string) {
     .map(([path]) => path.split("\\").join("/"));
 }
 
+function readExplainers(project: string) {
+  const folder = join(project, "aiddbrain", "explainers");
+  const entry = lstatSync(folder, { throwIfNoEntry: false });
+  const exists = Boolean(entry) && local(folder) && entry!.isDirectory();
+  if (!exists) return { uses: [] as [string, string][], warnings: [] as string[] };
+  const uses: [string, string][] = [];
+  const warnings: string[] = [];
+  for (const name of readdirSync(folder).filter(file => /\.html$/i.test(file)).sort()) {
+    const path = "aiddbrain/explainers/" + name;
+    const block = /<script\b[^>]*\bid\s*=\s*["']aiddbrain-explainer["'][^>]*>([\s\S]*?)<\/script\s*>/i.exec(read(join(folder, name)));
+    let pages: unknown;
+    try {
+      pages = block ? (JSON.parse(block[1]) as { pages?: unknown }).pages : undefined;
+    } catch {
+      pages = undefined;
+    }
+    const valid = Array.isArray(pages) && pages.every(page => typeof page === "string");
+    if (!valid) warnings.push("Invalid explainer metadata in " + path + ". The review skipped it.");
+    else for (const page of pages as string[]) uses.push([path, page]);
+  }
+  return { uses, warnings };
+}
+
 export function review(projectPath: string, topic?: string): Report {
   const project = realpathSync(projectPath);
   const validTopic = topic === undefined || slug.test(topic);
@@ -249,7 +274,21 @@ export function review(projectPath: string, topic?: string): Report {
   if (topic === undefined) {
     const pageNames = [...entries.values()].map(page => name(page.path));
     const gaps = activeSources(project).filter(source => !anyCited.has(pathKey(source))).sort();
-    return { pages: pageNames, brokenReferences: broken, groups, ...findObsolete(project, citations(pageNames)), gaps };
+    const explainers = readExplainers(project);
+    const known = new Set(pageNames.map(pathKey));
+    const used = explainers.uses.filter(([, page]) => known.has(pathKey(page)));
+    for (const [explainer, page] of explainers.uses) {
+      const missing = !known.has(pathKey(page));
+      if (missing) broken.push({ type: "missingPage", page: explainer, target: page });
+    }
+    const pairs = citations(pageNames);
+    const checked = findObsolete(project, [...pairs, ...used]);
+    const isExplainer = (item: Obsolete) => item.page.startsWith("aiddbrain/explainers/");
+    const obsolete = checked.obsolete.filter(item => !isExplainer(item));
+    const outdatedExplainers = checked.obsolete.filter(isExplainer)
+      .map(item => ({ explainer: item.page, page: item.source, since: item.since }));
+    const warnings = [...checked.warnings, ...explainers.warnings];
+    return { pages: pageNames, brokenReferences: broken, groups, obsolete, gaps, outdatedExplainers, warnings };
   }
   const topicPage = [...entries.values()].find(page => page.topic === topic);
   if (!topicPage) throw new Error("No wiki page has the topic " + topic + ".");

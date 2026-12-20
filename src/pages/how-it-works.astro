@@ -20,6 +20,11 @@ const skills = [
     changes: 'Nothing. It only reports.',
   },
   {
+    name: 'explain-topic',
+    does: 'Creates a standalone HTML explainer from wiki pages, for example the Overview of the whole project. A diagram shows each part, its explanation, and the link to its wiki page. When the wiki does not have the knowledge, it proposes the sources to ingest.',
+    changes: 'One file in <code>aiddbrain/explainers/</code>. The review reports it when one of its pages changes.',
+  },
+  {
     name: 'answer-from-wiki',
     does: 'Answers a question from the wiki and checks that the cited source supports the answer.',
     changes: 'Nothing.',
@@ -38,9 +43,10 @@ const skills = [
     <ul class="cards single">
       <li class="card"><strong><code>aiddbrain/wiki/pages/</code></strong><span class="note">One Markdown page for each topic, with a title and a topic in its frontmatter. Each statement links to the source that supports it. Only links to project files are citations.</span></li>
       <li class="card"><strong><code>aiddbrain/wiki/index.md</code></strong><span class="note">A list of links to all pages. Agents and people start here. AIDDbrain rebuilds it when a page changes.</span></li>
+      <li class="card"><strong><code>aiddbrain/explainers/</code></strong><span class="note">Standalone HTML explainers. Each one opens in a browser without a network, links each part to a wiki page, and lists the pages that it uses.</span></li>
       <li class="card"><strong><code>aiddbrain/sources.yaml</code></strong><span class="note">The source register. It records the status of each source path. It never stores the content of a source.</span></li>
     </ul>
-    <p>All data is plain Markdown and YAML. Open the wiki in any Markdown editor, such as Obsidian or VS Code, and keep it in Git with your project.</p>
+    <p>The wiki data is plain Markdown and YAML. Open the wiki in any Markdown editor, such as Obsidian or VS Code, and keep it in Git with your project.</p>
   </section>
 
   <section id="lifecycle" aria-labelledby="lifecycle-title">
@@ -72,7 +78,7 @@ const skills = [
         <li class="card">
           <strong><a href={files + 'skills/' + skill.name + '/SKILL.md'} target="_blank" rel="noopener">{skill.name}</a></strong>
           <span class="note" set:html={skill.does} />
-          <span class="note"><em>Changes:</em> {skill.changes}</span>
+          <span class="note"><em>Changes:</em> <span set:html={skill.changes} /></span>
         </li>
       ))}
     </ul>

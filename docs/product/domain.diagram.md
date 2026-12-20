@@ -30,7 +30,7 @@ erDiagram
 - **Subject.** Each page describes one primary topic. A topic can have several pages. The model permits a topic before its first page exists.
 - **Composition.** Each citation belongs to one page and points to one source. Its position identifies the statement it supports. A statement can have several citations. A page can have none. A source can exist before a page cites it. Removing a citation leaves the source intact.
 - **Derived index.** Each wiki has one index. Its entries link to the current pages. An empty wiki has an empty index. When a page moves, the index can be rebuilt from the pages.
-- **Derived explanation.** Each explainer draws on one or more pages. A page can contribute to any number of explainers. The contributing pages identify the topics on which the explanation draws. The Overview is an explainer with the role of Explorer home page.
+- **Derived explanation.** Each explainer draws on one or more pages. A page can contribute to any number of explainers. The contributing pages identify the topics on which the explanation draws. Each part of an explainer links to its page, and the explainer lists the pages that it uses. See [S0006](../programming/specs/S0006.explain-topic.spec.md). The Overview is an explainer with the role of Explorer home page.
 
 ## Entity details
 
@@ -89,6 +89,5 @@ A specification contains requirement `R-12`. A wiki page describes `R-12` and ci
 ## Open design questions
 
 - How does AIDDbrain identify a page when its title or path changes?
-- Does an explainer need explicit links to the wiki pages it uses?
 
-The [source ingestion spec](../programming/specs/S0001.ingest-source.spec.md) defines the initial file names, metadata fields, and link syntax for ingestion. Resolve the open questions before adding page moves or explicit explainer links.
+The [source ingestion spec](../programming/specs/S0001.ingest-source.spec.md) defines the initial file names, metadata fields, and link syntax for ingestion. Resolve the open question before adding page moves.

@@ -96,6 +96,7 @@ test("SC0036 groups pages by cited source and by linked pairs without a shared s
     ],
     obsolete: [],
     gaps: [],
+    outdatedExplainers: [],
     warnings: [noGit],
   });
 });
@@ -179,4 +180,29 @@ test("SC0045 skips the obsolete check with a warning without Git or without a co
     obsolete: [],
     warnings: ["No commit for docs/team.md. The review skipped the obsolete check for it."],
   });
+});
+
+function explainer(name: string, pages: string[]) {
+  write("aiddbrain/explainers/" + name + ".html", "<!DOCTYPE html><title>" + name + "</title><script type=\"application/json\" id=\"aiddbrain-explainer\">" + JSON.stringify({ title: name, subject: name, pages }) + "</script>");
+}
+
+test("SC0050 S0005R1 reports explainers that use a changed or missing page in a full review only", () => {
+  page("plans", "# Plans\n\nSee [plans](../../../docs/plans.md).\n");
+  page("team", "# Team\n\nSee [team](../../../docs/team.md).\n");
+  index("plans", "team");
+  explainer("overview", [p("plans"), p("team")]);
+  explainer("old", [p("gone")]);
+  write("aiddbrain/explainers/broken.html", "<!DOCTYPE html><title>Broken</title>");
+  git("init", "-q");
+  const first = commit("first");
+  page("plans", "# Plans\n\nChanged. See [plans](../../../docs/plans.md).\n");
+  commit("change plans page");
+  const before = snapshot();
+  const result = review(root);
+  expect(result.outdatedExplainers).toEqual([{ explainer: "aiddbrain/explainers/overview.html", page: p("plans"), since: first }]);
+  expect(result.obsolete).toEqual([]);
+  expect(result.brokenReferences).toEqual([{ type: "missingPage", page: "aiddbrain/explainers/old.html", target: p("gone") }]);
+  expect(result.warnings).toEqual(["Invalid explainer metadata in aiddbrain/explainers/broken.html. The review skipped it."]);
+  expect(review(root, "plans")).not.toHaveProperty("outdatedExplainers");
+  expect(snapshot()).toEqual(before);
 });

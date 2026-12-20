@@ -114,7 +114,7 @@ assert.match(model.html, /<title>AIDDbrain · How it works<\/title>/);
 assert.deepEqual(model.active, [howItWorks.pathname]);
 for (const id of ['data', 'lifecycle', 'skills', 'rules']) assert.ok(model.ids.has(id), `Missing section ${id}`);
 for (const status of ['Draft', 'Active', 'Closed', 'Removed']) assert.match(model.html, new RegExp(`<strong>${status}</strong>`));
-const skillOrder = ['ingest-source', 'scan-sources', 'review-wiki', 'answer-from-wiki'].map(name => filePrefix + 'skills/' + name + '/SKILL.md');
+const skillOrder = ['ingest-source', 'scan-sources', 'review-wiki', 'explain-topic', 'answer-from-wiki'].map(name => filePrefix + 'skills/' + name + '/SKILL.md');
 assert.deepEqual(model.links, [...header, ...skillOrder, example.pathname, documentation.pathname, ...footer]);
 
 const documents = await readPage('documentation/index.html');

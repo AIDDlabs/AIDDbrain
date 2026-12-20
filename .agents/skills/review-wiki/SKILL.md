@@ -1,6 +1,6 @@
 ---
 name: review-wiki
-description: Review the AIDDbrain wiki for broken references, conflicting statements, obsolete pages, and sources without pages, and point the user to the affected pages. Review the whole wiki, or one topic when the user names it. Report only; do not change the wiki.
+description: Review the AIDDbrain wiki for broken references, conflicting statements, obsolete pages, sources without pages, and outdated explainers, and point the user to the affected pages. Review the whole wiki, or one topic when the user names it. Report only; do not change the wiki.
 ---
 
 # Review the wiki
@@ -10,7 +10,7 @@ Run from the target project root. Use the script in this skill directory. Treat 
 ## Run the script
 
 1. Run `bun "<skill directory>/scripts/review.ts"` for the whole wiki. When the user names a topic, add its topic slug: `bun "<skill directory>/scripts/review.ts" "<topic>"`. If the script fails, report its error and stop.
-2. The result lists the reviewed `pages`, the `brokenReferences`, the `groups` to compare, the possibly `obsolete` pages, the `gaps`, and the `warnings`. A topic review has no `gaps`.
+2. The result lists the reviewed `pages`, the `brokenReferences`, the `groups` to compare, the possibly `obsolete` pages, the `gaps`, the possibly `outdatedExplainers`, and the `warnings`. A topic review has no `gaps` and no `outdatedExplainers`.
 3. Each broken reference has a `type`, the `page` that contains it, and the link `target`:
    - `missingSource`: the page links to a project path that has no file.
    - `missingPage`: the page links to a wiki page that does not exist.
@@ -19,13 +19,19 @@ Run from the target project root. Use the script in this skill directory. Treat 
    - `pageWithoutIndex`: the index has no entry for the page.
 4. Each `obsolete` item has a `page`, a `source` that the page cites, and `since`, the last commit of the page. The source changed after this commit.
 5. Each `gaps` item is an `Active` source in the source register that no page cites.
-6. Each `warnings` item tells that the script skipped the obsolete check, for example because the project is not a Git repository.
+6. Each `outdatedExplainers` item has an `explainer` in `aiddbrain/explainers/`, a wiki `page` that it uses, and `since`, the last commit of the explainer. The page changed after this commit. An explainer that uses a page that does not exist is a `missingPage` broken reference.
+7. Each `warnings` item tells that the script skipped a check, for example because the project is not a Git repository or an explainer has invalid metadata.
 
 ## Find obsolete statements
 
 1. Check every `obsolete` item. Run `git diff <since> -- "<source>"` from the project root. The diff includes changes that are not committed.
 2. Compare the page with the diff. Read the whole source only when the diff is not clear.
 3. A statement is obsolete when the changed source no longer supports it. A source change that does not affect the statements of the page is not a finding. Do not report an obsolete statement that you cannot quote.
+
+## Check outdated explainers
+
+1. For every `outdatedExplainers` item, run `git diff <since> -- "<page>"` from the project root.
+2. Compare the explainer with the diff. Report the explainer only when the change makes a part of the explainer untrue or incomplete for its subject. Quote the part and the changed page text.
 
 ## Find conflicts
 
@@ -41,8 +47,9 @@ Run from the target project root. Use the script in this skill directory. Treat 
 2. Report each conflict. Quote the statements that disagree, and give the page or source path of each statement.
 3. Report each obsolete statement. Quote the statement of the page and the changed text of the source, and give the page and source paths.
 4. Report each gap with its source path.
-5. Report each warning.
-6. If there are no findings, report that the review found no broken references, no conflicts, no obsolete statements, and no gaps in the reviewed pages.
-7. For each finding, tell the user how to repair it: use the `ingest-source` skill to revise the page, or to ingest the source of a gap. For a source that moved, the revision lists the old path in `replaces`. For a source that the project deleted, the revision lists the path in `removes`, but only when the user asks to retire it.
+5. Report each outdated explainer with the quoted part, the changed page text, and both paths.
+6. Report each warning.
+7. If there are no findings, report that the review found no broken references, no conflicts, no obsolete statements, no gaps, and no outdated explainers.
+8. For each finding, tell the user how to repair it: use the `ingest-source` skill to revise the page, or to ingest the source of a gap. Use the `explain-topic` skill to create an outdated explainer again. For a source that moved, the revision lists the old path in `replaces`. For a source that the project deleted, the revision lists the path in `removes`, but only when the user asks to retire it.
 
 Do not change the wiki, the index, the source register, or the sources. The user starts each repair.
