@@ -1,0 +1,35 @@
+# AIDDbrain
+
+> AIDDbrain is a set of Agent Skills that maintain a Markdown wiki from the documents of a project. Agents use the wiki to answer questions with citations to the original documents.
+
+AIDDbrain keeps sources in their original locations. It writes only in the `aiddbrain/` folder of the target project. Run each skill from the project root. The scripts need Bun 1.4.5 or later.
+For a fixed source, replace `main` in each link with a release tag from the changelog, in the form `vX.Y.Z`.
+
+## Install
+
+Copy each skill folder, with its `SKILL.md` and its `scripts/` files, to the skill folder of your harness. For example, use `.claude/skills/<skill>/` for Claude Code and `.agents/skills/<skill>/` for Codex. Do not copy the test files.
+Never overwrite an existing file. Show the plan to the user and install only after approval.
+
+## Skills
+
+- [ingest-source](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/ingest-source/SKILL.md): Add or update one source on a wiki page. Repair citations to a moved source, or retire a deleted source.
+- [ingest-source script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/ingest-source/scripts/ingest.ts): Validates the source and publishes the page, the index, and the source register.
+- [scan-sources](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/scan-sources/SKILL.md): Find new, changed, and missing sources in a folder against a Git baseline, and ingest them.
+- [scan-sources script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/scan-sources/scripts/scan.ts): Reports the scan groups as JSON.
+- [review-wiki](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/review-wiki/SKILL.md): Find broken references and conflicting statements in the wiki or in one topic. Report only.
+- [review-wiki script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/review-wiki/scripts/review.ts): Reports broken references and the groups of pages to compare.
+- [answer-from-wiki](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/answer-from-wiki/SKILL.md): Answer a question from the wiki and verify the citation.
+- [answer-from-wiki script](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/skills/answer-from-wiki/scripts/query.ts): Reads the index, a page, or a cited source inside the project.
+
+## Concepts
+
+- [Glossary](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/docs/product/glossary.md): Sources, pages, citations, source statuses, and wiki operations.
+- [Domain](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/docs/product/domain.diagram.md): How sources, topics, pages, citations, and the index relate.
+- [README](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/README.md): The current workflow and the project documents.
+
+## Optional
+
+- [How it works](https://aiddlabs.github.io/AIDDbrain/how-it-works/): The data in `aiddbrain/`, the source statuses, and each skill, as an HTML page for people.
+- [Library example](https://aiddlabs.github.io/AIDDbrain/example/): A walkthrough with each skill and the repair of a moved source.
+- [Changelog](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/CHANGELOG.md): What changed in each AIDDbrain version.
+- [Roadmap](https://raw.githubusercontent.com/AIDDlabs/AIDDbrain/main/ROADMAP.md): Planned goals for AIDDbrain.
