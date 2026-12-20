@@ -6,7 +6,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 NEXT
 ----
 - Revisar tú la guía en el navegador: menú estrecho y tema oscuro (no se pudo con la extensión de Chrome).
-- Formalizar los explainers (sesión de pensar).
+- R0017 (explainers) en draft tras la sesión de pensar. Resolver las preguntas abiertas y aprobar. Orden: ingerir Brief, Glosario y dominio; review-wiki; skill explain-topic; Overview de AIDDbrain.
 - Idea: llms.txt por proyecto que apunte a la wiki (con explainers y Explorer).
 
 BLOCK

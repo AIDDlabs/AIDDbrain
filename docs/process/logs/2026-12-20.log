@@ -24,3 +24,4 @@
 19:31 INFO  R0016 eval: Claude Code 2.1.353 and Codex CLI 0.179.0 found all planted findings, skipped the control change, and changed no file. AIDDbrain trial: 2 obsolete statements caused by R0016, repaired with ingest-source. Set R0016 to done and archive it.
 19:40 WARN  Commit R0016, fast-forward main, and push to origin with owner approval. Delete the merged branch.
 19:45 WARN  Run bun run release with owner approval. Release check: gh-pages 39babce..8de3e6e. The home page and llms.txt describe the review with obsolete statements and gaps.
+20:00 INFO  Design session for explainers. Record the decisions and open questions in R0017 (draft). Commit and push to main with owner approval.
