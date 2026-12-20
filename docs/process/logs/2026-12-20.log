@@ -1,2 +1,4 @@
 11:40 INFO  Adapt DESIGN.md to the AIDDbook 0.10.0 template on the Spec-less path (chore/design-aiddbook-0-10). Rename ABdesignSystem to AIDDbrain, use the aiddbot metadata key, compact the typography tokens, and move the Mermaid rules under Components. Reduce the file from 132 to 100 lines.
 11:40 INFO  Revise the wiki page visual-design with the ingest-source skill. The source stays Active.
+11:41 WARN  Fast-forward main to 1b0d32e (DESIGN.md) and push to origin (f50ea7f..1b0d32e) with owner approval. Delete the merged branch.
+11:52 INFO  Design session for the goal Review the wiki with the owner. Record 14 decisions and two open questions in R0013 (draft).
