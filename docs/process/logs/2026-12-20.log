@@ -2,3 +2,5 @@
 11:40 INFO  Revise the wiki page visual-design with the ingest-source skill. The source stays Active.
 11:41 WARN  Fast-forward main to 1b0d32e (DESIGN.md) and push to origin (f50ea7f..1b0d32e) with owner approval. Delete the merged branch.
 11:52 INFO  Design session for the goal Review the wiki with the owner. Record 14 decisions and two open questions in R0013 (draft).
+11:55 WARN  Commit R0013 draft on main and push to origin (1b0d32e..f97e06a) with owner approval.
+11:56 INFO  Second design session for R0013. Groups by source and by linked pair, without a size limit. A topic review covers the groups of its page. Close the open questions.

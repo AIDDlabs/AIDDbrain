@@ -5,8 +5,7 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Cerrar las dos preguntas abiertas de R0013 (límite de tamaño de grupo; páginas relacionadas de un tema) y pasarlo a active.
-- Después: implementar R0013 (skill review-wiki, S0005, F0005).
+- Implementar R0013 (skill review-wiki, S0005, F0005). Pasarlo a active al empezar.
 
 BLOCK
 -----
@@ -15,7 +14,8 @@ BLOCK
 LAST
 ----
 - DESIGN.md adaptado a la plantilla de AIDDbook 0.10.0: nombre AIDDbrain, clave aiddbot, 100 líneas. Página wiki visual-design revisada con la skill. Integrado en main (1b0d32e) y publicado. Con esto termina la adaptación a AIDDbook 0.10.0.
+- R0013 en draft con todas las decisiones cerradas: grupos por fuente y por par enlazado, sin límite; un tema cubre los grupos de su página.
 
 QUESTION
 --------
-- R0013: ¿límite de tamaño de grupo para wikis grandes? ¿Páginas relacionadas de un tema por grupos del script o solo enlaces directos?
+- Ninguna.
