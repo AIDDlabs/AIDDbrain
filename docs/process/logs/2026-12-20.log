@@ -28,3 +28,4 @@
 21:10 INFO  R0017 on feat/r0017-explain-a-topic: new skill explain-topic (S0006, F0006, SC0046 to SC0049), outdated explainers in review-wiki (SC0050), explainer rules in DESIGN.md, domain question closed. Ingest the Brief, the Glossary, the domain, and the Blueprint. Repair product-overview, product-roadmap, and visual-design after the review. Create the Overview in aiddbrain/explainers/overview.html.
 21:15 INFO  R0017 eval: Codex and Claude Code created valid explainers and stopped for missing knowledge. Fix: propose source paths by file name. Verify passes with 43 tests. Set R0017 to done and archive it.
 21:20 WARN  Commit R0017, fast-forward main, and push to origin with owner approval. Delete the merged branch.
+21:30 WARN  Run bun run release with owner approval. Release check: gh-pages 8de3e6e..995a455. llms.txt and the how it works page list explain-topic.
