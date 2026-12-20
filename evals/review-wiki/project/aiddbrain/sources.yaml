@@ -7,3 +7,5 @@ sources:
     status: Active
   docs/old-terms.md:
     status: Active
+  docs/security.md:
+    status: Active

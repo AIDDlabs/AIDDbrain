@@ -4,7 +4,16 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 type FindingType = "missingSource" | "missingPage" | "missingAnchor" | "indexWithoutPage" | "pageWithoutIndex";
 type BrokenReference = { type: FindingType; page: string; target: string };
 type Group = { source: string; pages: string[] } | { link: string[]; pages: string[] };
-type Report = { topic?: string; pages: string[]; brokenReferences: BrokenReference[]; groups: Group[] };
+type Obsolete = { page: string; source: string; since: string };
+type Report = {
+  topic?: string;
+  pages: string[];
+  brokenReferences: BrokenReference[];
+  groups: Group[];
+  obsolete: Obsolete[];
+  gaps?: string[];
+  warnings: string[];
+};
 type Page = { path: string; topic: string; body: string; anchors: Set<string> };
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -95,6 +104,57 @@ function readPages(pages: string) {
   return result;
 }
 
+function git(project: string, ...args: string[]) {
+  try {
+    const result = Bun.spawnSync(["git", "-C", project, ...args], { stdout: "pipe", stderr: "pipe" });
+    return result.exitCode === 0 ? result.stdout.toString().trim() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function findObsolete(project: string, pairs: [string, string][]) {
+  const obsolete: Obsolete[] = [];
+  const warnings: string[] = [];
+  if (pairs.length === 0) return { obsolete, warnings };
+  const repository = git(project, "rev-parse", "--is-inside-work-tree") === "true";
+  if (!repository) {
+    warnings.push("The project is not a Git repository. The review skipped the obsolete check.");
+    return { obsolete, warnings };
+  }
+  const lastCommit = new Map<string, string | undefined>();
+  const commitOf = (path: string) => {
+    if (!lastCommit.has(path)) lastCommit.set(path, git(project, "log", "-1", "--format=%H", "--", path) || undefined);
+    return lastCommit.get(path);
+  };
+  const noCommit = new Set<string>();
+  for (const [page, source] of pairs) {
+    const since = commitOf(page);
+    const sourceCommit = commitOf(source);
+    for (const [path, commit] of [[page, since], [source, sourceCommit]] as const) {
+      if (!commit && !noCommit.has(path)) {
+        noCommit.add(path);
+        warnings.push("No commit for " + path + ". The review skipped the obsolete check for it.");
+      }
+    }
+    if (!since || !sourceCommit) continue;
+    const committedAfter = Boolean(git(project, "rev-list", "-1", since + "..HEAD", "--", source));
+    const uncommitted = Boolean(git(project, "status", "--porcelain", "--", source));
+    if (committedAfter || uncommitted) obsolete.push({ page, source, since });
+  }
+  return { obsolete, warnings };
+}
+
+function activeSources(project: string) {
+  const register = join(project, "aiddbrain", "sources.yaml");
+  const valid = Boolean(lstatSync(register, { throwIfNoEntry: false })) && local(register) && lstatSync(register).isFile();
+  if (!valid) return [];
+  const data = Bun.YAML.parse(read(register)) as { sources?: Record<string, { status?: unknown } | null> } | null;
+  return Object.entries(data?.sources ?? {})
+    .filter(([, entry]) => entry?.status === "Active")
+    .map(([path]) => path.split("\\").join("/"));
+}
+
 export function review(projectPath: string, topic?: string): Report {
   const project = realpathSync(projectPath);
   const validTopic = topic === undefined || slug.test(topic);
@@ -105,6 +165,7 @@ export function review(projectPath: string, topic?: string): Report {
   const broken: BrokenReference[] = [];
   const sources = new Map<string, Set<string>>();
   const linked = new Map<string, Set<string>>();
+  const anyCited = new Set<string>();
 
   for (const page of entries.values()) {
     const cited = new Set<string>();
@@ -126,6 +187,7 @@ export function review(projectPath: string, topic?: string): Report {
       const inWiki = inside(wiki, path);
       if (!inWiki) {
         const exists = Boolean(lstatSync(path, { throwIfNoEntry: false }));
+        anyCited.add(pathKey(name(path)));
         if (!exists) broken.push({ type: "missingSource", page: name(page.path), target });
         else cited.add(name(path));
         continue;
@@ -180,18 +242,27 @@ export function review(projectPath: string, topic?: string): Report {
     }
   }
 
+  const citations = (pages: string[]) => [...sources].sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([source, set]) => pages.filter(page => set.has(page)).map(page => [page, source] as [string, string]))
+    .sort(([a], [b]) => a.localeCompare(b));
+
   if (topic === undefined) {
-    return { pages: [...entries.values()].map(page => name(page.path)), brokenReferences: broken, groups };
+    const pageNames = [...entries.values()].map(page => name(page.path));
+    const gaps = activeSources(project).filter(source => !anyCited.has(pathKey(source))).sort();
+    return { pages: pageNames, brokenReferences: broken, groups, ...findObsolete(project, citations(pageNames)), gaps };
   }
   const topicPage = [...entries.values()].find(page => page.topic === topic);
   if (!topicPage) throw new Error("No wiki page has the topic " + topic + ".");
   const scopeGroups = groups.filter(group => group.pages.includes(name(topicPage.path)));
   const scope = new Set([name(topicPage.path), ...scopeGroups.flatMap(group => group.pages)]);
+  const { obsolete, warnings } = findObsolete(project, citations([name(topicPage.path)]));
   return {
     topic,
     pages: [...scope].sort(),
     brokenReferences: broken.filter(finding => scope.has(finding.page)),
     groups: scopeGroups,
+    obsolete,
+    warnings,
   };
 }
 

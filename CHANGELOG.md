@@ -4,6 +4,7 @@
 
 ### Added
 
+- Find obsolete statements and gaps with the `review-wiki` skill. With Git, the review finds the pages that cite a source changed after the last commit of the page, and the agent quotes each statement that the change makes untrue. A full review lists each `Active` source that no page cites. Without Git, the review skips the obsolete check and gives a warning.
 - Point an agent to [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt). It lists each skill and its scripts as raw links, and tells the agent how to install them in its harness.
 - Update the public guide. The home page shows four steps with the review. The library example moves the source, finds it with a review and a scan, and repairs the citation. A new "How it works" page explains the data in `aiddbrain/`, the source statuses, and each skill.
 - Review the wiki with the new `review-wiki` skill. It reports broken references and conflicting statements, with the affected pages, for the whole wiki or one topic. It does not change the wiki. After a scan with changed or missing sources, the agent suggests a review.

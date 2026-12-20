@@ -20,11 +20,28 @@ function index(...topics: string[]) {
 }
 
 function snapshot() {
-  const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile());
+  const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile() && !join(entry.parentPath, entry.name).split(/[\\/]/).includes(".git"));
   return files.map(entry => [join(entry.parentPath, entry.name), readFileSync(join(entry.parentPath, entry.name), "utf8")]).sort();
 }
 
 const p = (topic: string) => "aiddbrain/wiki/pages/" + topic + ".md";
+const noGit = "The project is not a Git repository. The review skipped the obsolete check.";
+
+function git(...args: string[]) {
+  const result = Bun.spawnSync(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", ...args], { cwd: root, stderr: "pipe" });
+  if (result.exitCode !== 0) throw new Error(result.stderr.toString());
+  return result.stdout.toString().trim();
+}
+
+function commit(message: string) {
+  git("add", "-A");
+  git("commit", "-q", "-m", message);
+  return git("rev-parse", "HEAD");
+}
+
+function register(entries: Record<string, string>) {
+  write("aiddbrain/sources.yaml", "sources:\n" + Object.entries(entries).map(([path, status]) => "  " + path + ":\n    status: " + status + "\n").join(""));
+}
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "aiddbrain-review-"));
@@ -77,6 +94,9 @@ test("SC0036 groups pages by cited source and by linked pairs without a shared s
       { source: "docs/team.md", pages: [p("support"), p("team")] },
       { link: [p("billing"), p("team")], pages: [p("billing"), p("team")] },
     ],
+    obsolete: [],
+    gaps: [],
+    warnings: [noGit],
   });
 });
 
@@ -91,6 +111,8 @@ test("SC0037 limits a review to a topic page and the groups that contain it", ()
     pages: [p("billing"), p("plans")],
     brokenReferences: [{ type: "missingSource", page: p("plans"), target: "../../../docs/old.md" }],
     groups: [{ source: "docs/plans.md", pages: [p("billing"), p("plans")] }],
+    obsolete: [],
+    warnings: [noGit],
   });
   expect(review(root, "billing").pages).toEqual([p("billing"), p("plans"), p("team")]);
 });
@@ -111,4 +133,50 @@ test("SC0038 rejects an unknown topic, an invalid topic, an invalid page, and a 
   } finally {
     rmSync(outside, { force: true, recursive: true });
   }
+});
+
+test("SC0043 S0005R1 reports pages that cite a source changed after the last commit of the page", () => {
+  page("billing", "# Billing\n\nSee [pricing](../../../docs/Pricing%20policy.md) and [plans](../../../docs/plans.md).\n");
+  page("plans", "# Plans\n\nSee [plans](../../../docs/plans.md).\n");
+  page("team", "# Team\n\nSee [team](../../../docs/team.md).\n");
+  index("billing", "plans", "team");
+  git("init", "-q");
+  const first = commit("first");
+  write("docs/plans.md", "# Plans\n\nThe Pro plan changed.\n");
+  commit("change plans");
+  page("plans", "# Plans\n\nThe Pro plan changed. See [plans](../../../docs/plans.md).\n");
+  const revised = commit("revise plans page");
+  write("docs/Pricing policy.md", "# Pricing\n\nNot committed.\n");
+  const before = snapshot();
+  const result = review(root);
+  expect(result.obsolete).toEqual([
+    { page: p("billing"), source: "docs/plans.md", since: first },
+    { page: p("billing"), source: "docs/Pricing policy.md", since: first },
+  ]);
+  expect(result.warnings).toEqual([]);
+  expect(revised).not.toBe(first);
+  expect(review(root, "plans").obsolete).toEqual([]);
+  expect(review(root, "billing").obsolete).toHaveLength(2);
+  expect(snapshot()).toEqual(before);
+});
+
+test("SC0044 reports active sources that no page cites in a full review only", () => {
+  page("plans", "# Plans\n\nSee [plans](../../../docs/plans.md) and [moved](../../../docs/moved.md).\n");
+  index("plans");
+  register({ "docs/plans.md": "Active", "docs/team.md": "Active", "docs/old.md": "Closed", "docs/gone.md": "Removed", "docs/new.md": "Active", "docs/moved.md": "Active" });
+  expect(review(root).gaps).toEqual(["docs/new.md", "docs/team.md"]);
+  expect(review(root, "plans")).not.toHaveProperty("gaps");
+});
+
+test("SC0045 skips the obsolete check with a warning without Git or without a commit", () => {
+  page("plans", "# Plans\n\nSee [plans](../../../docs/plans.md) and [team](../../../docs/team.md).\n");
+  index("plans");
+  expect(review(root)).toMatchObject({ obsolete: [], warnings: [noGit] });
+  git("init", "-q");
+  git("add", "aiddbrain", "docs/plans.md");
+  git("commit", "-q", "-m", "first");
+  expect(review(root)).toMatchObject({
+    obsolete: [],
+    warnings: ["No commit for docs/team.md. The review skipped the obsolete check for it."],
+  });
 });

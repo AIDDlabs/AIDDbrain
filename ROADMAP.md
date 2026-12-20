@@ -23,7 +23,7 @@ A user completes the [MVP workflow](docs/product/product.brief.md#minimum-viable
 
 ![Status: discovery](https://img.shields.io/badge/status-discovery-lightgrey) ![Confidence: medium](https://img.shields.io/badge/confidence-medium-yellow)
 
-Evaluate a review that identifies conflicting statements and broken references and points the user to the affected pages. The first review is in [S0005](docs/programming/specs/S0005.review-wiki.spec.md). A trial on the AIDDbrain wiki evaluates it.
+Evaluate a review that identifies conflicting statements, broken references, obsolete statements, and gaps, and points the user to the affected pages. The review is in [S0005](docs/programming/specs/S0005.review-wiki.spec.md). Trials on the AIDDbrain wiki evaluate it.
 
 ## Later
 

@@ -38,6 +38,8 @@ Source status controls ingestion, not the validity of knowledge.
 | Review | The examination of the wiki for conflicts, obsolete knowledge, missing information, and broken references. |
 | Broken reference | A link in the wiki to a source, page, or heading that does not exist, or a page that the index does not list. |
 | Conflict | Two statements in the wiki, or in a page and its source, that cannot both be true. |
+| Obsolete statement | A statement in a page that its source no longer supports after the source changed. |
+| Gap | Knowledge in an active source that the wiki does not contain. The review reports each active source that no page cites. |
 
 ## Human Understanding
 

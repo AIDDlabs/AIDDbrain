@@ -42,3 +42,29 @@ Feature: Review the wiki
     Then the report quotes the statements of each conflict with the path of each page or source
     And the report tells the user how to repair each finding
     And the wiki stays unchanged
+
+  @SC0043
+  Scenario: report obsolete statements
+    Given a source changed after the last commit of a page that cites it
+    And another source has uncommitted changes
+    When the user requests a review of the wiki
+    Then the review compares each of these pages with the changes of its source
+    And the report quotes each statement that the changed source no longer supports, with the page and source paths
+    And a source change that does not affect the page gives no finding
+    And the wiki and the sources stay unchanged
+
+  @SC0044
+  Scenario: report sources without pages
+    Given the source register has an Active source that no page cites
+    And it has Closed and Removed sources that no page cites
+    When the user requests a review of the wiki
+    Then the report lists only the Active source as a gap
+    And a review of one topic does not report gaps
+
+  @SC0045
+  Scenario: skip the obsolete check without Git
+    Given the project is not a Git repository, or a cited source has no commit
+    When the user requests a review of the wiki
+    Then the review skips the obsolete check for it
+    And the report gives a warning
+    And the review reports the other findings
