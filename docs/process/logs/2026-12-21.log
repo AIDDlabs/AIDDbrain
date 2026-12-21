@@ -9,3 +9,4 @@
 17:20 INFO  Move Review the wiki to Now in ROADMAP. Revise product-roadmap with ingest-source. Update the Now and Next cards of the Overview and save it with the explain-topic check. Fix the roadmap anchor in R0013 and R0016. Verify passes.
 17:35 WARN  Commit b24210b and push main with owner approval. bun run release: gh-pages b66c17c..2424e89, 43 tests pass. Public Overview shows the new roadmap cards.
 17:55 INFO  Refactor on refactor/skill-scripts: split review() in review.ts into link scan, index check, groups, full review, and topic review. Extract repeated path, citation, and frontmatter logic in ingest.ts. Review output is the same as on main for the full wiki and 2 topics. Verify passes with 43 tests.
+18:10 INFO  Refactor on refactor/skill-scripts-2: split save() in explain.ts, add local() in scan.ts. query.ts unchanged. Scan output same as main for 3 folders; the Overview saves without change. Verify passes with 43 tests.

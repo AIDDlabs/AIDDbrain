@@ -5,7 +5,6 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Opcional: refactor de scan.ts, explain.ts y query.ts.
 - Revisar tú la guía en el navegador: menú estrecho, y que el botón de tema cambie de texto y guarde el tema tras recargar.
 - Idea: marcar como revisado un par obsoleto que no tiene frases falsas, para que la revisión no lo repita.
 - Abre el Overview y dime si te sirve: http://localhost:4321/AIDDbrain/aiddbrain/explainers/overview.html o desde Documentation.
@@ -20,6 +19,7 @@ BLOCK
 
 LAST
 ----
+- Refactor 2 en refactor/skill-scripts-2: save() de explain.ts dividido; local() en scan.ts; query.ts sin cambios. Misma salida que main. Integrado en main.
 - Refactor en refactor/skill-scripts: review() dividido en 5 funciones; ingest.ts sin lógica repetida (rutas, citas, frontmatter). Misma salida que main. Integrado en main.
 - ROADMAP: Review the wiki pasa a Now (3, in progress, confianza alta). Next queda vacío. Wiki product-roadmap revisada con ingest-source y Overview actualizado (tarjetas Now y Next). Anclas de R0013 y R0016 corregidas. Integrado en main (b24210b) y publicado en gh-pages (2424e89).
 - review-wiki completo: 0 enlaces rotos, 0 conflictos, 0 frases obsoletas, 0 huecos, 0 explainers desactualizados. 4 páginas marcadas por cambios en sus fuentes, todas aún ciertas.

@@ -25,6 +25,10 @@ function local(path: string) {
   return Boolean(entry) && pathKey(realpathSync(path)) === pathKey(path);
 }
 
+function projectName(project: string, path: string) {
+  return relative(project, path).split(sep).join("/");
+}
+
 function decode(value: string) {
   try {
     return decodeURIComponent(value);
@@ -104,7 +108,6 @@ function checkStandalone(html: string) {
 function wikiLinks(project: string, links: string[]) {
   const explainers = join(project, "aiddbrain", "explainers");
   const wiki = join(project, "aiddbrain", "wiki", "pages");
-  const name = (path: string) => relative(project, path).split(sep).join("/");
   const result = new Set<string>();
   for (const target of links) {
     const isOwn = target === "" || target.startsWith("#") || external.test(target);
@@ -117,9 +120,32 @@ function wikiLinks(project: string, links: string[]) {
     if (!toWiki) throw new Error("Link only to wiki pages: " + target);
     const exists = local(path) && lstatSync(path).isFile();
     if (!exists) throw new Error("No wiki page for the link " + target + ".");
-    result.add(name(path));
+    result.add(projectName(project, path));
   }
   return result;
+}
+
+// The metadata must list each linked wiki page, and the explainer must link to each listed page.
+function checkPageList(listed: Set<string>, linked: Set<string>) {
+  const missingFromList = [...linked].filter(page => !listed.has(page));
+  const unlisted = missingFromList.length > 0;
+  if (unlisted) throw new Error("The metadata pages do not list: " + missingFromList.join(", "));
+  const notLinked = [...listed].filter(page => !linked.has(page));
+  const unlinked = notLinked.length > 0;
+  if (unlinked) throw new Error("No link to the listed pages: " + notLinked.join(", "));
+}
+
+function explainerFile(data: string, explainer: string) {
+  const folder = join(data, "explainers");
+  const folderEntry = lstatSync(folder, { throwIfNoEntry: false });
+  const validFolder = !folderEntry || (local(folder) && folderEntry.isDirectory());
+  if (!validFolder) throw new Error("Expected a local explainers directory: aiddbrain/explainers.");
+  mkdirSync(folder, { recursive: true });
+  const path = join(folder, explainer + ".html");
+  const fileEntry = lstatSync(path, { throwIfNoEntry: false });
+  const validFile = !fileEntry || (local(path) && fileEntry.isFile());
+  if (!validFile) throw new Error("Expected a local explainer file: " + explainer + ".html");
+  return path;
 }
 
 export function save(projectPath: string, explainer: string, html: string): Saved {
@@ -134,23 +160,10 @@ export function save(projectPath: string, explainer: string, html: string): Save
   const metadata = parseMetadata(html);
   const linked = wikiLinks(project, checkStandalone(html));
   const listed = new Set(metadata.pages);
-  const missingFromList = [...linked].filter(page => !listed.has(page));
-  const unlisted = missingFromList.length > 0;
-  if (unlisted) throw new Error("The metadata pages do not list: " + missingFromList.join(", "));
-  const notLinked = [...listed].filter(page => !linked.has(page));
-  const unlinked = notLinked.length > 0;
-  if (unlinked) throw new Error("No link to the listed pages: " + notLinked.join(", "));
-  const folder = join(data, "explainers");
-  const folderEntry = lstatSync(folder, { throwIfNoEntry: false });
-  const validFolder = !folderEntry || (local(folder) && folderEntry.isDirectory());
-  if (!validFolder) throw new Error("Expected a local explainers directory: aiddbrain/explainers.");
-  mkdirSync(folder, { recursive: true });
-  const path = join(folder, explainer + ".html");
-  const fileEntry = lstatSync(path, { throwIfNoEntry: false });
-  const validFile = !fileEntry || (local(path) && fileEntry.isFile());
-  if (!validFile) throw new Error("Expected a local explainer file: " + explainer + ".html");
+  checkPageList(listed, linked);
+  const path = explainerFile(data, explainer);
   writeFileSync(path, html);
-  return { explainer: relative(project, path).split(sep).join("/"), title: metadata.title, pages: [...listed].sort() };
+  return { explainer: projectName(project, path), title: metadata.title, pages: [...listed].sort() };
 }
 
 const directRun = import.meta.main;

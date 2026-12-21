@@ -17,12 +17,16 @@ function pathKey(path: string) {
   return sep === "\\" ? path.toLowerCase() : path;
 }
 
+function local(path: string) {
+  return pathKey(realpathSync(path)) === pathKey(path);
+}
+
 function readRegister(root: string) {
   const statuses = new Map<string, Registration>();
   const path = resolve(root, "aiddbrain", "sources.yaml");
   const file = lstatSync(path, { throwIfNoEntry: false });
   if (!file) return statuses;
-  const validFile = file.isFile() && pathKey(realpathSync(path)) === pathKey(path);
+  const validFile = file.isFile() && local(path);
   if (!validFile) throw new Error("Expected a local source register.");
   const { sources } = mapping(Bun.YAML.parse(readFileSync(path, "utf8")));
   for (const [source, entry] of Object.entries(mapping(sources))) {
@@ -45,7 +49,7 @@ function projectFolder(root: string, folder: string) {
   if (invalid) throw new Error("Use a folder relative to the project root.");
   const reserved = /^(aiddbrain|\.git)$/i.test(offset.split(sep)[0]);
   if (reserved) throw new Error("Select a folder outside the project data and Git directories.");
-  const validFolder = lstatSync(path).isDirectory() && pathKey(realpathSync(path)) === pathKey(path);
+  const validFolder = lstatSync(path).isDirectory() && local(path);
   if (!validFolder) throw new Error("Expected a local project folder without links.");
   return { path, prefix: offset ? offset.split(sep).join("/") + "/" : "" };
 }
@@ -98,7 +102,7 @@ function normalized(content: Buffer) {
 
 function changed(root: string, source: string, blob: string) {
   const path = resolve(root, source);
-  const safe = pathKey(realpathSync(path)) === pathKey(path) && lstatSync(path).isFile();
+  const safe = local(path) && lstatSync(path).isFile();
   if (!safe) throw new Error("A document path changed during the scan.");
   return normalized(readFileSync(path)) !== normalized(git(root, ["cat-file", "blob", blob]));
 }
