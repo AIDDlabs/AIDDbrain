@@ -24,13 +24,16 @@ A user completes the [MVP workflow](docs/product/product.brief.md#minimum-viable
 - Capability: A user asks for an explainer of a subject or of the whole project. The agent creates a standalone HTML file from wiki pages, with a diagram and a link to the page behind each part. The review reports the explainer when one of its pages changes. See [S0006](docs/programming/specs/S0006.explain-topic.spec.md).
 - Success measure: The project owner opens the Overview without a network, understands the parts of the project and how they fit together, and follows each link to its wiki page.
 
+### 3. Review the wiki
+
+![Status: in progress](https://img.shields.io/badge/status-in_progress-blue) ![Confidence: high](https://img.shields.io/badge/confidence-high-brightgreen)
+
+- Capability: A review finds broken references, conflicting statements, obsolete statements, gaps, and outdated explainers, and points the user to the affected pages. It does not change the wiki. See [S0005](docs/programming/specs/S0005.review-wiki.spec.md).
+- Success measure: A review of the AIDDbrain wiki finds each problem that a source change causes, and the user repairs it with `ingest-source`.
+
 ## Next
 
-### 1. Review the wiki
-
-![Status: discovery](https://img.shields.io/badge/status-discovery-lightgrey) ![Confidence: medium](https://img.shields.io/badge/confidence-medium-yellow)
-
-Evaluate a review that identifies conflicting statements, broken references, obsolete statements, and gaps, and points the user to the affected pages. The review is in [S0005](docs/programming/specs/S0005.review-wiki.spec.md). Trials on the AIDDbrain wiki evaluate it.
+No goal is in this horizon yet.
 
 ## Later
 

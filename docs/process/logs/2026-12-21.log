@@ -5,3 +5,5 @@
 16:20 WARN  Commit R0018 (35a7b8b), fast-forward main, and push to origin with owner approval. Delete the merged branch.
 16:30 WARN  bun run release failed twice with EPERM in ingest-source tests while the owner's astro dev server ran. After the owner stopped it, verify passed with 43 tests: gh-pages e711b4a..b66c17c. Public check: overview.html 200 text/html, wiki .md 200 text/markdown, sources.yaml 404.
 16:50 INFO  ingest-source tests create their fixtures in the system temp folder. With an astro dev server running, 5 of 5 test runs passed (43 tests). Verify passes.
+17:05 INFO  review-wiki on the whole wiki: 10 pages, 10 groups. No broken references, conflicts, obsolete statements, gaps, or outdated explainers. 4 obsolete candidates checked with git diff: the source changes only add information.
+17:20 INFO  Move Review the wiki to Now in ROADMAP. Revise product-roadmap with ingest-source. Update the Now and Next cards of the Overview and save it with the explain-topic check. Fix the roadmap anchor in R0013 and R0016. Verify passes.
