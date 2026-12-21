@@ -33,6 +33,22 @@ function inside(base: string, path: string) {
   return part !== "" && part !== ".." && !part.startsWith(".." + sep) && !isAbsolute(part);
 }
 
+function isProjectRelative(root: string, path: string) {
+  return !isAbsolute(path) && !/^[a-z]:/i.test(path) && inside(root, resolve(root, path));
+}
+
+function posixPath(path: string) {
+  return path.split(sep).join("/");
+}
+
+function projectKey(root: string, path: string) {
+  return posixPath(relative(root, path));
+}
+
+function frontmatter(title: string, topic: string) {
+  return "---\ntitle: " + JSON.stringify(title) + "\ntopic: " + topic + "\n---\n";
+}
+
 function link(from: string, to: string) {
   return relative(dirname(from), to).split(sep).map(segment =>
     encodeURIComponent(segment).replace(/[()]/g, char => char === "(" ? "%28" : "%29")
@@ -71,12 +87,10 @@ function pageMetadata(content: string) {
 
 function resolveSource(sourcePath: string) {
   const root = realpathSync(process.cwd());
-  const requested = resolve(root, sourcePath);
-  const isProjectRelative = !isAbsolute(sourcePath) && !/^[a-z]:/i.test(sourcePath) && inside(root, requested);
-  if (!isProjectRelative) {
+  if (!isProjectRelative(root, sourcePath)) {
     throw new Error("Use a source path relative to the project root.");
   }
-  const source = realpathSync(requested);
+  const source = realpathSync(resolve(root, sourcePath));
   const isProjectDocument = inside(root, source) && lstatSync(source).isFile() && /\.(md|markdown|txt)$/i.test(source);
   if (!isProjectDocument) {
     throw new Error("Use a local Markdown or plain-text source in the project.");
@@ -178,16 +192,20 @@ function updatePage({ page, bodyStart }: { page: string; bodyStart: number }, en
   return current + separator + entry + newline;
 }
 
+// Return the project-relative path of each citation in a page body. Skip external links and anchors.
+function citationPaths(body: string, page: string) {
+  return [...body.matchAll(citation)]
+    .map(([, target]) => target)
+    .filter(target => !nonCitation.test(target))
+    .map(target => relative(process.cwd(), resolve(dirname(page), decodeURIComponent(target.split("#")[0]))));
+}
+
 function citedSources(body: string, page: string) {
   const sources = new Set<string>();
   const missing: string[] = [];
-  for (const [, target] of body.matchAll(citation)) {
-    const isNotCitation = nonCitation.test(target);
-    if (isNotCitation) continue;
-    const file = target.split("#")[0];
-    const path = relative(process.cwd(), resolve(dirname(page), decodeURIComponent(file)));
+  for (const path of citationPaths(body, page)) {
     const isMissing = inside(process.cwd(), resolve(path)) && !exists(path);
-    if (isMissing) missing.push(path.split(sep).join("/"));
+    if (isMissing) missing.push(posixPath(path));
     else sources.add(resolveSource(path).source);
   }
   return { sources, missing };
@@ -197,13 +215,6 @@ function rejectMissing(missing: string[], replaced: string[], message: string) {
   const unreplaced = missing.filter(path => !replaced.includes(path));
   const hasUnreplaced = unreplaced.length > 0;
   if (hasUnreplaced) throw new Error(message + unreplaced.join(", "));
-}
-
-function citedPaths(body: string, page: string) {
-  return [...body.matchAll(citation)]
-    .map(([, target]) => target)
-    .filter(target => !nonCitation.test(target))
-    .map(target => relative(process.cwd(), resolve(dirname(page), decodeURIComponent(target.split("#")[0]))).split(sep).join("/"));
 }
 
 function revisePage(page: string, current: string, input: { revision: PageRevision; source: string; removal: boolean }) {
@@ -251,8 +262,7 @@ function preparePage(
   if (isSourceDestination) throw new Error("The source is also an ingestion destination.");
 
   if (revision) {
-    const current = hasExistingPage ? read(page) :
-      "---\ntitle: " + JSON.stringify(title) + "\ntopic: " + topic + "\n---\n";
+    const current = hasExistingPage ? read(page) : frontmatter(title, topic);
     const needsCitation = !removal;
     if (needsCitation) checkCitation(page, source);
     const content = revisePage(page, current, { revision, source, removal });
@@ -267,7 +277,7 @@ function preparePage(
     return { page, content: updatePage({ page, bodyStart }, entry, source) };
   }
 
-  const content = "---\ntitle: " + JSON.stringify(title) + "\ntopic: " + topic + "\n---\n\n# " + title + "\n\n" + entry + "\n";
+  const content = frontmatter(title, topic) + "\n# " + title + "\n\n" + entry + "\n";
   entries.set(name, pageMetadata(content));
   return { page, content };
 }
@@ -275,9 +285,7 @@ function preparePage(
 const statuses = ["Draft", "Active", "Closed", "Removed"];
 
 function checkOldPath(sources: Record<string, unknown>, root: string, path: string) {
-  const target = resolve(root, path);
-  return !isAbsolute(path) && !/^[a-z]:/i.test(path) && inside(root, target) &&
-    !exists(target) && Object.hasOwn(sources, path);
+  return isProjectRelative(root, path) && !exists(resolve(root, path)) && Object.hasOwn(sources, path);
 }
 
 function replacedRecord(sources: Record<string, unknown>, root: string, replaces: string[]) {
@@ -316,7 +324,7 @@ function prepareMetadata(metadata: string, root: string, change: MetadataChange)
   const hasMetadata = Boolean(exists(metadata));
   const document = hasMetadata ? object(Bun.YAML.parse(read(metadata))) : { sources: {} };
   const sources = object(document.sources);
-  const key = relative(root, change.source).split(sep).join("/");
+  const key = projectKey(root, change.source);
   const moved = replacedRecord(sources, root, change.revision?.replaces ?? []);
   const removals = removedRecords(sources, root, change);
   const selectedRemoval = removals.find(removal => removal.source === key);
@@ -373,7 +381,7 @@ function publishChanges(
 function selectSource(sourcePath: string, revision?: PageRevision) {
   const root = realpathSync(process.cwd());
   const removed = resolve(root, sourcePath);
-  const key = relative(root, removed).split(sep).join("/");
+  const key = projectKey(root, removed);
   const isRemoval = (revision?.removes ?? []).includes(key) && !exists(removed);
   if (isRemoval) return { root, source: removed, removal: true };
   const { source } = resolveSource(sourcePath);
@@ -384,8 +392,8 @@ function selectSource(sourcePath: string, revision?: PageRevision) {
 function citingPages(entries: ReturnType<typeof readPages>, pages: string, revised: { page: string; content: string }) {
   return (path: string) => [...entries.keys()].sort().map(name => join(pages, name)).filter(file => {
     const content = file === revised.page ? revised.content : read(file);
-    return citedPaths(content.slice(pageMetadata(content).bodyStart), file).includes(path);
-  }).map(file => relative(process.cwd(), file).split(sep).join("/"));
+    return citationPaths(content.slice(pageMetadata(content).bodyStart), file).map(posixPath).includes(path);
+  }).map(file => projectKey(process.cwd(), file));
 }
 
 export function ingest(sourcePath: string, decision: Ingestion, publish = replaceFile) {

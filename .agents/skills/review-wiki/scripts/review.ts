@@ -180,17 +180,20 @@ function readExplainers(project: string) {
   return { uses, warnings };
 }
 
-export function review(projectPath: string, topic?: string): Report {
-  const project = realpathSync(projectPath);
-  const validTopic = topic === undefined || slug.test(topic);
-  if (!validTopic) throw new Error("Use a topic slug, for example product-overview.");
-  const { wiki, pages, index } = wikiPaths(project);
-  const entries = readPages(pages);
-  const name = (path: string) => relative(project, path).split(sep).join("/");
-  const broken: BrokenReference[] = [];
-  const sources = new Map<string, Set<string>>();
-  const linked = new Map<string, Set<string>>();
-  const anyCited = new Set<string>();
+function projectName(project: string, path: string) {
+  return relative(project, path).split(sep).join("/");
+}
+
+type LinkScan = {
+  broken: BrokenReference[];
+  sources: Map<string, Set<string>>;
+  linked: Map<string, Set<string>>;
+  anyCited: Set<string>;
+};
+
+function scanPageLinks(project: string, wiki: string, entries: Map<string, Page>): LinkScan {
+  const name = (path: string) => projectName(project, path);
+  const scan: LinkScan = { broken: [], sources: new Map(), linked: new Map(), anyCited: new Set() };
 
   for (const page of entries.values()) {
     const cited = new Set<string>();
@@ -203,7 +206,7 @@ export function review(projectPath: string, topic?: string): Report {
       const decodedAnchor = anchor === undefined ? undefined : decode(anchor);
       const undecodable = decodedFile === undefined || (anchor !== undefined && decodedAnchor === undefined);
       if (undecodable) {
-        broken.push({ type: "missingPage", page: name(page.path), target });
+        scan.broken.push({ type: "missingPage", page: name(page.path), target });
         continue;
       }
       const path = file ? resolve(dirname(page.path), decodedFile!) : page.path;
@@ -212,29 +215,34 @@ export function review(projectPath: string, topic?: string): Report {
       const inWiki = inside(wiki, path);
       if (!inWiki) {
         const exists = Boolean(lstatSync(path, { throwIfNoEntry: false }));
-        anyCited.add(pathKey(name(path)));
-        if (!exists) broken.push({ type: "missingSource", page: name(page.path), target });
+        scan.anyCited.add(pathKey(name(path)));
+        if (!exists) scan.broken.push({ type: "missingSource", page: name(page.path), target });
         else cited.add(name(path));
         continue;
       }
       const other = entries.get(pathKey(path));
       if (!other) {
-        broken.push({ type: "missingPage", page: name(page.path), target });
+        scan.broken.push({ type: "missingPage", page: name(page.path), target });
         continue;
       }
       const missingAnchor = decodedAnchor !== undefined && decodedAnchor !== "" && !other.anchors.has(decodedAnchor);
-      if (missingAnchor) broken.push({ type: "missingAnchor", page: name(page.path), target });
+      if (missingAnchor) scan.broken.push({ type: "missingAnchor", page: name(page.path), target });
       const otherPage = other !== page;
       if (otherPage) targets.add(name(other.path));
     }
     for (const source of cited) {
-      const citing = sources.get(source) ?? new Set<string>();
+      const citing = scan.sources.get(source) ?? new Set<string>();
       citing.add(name(page.path));
-      sources.set(source, citing);
+      scan.sources.set(source, citing);
     }
-    linked.set(name(page.path), targets);
+    scan.linked.set(name(page.path), targets);
   }
+  return scan;
+}
 
+function checkIndex(project: string, index: string, entries: Map<string, Page>) {
+  const name = (path: string) => projectName(project, path);
+  const broken: BrokenReference[] = [];
   const indexed = new Set<string>();
   const indexText = lstatSync(index, { throwIfNoEntry: false }) ? read(index) : "";
   for (const target of links(indexText)) {
@@ -250,7 +258,10 @@ export function review(projectPath: string, topic?: string): Report {
     const missingEntry = !indexed.has(name(page.path));
     if (missingEntry) broken.push({ type: "pageWithoutIndex", page: name(page.path), target: name(index) });
   }
+  return broken;
+}
 
+function buildGroups({ sources, linked }: LinkScan) {
   const citedBy = (page: string) => new Set([...sources].filter(([, set]) => set.has(page)).map(([source]) => source));
   const groups: Group[] = [...sources].sort(([a], [b]) => a.localeCompare(b))
     .map(([source, set]) => ({ source, pages: [...set].sort() }));
@@ -266,43 +277,62 @@ export function review(projectPath: string, topic?: string): Report {
       groups.push({ link: pair, pages: pair });
     }
   }
+  return groups;
+}
 
-  const citations = (pages: string[]) => [...sources].sort(([a], [b]) => a.localeCompare(b))
+function citations(sources: Map<string, Set<string>>, pages: string[]) {
+  return [...sources].sort(([a], [b]) => a.localeCompare(b))
     .flatMap(([source, set]) => pages.filter(page => set.has(page)).map(page => [page, source] as [string, string]))
     .sort(([a], [b]) => a.localeCompare(b));
+}
 
-  if (topic === undefined) {
-    const pageNames = [...entries.values()].map(page => name(page.path));
-    const gaps = activeSources(project).filter(source => !anyCited.has(pathKey(source))).sort();
-    const explainers = readExplainers(project);
-    const known = new Set(pageNames.map(pathKey));
-    const used = explainers.uses.filter(([, page]) => known.has(pathKey(page)));
-    for (const [explainer, page] of explainers.uses) {
-      const missing = !known.has(pathKey(page));
-      if (missing) broken.push({ type: "missingPage", page: explainer, target: page });
-    }
-    const pairs = citations(pageNames);
-    const checked = findObsolete(project, [...pairs, ...used]);
-    const isExplainer = (item: Obsolete) => item.page.startsWith("aiddbrain/explainers/");
-    const obsolete = checked.obsolete.filter(item => !isExplainer(item));
-    const outdatedExplainers = checked.obsolete.filter(isExplainer)
-      .map(item => ({ explainer: item.page, page: item.source, since: item.since }));
-    const warnings = [...checked.warnings, ...explainers.warnings];
-    return { pages: pageNames, brokenReferences: broken, groups, obsolete, gaps, outdatedExplainers, warnings };
+function reviewWiki(project: string, entries: Map<string, Page>, scan: LinkScan, groups: Group[]): Report {
+  const broken = [...scan.broken];
+  const pageNames = [...entries.values()].map(page => projectName(project, page.path));
+  const gaps = activeSources(project).filter(source => !scan.anyCited.has(pathKey(source))).sort();
+  const explainers = readExplainers(project);
+  const known = new Set(pageNames.map(pathKey));
+  const used = explainers.uses.filter(([, page]) => known.has(pathKey(page)));
+  for (const [explainer, page] of explainers.uses) {
+    const missing = !known.has(pathKey(page));
+    if (missing) broken.push({ type: "missingPage", page: explainer, target: page });
   }
+  const checked = findObsolete(project, [...citations(scan.sources, pageNames), ...used]);
+  const isExplainer = (item: Obsolete) => item.page.startsWith("aiddbrain/explainers/");
+  const obsolete = checked.obsolete.filter(item => !isExplainer(item));
+  const outdatedExplainers = checked.obsolete.filter(isExplainer)
+    .map(item => ({ explainer: item.page, page: item.source, since: item.since }));
+  const warnings = [...checked.warnings, ...explainers.warnings];
+  return { pages: pageNames, brokenReferences: broken, groups, obsolete, gaps, outdatedExplainers, warnings };
+}
+
+function reviewTopic(project: string, topic: string, entries: Map<string, Page>, scan: LinkScan, groups: Group[]): Report {
   const topicPage = [...entries.values()].find(page => page.topic === topic);
   if (!topicPage) throw new Error("No wiki page has the topic " + topic + ".");
-  const scopeGroups = groups.filter(group => group.pages.includes(name(topicPage.path)));
-  const scope = new Set([name(topicPage.path), ...scopeGroups.flatMap(group => group.pages)]);
-  const { obsolete, warnings } = findObsolete(project, citations([name(topicPage.path)]));
+  const pageName = projectName(project, topicPage.path);
+  const scopeGroups = groups.filter(group => group.pages.includes(pageName));
+  const scope = new Set([pageName, ...scopeGroups.flatMap(group => group.pages)]);
+  const { obsolete, warnings } = findObsolete(project, citations(scan.sources, [pageName]));
   return {
     topic,
     pages: [...scope].sort(),
-    brokenReferences: broken.filter(finding => scope.has(finding.page)),
+    brokenReferences: scan.broken.filter(finding => scope.has(finding.page)),
     groups: scopeGroups,
     obsolete,
     warnings,
   };
+}
+
+export function review(projectPath: string, topic?: string): Report {
+  const project = realpathSync(projectPath);
+  const validTopic = topic === undefined || slug.test(topic);
+  if (!validTopic) throw new Error("Use a topic slug, for example product-overview.");
+  const { wiki, pages, index } = wikiPaths(project);
+  const entries = readPages(pages);
+  const scan = scanPageLinks(project, wiki, entries);
+  scan.broken.push(...checkIndex(project, index, entries));
+  const groups = buildGroups(scan);
+  return topic === undefined ? reviewWiki(project, entries, scan, groups) : reviewTopic(project, topic, entries, scan, groups);
 }
 
 const directRun = import.meta.main;

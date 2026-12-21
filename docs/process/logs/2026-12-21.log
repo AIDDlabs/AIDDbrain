@@ -7,3 +7,5 @@
 16:50 INFO  ingest-source tests create their fixtures in the system temp folder. With an astro dev server running, 5 of 5 test runs passed (43 tests). Verify passes.
 17:05 INFO  review-wiki on the whole wiki: 10 pages, 10 groups. No broken references, conflicts, obsolete statements, gaps, or outdated explainers. 4 obsolete candidates checked with git diff: the source changes only add information.
 17:20 INFO  Move Review the wiki to Now in ROADMAP. Revise product-roadmap with ingest-source. Update the Now and Next cards of the Overview and save it with the explain-topic check. Fix the roadmap anchor in R0013 and R0016. Verify passes.
+17:35 WARN  Commit b24210b and push main with owner approval. bun run release: gh-pages b66c17c..2424e89, 43 tests pass. Public Overview shows the new roadmap cards.
+17:55 INFO  Refactor on refactor/skill-scripts: split review() in review.ts into link scan, index check, groups, full review, and topic review. Extract repeated path, citation, and frontmatter logic in ingest.ts. Review output is the same as on main for the full wiki and 2 topics. Verify passes with 43 tests.
