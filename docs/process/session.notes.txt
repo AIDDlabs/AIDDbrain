@@ -20,12 +20,12 @@ BLOCK
 
 LAST
 ----
-- README: sección Read the wiki in Obsidian. .obsidian/ en .gitignore. Integrado en main.
-- Refactor 2 en refactor/skill-scripts-2: save() de explain.ts dividido; local() en scan.ts; query.ts sin cambios. Misma salida que main. Integrado en main.
-- Refactor en refactor/skill-scripts: review() dividido en 5 funciones; ingest.ts sin lógica repetida (rutas, citas, frontmatter). Misma salida que main. Integrado en main.
+- README: sección Read the wiki in Obsidian. .obsidian/ en .gitignore. Integrado en main (2e49034).
+- Refactor 2 en refactor/skill-scripts-2: save() de explain.ts dividido; local() en scan.ts; query.ts sin cambios. Misma salida que main. Integrado en main (c9c562c).
+- Refactor en refactor/skill-scripts: review() dividido en 5 funciones; ingest.ts sin lógica repetida (rutas, citas, frontmatter). Misma salida que main. Integrado en main (9cec41c).
 - ROADMAP: Review the wiki pasa a Now (3, in progress, confianza alta). Next queda vacío. Wiki product-roadmap revisada con ingest-source y Overview actualizado (tarjetas Now y Next). Anclas de R0013 y R0016 corregidas. Integrado en main (b24210b) y publicado en gh-pages (2424e89).
 - review-wiki completo: 0 enlaces rotos, 0 conflictos, 0 frases obsoletas, 0 huecos, 0 explainers desactualizados. 4 páginas marcadas por cambios en sus fuentes, todas aún ciertas.
-- Tests de ingest-source: usan la carpeta temporal del sistema, no la raíz del repo. Arregla el EPERM con astro dev abierto (5 de 5 pasadas con un servidor abierto). Sin commit.
+- Tests de ingest-source: usan la carpeta temporal del sistema, no la raíz del repo. Arregla el EPERM con astro dev abierto (5 de 5 pasadas con un servidor abierto). Integrado en main (131de53).
 - R0018: explainers y wiki (.md) en la guía bajo /AIDDbrain/aiddbrain/, enlace en Documentation, check en verify-site (SC0051). Integrado en main (35a7b8b) y publicado en gh-pages (b66c17c). Comprobado: overview 200, .md 200 text/markdown, sources.yaml 404.
 - Botón de tema de la guía: ahora cambia de texto (Dark theme / Light theme). Integrado en main (66a45af) y publicado en gh-pages (e711b4a).
 - R0017: skill explain-topic, revisión de explainers viejos, reglas en DESIGN.md. Wiki ampliada con 4 páginas (Brief, Glosario, dominio, Blueprint). Overview de AIDDbrain creado. Eval correcta en Codex y Claude Code tras un ajuste. Integrado en main (4e70048) y publicado en gh-pages (995a455).
