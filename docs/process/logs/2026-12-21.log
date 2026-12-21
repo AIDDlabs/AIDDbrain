@@ -2,3 +2,6 @@
 15:20 WARN  Push main and run bun run release with owner approval: gh-pages 995a455..e711b4a. Verify passed with 43 tests. Earlier runs had an intermittent EPERM rename error in ingest-source tests.
 15:40 INFO  R0018 draft and approval: publish the explainers and the wiki pages on the guide, with a link from Documentation.
 16:10 INFO  R0018 on feat/r0018-publish-explainers-on-guide: build copy and development routes in astro.config.mjs, Overview in the catalog, site checks (SC0051). S0004, F0004, Blueprint, README, and Changelog updated. Verify passes. Set R0018 to done and archive it.
+16:20 WARN  Commit R0018 (35a7b8b), fast-forward main, and push to origin with owner approval. Delete the merged branch.
+16:30 WARN  bun run release failed twice with EPERM in ingest-source tests while the owner's astro dev server ran. After the owner stopped it, verify passed with 43 tests: gh-pages e711b4a..b66c17c. Public check: overview.html 200 text/html, wiki .md 200 text/markdown, sources.yaml 404.
+16:50 INFO  ingest-source tests create their fixtures in the system temp folder. With an astro dev server running, 5 of 5 test runs passed (43 tests). Verify passes.

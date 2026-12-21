@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ingest, inspect } from "./ingest";
 
@@ -13,7 +14,7 @@ const metadata = "aiddbrain/sources.yaml";
 let project: string;
 
 beforeEach(() => {
-  project = mkdtempSync(join(originalDirectory, ".s0001-test-"));
+  project = mkdtempSync(join(tmpdir(), "aiddbrain-ingest-"));
   process.chdir(project);
   mkdirSync("docs");
   writeFileSync(source, decision);

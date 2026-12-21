@@ -6,10 +6,9 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 NEXT
 ----
 - Revisar tú la guía en el navegador: menú estrecho, y que el botón de tema cambie de texto y guarde el tema tras recargar.
-- Repetir bun run verify: los tests de ingest-source fallan a veces con EPERM al renombrar (posible bloqueo de Windows).
 - Idea: marcar como revisado un par obsoleto que no tiene frases falsas, para que la revisión no lo repita.
 - Abre el Overview y dime si te sirve: http://localhost:4321/AIDDbrain/aiddbrain/explainers/overview.html o desde Documentation.
-- R0018: aprobar commit, merge a main, push y release. Después, comprobar en gh-pages que el Overview abre y que las páginas .md se ven como texto.
+- Comprobar tú en el navegador que las páginas .md de la guía pública se ven como texto y no se descargan.
 - Pasar review-wiki: el Blueprint y S0004 cambiaron en R0018 y pueden dejar frases obsoletas en la wiki.
 - Idea: que un scan o una review propongan documentos clave que no están en el registro (por ejemplo, el Brief).
 - Idea: llms.txt por proyecto que apunte a la wiki (con explainers y Explorer).
@@ -20,8 +19,9 @@ BLOCK
 
 LAST
 ----
-- R0018 implementado y verificado en feat/r0018-publish-explainers-on-guide: explainers y wiki (.md) en la guía bajo /AIDDbrain/aiddbrain/, enlace en Documentation, check en verify-site (SC0051). Sin commit.
-- Botón de tema de la guía: ahora cambia de texto (Dark theme / Light theme). Quitado aria-pressed y su estilo.
+- Tests de ingest-source: usan la carpeta temporal del sistema, no la raíz del repo. Arregla el EPERM con astro dev abierto (5 de 5 pasadas con un servidor abierto). Sin commit.
+- R0018: explainers y wiki (.md) en la guía bajo /AIDDbrain/aiddbrain/, enlace en Documentation, check en verify-site (SC0051). Integrado en main (35a7b8b) y publicado en gh-pages (b66c17c). Comprobado: overview 200, .md 200 text/markdown, sources.yaml 404.
+- Botón de tema de la guía: ahora cambia de texto (Dark theme / Light theme). Integrado en main (66a45af) y publicado en gh-pages (e711b4a).
 - R0017: skill explain-topic, revisión de explainers viejos, reglas en DESIGN.md. Wiki ampliada con 4 páginas (Brief, Glosario, dominio, Blueprint). Overview de AIDDbrain creado. Eval correcta en Codex y Claude Code tras un ajuste. Integrado en main (4e70048) y publicado en gh-pages (995a455).
 - DESIGN.md adaptado a la plantilla de AIDDbook 0.10.0: nombre AIDDbrain, clave aiddbot, 100 líneas. Página wiki visual-design revisada con la skill. Integrado en main (1b0d32e) y publicado. Con esto termina la adaptación a AIDDbook 0.10.0.
 - R0013 implementado y verificado: skill review-wiki, S0005, F0005. Eval en Claude Code y Codex: 4 referencias rotas y 3 conflictos. Prueba en la wiki de AIDDbrain: un conflicto causado por el cambio, ya reparado. Integrado en main (6f7917f) y publicado.
