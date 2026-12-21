@@ -116,3 +116,6 @@ dist
 
 # Astro generated files
 .astro/
+
+# Obsidian vault settings
+.obsidian/

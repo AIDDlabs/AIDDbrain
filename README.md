@@ -21,6 +21,14 @@ The current skills ingest sources, scan for changes, review the wiki, explain a 
 
 An agent can install the skills from [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt).
 
+## Read the wiki in Obsidian
+
+The wiki is in `aiddbrain/wiki/`. Start from `index.md`. The citations link to the original documents in the project.
+
+1. Open the project root as a vault, not the `aiddbrain/wiki/` folder. Citations that go outside the vault do not open.
+2. In Settings > Files and links > Excluded files, exclude the build and dependency folders, for example `dist/` and `node_modules/`. In this repository, also exclude `.agents/`. These folders can contain copies of the wiki and the skills.
+3. Add `.obsidian/` to `.gitignore`, so that Git does not record the vault settings.
+
 ## Get started
 
 1. Install Bun 1.4.5 and Node.js 24 or later.
