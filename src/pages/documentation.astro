@@ -4,6 +4,7 @@ import GuideLayout from '../layouts/GuideLayout.astro';
 import '../styles/guide.css';
 
 const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
+const base = import.meta.env.BASE_URL;
 ---
 
 <GuideLayout title="AIDDbrain · Documentation" description="Find the AIDDbrain document that answers your question." section="documentation">
@@ -17,9 +18,9 @@ const files = 'https://github.com/AIDDlabs/AIDDbrain/blob/main/';
     <section aria-labelledby={`group-${index}`}>
       <h2 id={`group-${index}`}>{title}</h2>
       <ul class="directory">
-        {documents.map(({ title, path, summary }) => (
+        {documents.map(({ title, path, summary, published }) => (
           <li>
-            <a href={files + path} target="_blank" rel="noopener">
+            <a href={published ? base + path : files + path} target={published ? undefined : '_blank'} rel={published ? undefined : 'noopener'}>
               <strong>{title}<span aria-hidden="true">→</span></strong>
               <span class="summary">{summary}</span>
             </a>

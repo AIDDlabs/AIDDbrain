@@ -1,0 +1,4 @@
+15:15 INFO  Fix the theme button text of the public guide. Commit 66a45af on main with owner approval.
+15:20 WARN  Push main and run bun run release with owner approval: gh-pages 995a455..e711b4a. Verify passed with 43 tests. Earlier runs had an intermittent EPERM rename error in ingest-source tests.
+15:40 INFO  R0018 draft and approval: publish the explainers and the wiki pages on the guide, with a link from Documentation.
+16:10 INFO  R0018 on feat/r0018-publish-explainers-on-guide: build copy and development routes in astro.config.mjs, Overview in the catalog, site checks (SC0051). S0004, F0004, Blueprint, README, and Changelog updated. Verify passes. Set R0018 to done and archive it.

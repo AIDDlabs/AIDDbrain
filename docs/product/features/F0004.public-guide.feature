@@ -17,6 +17,13 @@ Feature: Publish the public guide
     Then the page explains the data in aiddbrain/ and the source statuses with their changes
     And the page lists each skill with what it changes and a link to its instructions
 
+  @SC0051
+  Scenario: Open an explainer from the guide
+    Given the static guide is available at /AIDDbrain/
+    When a reader selects the Overview on the Documentation page
+    Then the guide opens the Overview explainer
+    And each wiki link of the Overview opens a wiki page under the base path
+
   @SC0042
   Scenario: An agent finds the skills in llms.txt
     Given the static guide is available at /AIDDbrain/

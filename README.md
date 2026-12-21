@@ -16,7 +16,7 @@ The current skills ingest sources, scan for changes, review the wiki, explain a 
 1. Use [ingest-source](skills/ingest-source/SKILL.md) to add or update one project document.
 2. Use [scan-sources](skills/scan-sources/SKILL.md) with a project folder and a Git reference to ingest new documents and changes to active sources. Request a preview to list candidates.
 3. Use [review-wiki](skills/review-wiki/SKILL.md) to find broken references, conflicting statements, obsolete statements, gaps, and outdated explainers in the wiki, or in one topic.
-4. Use [explain-topic](skills/explain-topic/SKILL.md) to create a standalone HTML explainer from the wiki, for example the Overview of the project.
+4. Use [explain-topic](skills/explain-topic/SKILL.md) to create a standalone HTML explainer from the wiki, for example the [Overview](https://aiddlabs.github.io/AIDDbrain/aiddbrain/explainers/overview.html) of the project.
 5. Use [answer-from-wiki](skills/answer-from-wiki/SKILL.md) to ask a question and follow the citation to the original source.
 
 An agent can install the skills from [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt).

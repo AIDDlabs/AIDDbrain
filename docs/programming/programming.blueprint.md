@@ -44,7 +44,7 @@ See the [domain diagram](../product/domain.diagram.md) for the entities, busines
 ### Explorer and explainers
 
 - Responsibility: Give people access to wiki pages and explainers. The Explorer is planned.
-- Interface: Standalone HTML explainers in `aiddbrain/explainers/`, and later a local Astro site.
+- Interface: Standalone HTML explainers in `aiddbrain/explainers/`, and later a local Astro site. Until the Explorer, the public guide publishes the explainers of AIDDbrain with its wiki pages. See [S0004](specs/S0004.public-guide.spec.md).
 - The `explain-topic` skill creates an explainer. Its script checks that the file is standalone and that its page list matches its links. See [S0006](specs/S0006.explain-topic.spec.md).
 - Use a skill to rebuild the Explorer. Let the Explorer add explainers without application code changes.
 

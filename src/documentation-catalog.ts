@@ -2,6 +2,8 @@ type ReferenceDocument = {
   title: string;
   path: string;
   summary: string;
+  /** The guide serves the file under its base path. Other documents link to GitHub. */
+  published?: boolean;
 };
 
 type DocumentationGroup = {
@@ -22,6 +24,17 @@ export const documentationGroups: readonly DocumentationGroup[] = [
         title: 'Roadmap',
         path: 'ROADMAP.md',
         summary: 'Lists the milestones and their completion checks. It starts with answers from one source and continues with wiki updates, review, and explainers.',
+      },
+    ],
+  },
+  {
+    title: 'Explainers',
+    documents: [
+      {
+        title: 'Overview',
+        path: 'aiddbrain/explainers/overview.html',
+        summary: 'Shows the parts of AIDDbrain and how they fit together in one interactive page. Each part links to the wiki page that supports it.',
+        published: true,
       },
     ],
   },

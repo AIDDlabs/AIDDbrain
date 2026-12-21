@@ -4,6 +4,7 @@
 
 ### Added
 
+- Open the [Overview](https://aiddlabs.github.io/AIDDbrain/aiddbrain/explainers/overview.html) explainer on the public guide, from the Documentation page. The guide also publishes the wiki pages that it links to. The local development server serves the same files.
 - Explain a topic with the new `explain-topic` skill. The agent creates a standalone HTML explainer from wiki pages, for example the Overview of the project, and saves it in `aiddbrain/explainers/`. Each part links to its wiki page. The review reports an explainer when one of its pages changes.
 - Find obsolete statements and gaps with the `review-wiki` skill. With Git, the review finds the pages that cite a source changed after the last commit of the page, and the agent quotes each statement that the change makes untrue. A full review lists each `Active` source that no page cites. Without Git, the review skips the obsolete check and gives a warning.
 - Point an agent to [llms.txt](https://aiddlabs.github.io/AIDDbrain/llms.txt). It lists each skill and its scripts as raw links, and tells the agent how to install them in its harness.
@@ -13,6 +14,7 @@
 
 ### Fixed
 
+- Show the target theme on the theme button of the public guide.
 - Update the project-local Codex skills in `.agents/skills/` with the current fixes. Run `bun run sync-skills` after a skill change. Verification fails if the copy differs.
 - Use the skill directory in the answer-from-wiki commands, so that the skill works in any harness.
 - Keep external links and anchors on a wiki page when you revise it. Only links to project paths are citations.

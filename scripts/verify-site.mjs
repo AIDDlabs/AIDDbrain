@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdir } from 'node:fs/promises';
 import config from '../astro.config.mjs';
 import { documentationGroups } from '../src/documentation-catalog.ts';
 
@@ -18,7 +19,10 @@ const skills = [
   'skills/answer-from-wiki/SKILL.md',
   'skills/review-wiki/SKILL.md',
 ];
-const references = documentationGroups.flatMap(({ documents }) => documents.map(({ path }) => path));
+const catalog = documentationGroups.flatMap(({ documents }) => documents);
+const references = catalog.map(({ path }) => path);
+const referenceLinks = catalog.map(({ path, published }) => (published ? home.pathname : filePrefix) + path);
+const explainers = 'aiddbrain/explainers/';
 const header = ['#main-content', home.pathname, organization, home.pathname, documentation.pathname, howItWorks.pathname, example.pathname];
 const footer = [
   'https://albertobasalo.dev', repository, organization, 'https://www.linkedin.com/in/albertobasalo/',
@@ -121,7 +125,7 @@ const documents = await readPage('documentation/index.html');
 assert.match(documents.html, /<title>AIDDbrain · Documentation<\/title>/);
 assert.deepEqual(documents.active, [documentation.pathname]);
 assert.deepEqual(documents.links, [
-  ...header, ...references.map(path => filePrefix + path), aiddbook, ...footer,
+  ...header, ...referenceLinks, aiddbook, ...footer,
 ]);
 assert.equal(documents.summaries.filter(text => text.trim()).length, references.length);
 
@@ -129,4 +133,20 @@ for (const path of [...skills, ...references]) {
   assert.ok(await Bun.file(new URL(path, root)).exists(), `Missing document ${path}`);
 }
 
+// The guide serves each explainer with the wiki pages that it links to (SC0051).
+const explainerFiles = (await readdir(new URL(explainers, root))).filter(name => name.endsWith('.html'));
+assert.ok(explainerFiles.length > 0, 'Missing explainers');
+for (const name of explainerFiles) {
+  const path = explainers + name;
+  const html = await Bun.file(new URL(path, dist)).text().catch(() => assert.fail(`Missing explainer ${path}`));
+  const links = [...html.matchAll(/href="([^"#]+)/g)].map(([, href]) => new URL(href, new URL(path, home)));
+  for (const link of links.filter(link => link.origin === home.origin)) {
+    const file = link.pathname.slice(home.pathname.length);
+    assert.ok(await Bun.file(new URL(file, dist)).exists(), `Missing target ${file} of ${path}`);
+  }
+}
+assert.ok(catalog.some(({ path, published }) => published && path.startsWith(explainers)), 'Missing explainer on the Documentation page');
+assert.ok(!(await Bun.file(new URL('aiddbrain/sources.yaml', dist)).exists()), 'The guide must not publish sources.yaml');
+
+console.log('Verified the explainers and their wiki links.');
 console.log('Verified the home, example, how it works, and documentation pages, navigation, summaries, links, and .nojekyll.');
