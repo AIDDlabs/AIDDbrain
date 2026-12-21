@@ -152,11 +152,6 @@ button {
   justify-self: end;
 }
 
-.site-header button[aria-pressed="true"] {
-  background: var(--primary);
-  color: var(--on);
-}
-
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--primary);

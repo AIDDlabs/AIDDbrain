@@ -5,7 +5,8 @@ Lee las reglas en el Playbook, sección Session records: process.playbook.md
 
 NEXT
 ----
-- Revisar tú la guía en el navegador: menú estrecho y tema oscuro (no se pudo con la extensión de Chrome).
+- Revisar tú la guía en el navegador: menú estrecho, y que el botón de tema cambie de texto y guarde el tema tras recargar.
+- Repetir bun run verify: los tests de ingest-source fallan a veces con EPERM al renombrar (posible bloqueo de Windows).
 - Idea: marcar como revisado un par obsoleto que no tiene frases falsas, para que la revisión no lo repita.
 - Abre aiddbrain/explainers/overview.html en el navegador y dime si te sirve.
 - Idea: que un scan o una review propongan documentos clave que no están en el registro (por ejemplo, el Brief).
@@ -17,6 +18,7 @@ BLOCK
 
 LAST
 ----
+- Botón de tema de la guía: ahora cambia de texto (Dark theme / Light theme). Quitado aria-pressed y su estilo.
 - R0017: skill explain-topic, revisión de explainers viejos, reglas en DESIGN.md. Wiki ampliada con 4 páginas (Brief, Glosario, dominio, Blueprint). Overview de AIDDbrain creado. Eval correcta en Codex y Claude Code tras un ajuste. Integrado en main (4e70048) y publicado en gh-pages (995a455).
 - DESIGN.md adaptado a la plantilla de AIDDbook 0.10.0: nombre AIDDbrain, clave aiddbot, 100 líneas. Página wiki visual-design revisada con la skill. Integrado en main (1b0d32e) y publicado. Con esto termina la adaptación a AIDDbook 0.10.0.
 - R0013 implementado y verificado: skill review-wiki, S0005, F0005. Eval en Claude Code y Codex: 4 referencias rotas y 3 conflictos. Prueba en la wiki de AIDDbrain: un conflicto causado por el cambio, ya reparado. Integrado en main (6f7917f) y publicado.

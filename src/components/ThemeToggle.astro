@@ -1,13 +1,12 @@
-<button id="theme" type="button" aria-pressed="false" hidden>Dark theme</button>
+<button id="theme" type="button" hidden>Dark theme</button>
 <script is:inline>
   (() => {
     const button = document.getElementById('theme');
     const root = document.documentElement;
 
     function applyTheme(theme) {
-      const isDark = theme === 'dark';
       root.dataset.theme = theme;
-      button.setAttribute('aria-pressed', String(isDark));
+      button.textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
     }
 
     applyTheme(root.dataset.theme);
